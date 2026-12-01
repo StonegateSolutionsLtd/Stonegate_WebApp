@@ -7,9 +7,10 @@ import FadeIn from '@/components/landing/FadeIn'
 import StickyCallBar from '@/components/landing/StickyCallBar'
 import {
   MovingHero, MovingPriceBlock, MovingReviews, MovingClose,
-  GREEN, INK, MUTED, CREAM, LINE, eyebrow, sectionWrap,
+  GREEN, INK, MUTED, CREAM, sectionWrap,
 } from '@/components/moving/MovingSections'
 import { CITIES, cityHref } from '@/lib/seo/cities'
+import { CARD, Intro } from '@/components/brand'
 import { MOVE_BOOK_HREF } from '@/lib/seo/site'
 
 export const metadata: Metadata = {
@@ -32,28 +33,24 @@ export default function LocationsPage() {
 
         {/* Cities */}
         <section style={{ backgroundColor: CREAM }}>
-          <div className={`${sectionWrap} py-16 sm:py-20`}>
+          <div className={`${sectionWrap} py-8 lg:py-12`}>
             <FadeIn>
-              <p className={eyebrow} style={{ color: GREEN }}>Service areas</p>
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3" style={{ color: INK }}>Every City We Serve</h2>
-              <p className="text-base leading-relaxed max-w-2xl mb-10" style={{ color: MUTED }}>
-                Pick your city to see local moving details, the neighbourhoods we cover and answers to common questions.
-              </p>
+              <Intro kicker="Service areas" title="Every City We Serve" text="Pick your city to see local moving details, the neighbourhoods we cover and answers to common questions." />
             </FadeIn>
-            <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
               {CITIES.map((city, i) => (
                 <li key={city.slug}>
                   <FadeIn delay={(i % 3) * 60} className="h-full">
                     <Link
                       href={cityHref(city)}
-                      className="group h-full flex items-start gap-4 rounded-2xl p-6 transition-[transform,box-shadow,border-color] hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-12px_rgba(26,23,20,0.25)] hover:border-[#014421]"
-                      style={{ backgroundColor: '#FFFFFF', border: `1px solid ${LINE}` }}
+                      className="group h-full flex items-start gap-4 rounded-[22px] p-5 sm:p-6 transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-[#EEE7FA]"
+                      style={{ backgroundColor: CARD }}
                     >
-                      <span className="shrink-0 w-11 h-11 rounded-full flex items-center justify-center" style={{ backgroundColor: '#E8F0E6' }}>
+                      <span className="shrink-0 w-11 h-11 rounded-full flex items-center justify-center bg-white">
                         <MapPin size={18} style={{ color: GREEN }} aria-hidden />
                       </span>
                       <span className="flex-1 min-w-0">
-                        <span className="block font-extrabold text-lg mb-1" style={{ color: INK }}>{city.name} Movers</span>
+                        <span className="block font-display text-[19px] mb-1" style={{ color: INK }}>{city.name} Movers</span>
                         <span className="block text-sm leading-relaxed" style={{ color: MUTED }}>{city.neighbourhoods.slice(0, 4).join(' · ')}</span>
                       </span>
                       <ArrowRight size={18} className="shrink-0 mt-3 transition-transform group-hover:translate-x-1" style={{ color: GREEN }} aria-hidden />

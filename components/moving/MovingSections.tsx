@@ -1,7 +1,7 @@
 import Image, { getImageProps } from 'next/image'
 import Link from 'next/link'
 import GoogleLogo from '@/components/GoogleLogo'
-import { Shield, Star, MapPin, ArrowRight, Phone, Plus, Check } from 'lucide-react'
+import { Shield, Sofa, ReceiptText, MapPin, ArrowRight, Phone, Plus } from 'lucide-react'
 import FadeIn from '@/components/landing/FadeIn'
 import ReviewsRow from '@/components/landing/ReviewsRow'
 import { PhoneLink, PhoneNumber } from '@/components/PhoneNumber'
@@ -9,19 +9,22 @@ import { MOVE_BOOK_HREF } from '@/lib/seo/site'
 import { MOVING_REVIEWS, type ServicePhoto } from '@/lib/moving-services'
 import BookingStart from './BookingStart'
 import GoogleStars from '@/components/GoogleStars'
+import { PURPLE, CARD, ORANGE, ON_PURPLE, h2Size, btnOrange, btnOutline, Kicker, Intro, Stars, HouseMark } from '@/components/brand'
+import { CONTACT_EMAIL } from '@/lib/contact'
 
-export const GREEN = '#014421'
-export const INK = '#1A1714'
-export const MUTED = '#6B5E54'
-export const CREAM = '#FAF7F2'
-export const CLAY = '#C98A45'
-export const LINE = '#E8E0D5'
+export const GREEN = '#4B1D8F'
+export const INK = '#1E1530'
+export const MUTED = '#5F5870'
+export const CREAM = '#FFFFFF'
+export const CLAY = '#F26B21'
+export const LINE = '#E6DFF0'
 
-export const eyebrow = 'text-xs font-bold uppercase tracking-widest mb-3'
-export const sectionWrap = 'max-w-6xl 3xl:max-w-7xl mx-auto px-6 3xl:px-8'
+/** Small label over a headline: an orange dot, then the words in sentence case (no all-caps) */
+export const eyebrow = 'block text-[15px] font-semibold mb-2'
+export const sectionWrap = 'max-w-6xl 3xl:max-w-7xl mx-auto px-5 sm:px-6 3xl:px-8'
 
 /** The Stonegate mascot: thumbs up, holding an SG box; transparent PNG cut off at the waist */
-export const MASCOT = '/moving/mascot.png'
+export const MASCOT = '/moving/mascot-purple.png'
 
 const TIERS = [
   { crew: '2 movers + truck', price: '$130', fit: 'Studios, 1- and 2-bedroom apartments' },
@@ -29,9 +32,6 @@ const TIERS = [
 ]
 
 const filterOf = (p: ServicePhoto) => (p.brightness ? `brightness(${p.brightness})` : 'none')
-
-/** The intro up to its first full stop (the whole text if it has only one sentence) */
-const firstSentence = (t: string) => { const i = t.search(/[.!?](\s|$)/); return i === -1 ? t : t.slice(0, i + 1) }
 
 /** One <picture>: the phone photo, swapped for the desktop photo from lg (1024px) up, so only one is downloaded */
 function HeroPicture({ photo, desktop }: { photo: ServicePhoto; desktop: ServicePhoto }) {
@@ -57,133 +57,136 @@ function HeroPicture({ photo, desktop }: { photo: ServicePhoto; desktop: Service
   )
 }
 
-/** Photo hero with the stacked headline, then the two-address booking start */
-export function MovingHero({ heading, divider = 'METRO VANCOUVER', dividerInH1 = false, intro, photo, desktopPhoto }: {
-  /** White line, then the orange line under the divider */
+/** The intro up to its first full stop (all of it when it is one sentence) */
+const firstSentence = (t: string) => { const i = t.search(/[.!?](\s|$)/); return i === -1 ? t : t.slice(0, i + 1) }
+
+/** Insured and the Google rating, in one quiet line */
+function TrustLine({ className = '' }: { className?: string }) {
+  return (
+    <ul className={`flex flex-wrap gap-x-3 min-[400px]:gap-x-4 sm:gap-x-6 gap-y-2 ${className}`}>
+      {([
+        { Icon: Shield, label: 'Insured' },
+        { Icon: Sofa, label: 'Furniture Protection' },
+        { Icon: ReceiptText, label: 'Upfront Rates' },
+      ] as const).map(({ Icon, label }) => (
+        <li key={label} className="flex items-center gap-1 sm:gap-1.5 text-[12.5px] min-[400px]:text-[13px] sm:text-[14px] font-semibold whitespace-nowrap" style={{ color: INK }}>
+          <Icon size={15} style={{ color: PURPLE }} aria-hidden /> {label}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/** "MOVERS IN" -> "Movers in", "METRO VANCOUVER" -> "Metro Vancouver": the same words, set in sentence style */
+const SMALL = new Set(['in', 'of', 'and', 'the', 'for', 'to', 'on'])
+const tidy = (t: string) => t.toLowerCase().split(' ').map((w, i) => (i > 0 && SMALL.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1))).join(' ')
+
+/**
+ * Service and city hero: the headline left-aligned on white, the photo in a tall rounded panel and the quote form on a
+ * purple card. Phones: headline, then the photo with the purple card overlapping its lower edge. Desktop: headline and
+ * card on the left, the photo on the right. (The homepage hero is centred instead; the pieces are the same.)
+ */
+export function MovingHero({ heading, divider = 'METRO VANCOUVER', dividerInH1 = false, intro, phoneLead, photo, desktopPhoto }: {
+  /** First words, then the purple last word(s) */
   heading: [string, string]
+  /** A region label ("METRO VANCOUVER"), or, with `dividerInH1`, words between the two parts ("MOVERS IN") */
   divider?: string
-  /** The divider is part of the heading's wording ("House & Residential / Movers in / Vancouver"), so it is real H1 text */
   dividerInH1?: boolean
   intro: string
+  /** The one line phones show under the headline (default: the intro's first sentence) */
+  phoneLead?: string
   photo: ServicePhoto
   /** A different photo from the lg breakpoint up; phones keep `photo` */
   desktopPhoto?: ServicePhoto
 }) {
   return (
-    <section className="relative overflow-hidden">
-      <div className="absolute inset-0" style={{ backgroundColor: INK }}>
-        {desktopPhoto ? (
-          <HeroPicture photo={photo} desktop={desktopPhoto} />
-        ) : (
-          <Image
-            src={photo.src}
-            alt={photo.alt}
-            fill
-            priority
-            quality={90}
-            sizes="100vw"
-            className="object-cover"
-            style={{ objectPosition: photo.pos ?? 'center', filter: photo.brightness ? `brightness(${photo.brightness})` : undefined }}
-          />
-        )}
-        {/* Phones and tablets: the same left-side fade as the homepage hero; desktop fades from the left below */}
-        <div className="absolute inset-0 lg:hidden" style={{ background: 'linear-gradient(to right, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.79) 18%, rgba(0,0,0,0.7) 32%, rgba(0,0,0,0.56) 44%, rgba(0,0,0,0.4) 55%, rgba(0,0,0,0.25) 65%, rgba(0,0,0,0.12) 75%, rgba(0,0,0,0.04) 84%, transparent 92%)' }} />
-        <div className="absolute inset-0 hidden lg:block" style={{ background: (desktopPhoto ?? photo).bright
-          ? 'linear-gradient(to right, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.74) 25%, rgba(0,0,0,0.55) 42%, rgba(0,0,0,0.25) 58%, transparent 75%)'
-          : 'linear-gradient(to right, rgba(0,0,0,0.66) 0%, rgba(0,0,0,0.55) 25%, rgba(0,0,0,0.34) 42%, rgba(0,0,0,0.14) 58%, transparent 75%)' }} />
-      </div>
-
-      <div className="relative max-w-[1400px] 3xl:max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-16 flex items-stretch sm:items-center min-h-[600px] sm:min-h-0 lg:min-h-[min(calc(88svh-68px),820px)] pt-14 pb-10 sm:pt-14 sm:pb-12 lg:py-16 short:min-h-0 short:py-9">
-        <div className="flex flex-col w-full">
-          <GoogleStars className="mb-4 lg:mb-5 short:mb-3" />
-          <h1 className="flex flex-col font-extrabold uppercase tracking-tight leading-none mb-4 w-fit" style={{ fontSize: 'clamp(2.1rem, min(7.3vw, 7.5svh), 4.4rem)' }}>
-            {/* The top line is set as large as the last one; a long one ("House & Residential") wraps onto two lines instead of shrinking */}
-            <span className="[text-shadow:0_3px_8px_rgba(0,0,0,0.45)] max-w-[9.5em]" style={{ color: '#FFFFFF', fontSize: '1.15em', lineHeight: 1 }}>{heading[0]}</span>
-            {/* Real spaces between the lines, so the heading text reads "Surrey Movers", not "SurreyMovers" (ignored by the flex layout) */}
-            {' '}
-            <span className="flex items-center gap-3" style={{ fontSize: 'clamp(0.7rem, 1.6vw, 1rem)', margin: '0.45em 0', letterSpacing: '0.3em' }}>
-              <span style={{ flex: 0.3, height: '1.5px', background: 'linear-gradient(to right, transparent, rgba(255,255,255,0.4))' }} />
-              {/* A decorative divider is drawn from CSS so it is not read as part of the H1 ("Residential Movers", not "Residential METRO VANCOUVER Movers");
-                  one that is part of the wording ("Movers in") is real text */}
-              {dividerInH1
-                ? <span className="font-extrabold whitespace-nowrap [text-shadow:0_1px_6px_rgba(0,0,0,0.85)]" style={{ color: '#FFFFFF' }}>{divider}</span>
-                : <span aria-hidden data-divider={divider} className="font-extrabold whitespace-nowrap [text-shadow:0_1px_6px_rgba(0,0,0,0.85)] before:content-[attr(data-divider)]" style={{ color: '#FFFFFF' }} />}
-              <span style={{ flex: 1.7, height: '1.5px', background: 'linear-gradient(to right, rgba(255,255,255,0.4), transparent)' }} />
-            </span>
-            {dividerInH1 && ' '}
-            <span className="[text-shadow:0_3px_8px_rgba(0,0,0,0.45)]" style={{ color: CLAY, fontSize: '1.15em' }}>{heading[1]}</span>
+    <section style={{ backgroundColor: CREAM }}>
+      {/* The photo and the quote card are one piece: the card overlaps the photo's lower edge.
+          Phones: headline, then that piece, then the intro. Desktop: headline and intro on the left, the piece on the right. */}
+      <div className={`${sectionWrap} pt-5 sm:pt-8 lg:pt-8 pb-5 sm:pb-8 lg:pb-2 grid lg:grid-cols-[0.95fr_1.05fr] lg:items-center gap-x-12 xl:gap-x-16`}>
+        <div className="lg:col-start-1 lg:row-start-1 text-center lg:text-left">
+          <GoogleStars onLight label="4.9 on Google" className="mb-3 sm:mb-4 mx-auto lg:mx-0" />
+          <h1 className="leading-[1.06] text-[clamp(2.1rem,5.4vw,3.7rem)] lg:text-[clamp(2.5rem,3.7vw,3.5rem)]" style={{ color: INK }}>
+            {heading[0]} {dividerInH1 && <>{tidy(divider)} </>}<span style={{ color: PURPLE }}>{heading[1]}</span>
           </h1>
-          {/* Phones show only the first sentence, so the photo isn't buried under text; larger screens show it all */}
-          <p className="sm:hidden text-[16px] font-medium leading-snug mb-5 [text-shadow:0_1px_2px_rgba(0,0,0,0.9),0_2px_12px_rgba(0,0,0,0.6)]" style={{ color: '#FFFFFF' }}>
-            {firstSentence(intro)}
-          </p>
-          <p className="hidden sm:block text-[21px] font-medium leading-snug max-w-[520px] mb-7 short:mb-5 short:text-[19px] [text-shadow:0_1px_2px_rgba(0,0,0,0.9),0_2px_12px_rgba(0,0,0,0.6)]" style={{ color: '#FFFFFF' }}>
-            {intro}
-          </p>
-          {/* Phones: the quote form sits low in the photo; larger screens keep it under the text */}
-          <div className="mt-auto pt-8 sm:mt-0 sm:pt-0">
-            <BookingStart id="booking-start" />
+          <p className="sm:hidden mt-2.5 text-[16px] leading-relaxed" style={{ color: MUTED }}>{phoneLead ?? firstSentence(intro)}</p>
+          <div className="hidden lg:block">
+            <p className="mt-5 text-[19px] leading-relaxed max-w-[540px]" style={{ color: MUTED }}>{intro}</p>
+            <TrustLine className="mt-7" />
           </div>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2 mt-7 sm:mt-8 short:mt-5">
-            {([
-              { Icon: Shield, label: 'Insured' },
-              { Icon: GoogleLogo, label: '4.9-Star Rated' },
-            ] as const).map(({ Icon, label }) => (
-              <li key={label} className="flex items-center gap-2">
-                <Icon size={15} style={{ color: '#FFFFFF', filter: 'drop-shadow(0 1px 2px rgba(0,0,0,1))' }} aria-hidden />
-                <span className="text-[13px] sm:text-sm font-semibold [text-shadow:0_1px_3px_rgba(0,0,0,1),0_2px_8px_rgba(0,0,0,0.85)]" style={{ color: '#FFFFFF' }}>{label}</span>
-              </li>
-            ))}
-          </ul>
+        </div>
+
+        <div className="mt-5 lg:mt-0 lg:col-start-2 lg:row-start-1">
+          <div className="relative h-[210px] sm:h-[360px] lg:h-[440px] rounded-[28px] lg:rounded-[32px] overflow-hidden" style={{ backgroundColor: LINE }}>
+            {desktopPhoto ? (
+              <HeroPicture photo={photo} desktop={desktopPhoto} />
+            ) : (
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                priority
+                quality={88}
+                sizes="(min-width: 1024px) 600px, 100vw"
+                className="object-cover"
+                style={{ objectPosition: photo.pos ?? 'center', filter: photo.brightness ? `brightness(${photo.brightness})` : undefined }}
+              />
+            )}
+          </div>
+        </div>
+
+        {/* Phones and tablets: the card overlaps the photo's lower edge.
+            Desktop: one low, wide bar centred on the page under the headline and photo. */}
+        <div className="relative z-10 -mt-10 sm:-mt-14 mx-1.5 sm:mx-8 rounded-[24px] px-3 sm:px-6 pt-4 pb-4 sm:pt-5 sm:pb-5 lg:col-span-2 lg:row-start-2 lg:mt-8 lg:mx-auto lg:w-full lg:max-w-[940px] lg:px-7 lg:py-4 shadow-[0_14px_30px_-20px_rgba(30,21,48,0.35)]" style={{ backgroundColor: PURPLE }}>
+          <BookingStart id="booking-start" desktopRow />
+        </div>
+
+        {/* Phones and tablets: the intro and trust line after the photo and form */}
+        <div className="lg:hidden text-center">
+          <TrustLine className="mt-3.5 justify-center" />
+          <p className="hidden sm:block mt-5 mx-auto text-[19px] leading-relaxed max-w-[600px]" style={{ color: MUTED }}>{intro}</p>
         </div>
       </div>
     </section>
   )
 }
 
-/** Green price card with both crew tiers */
-/** The hourly rates beside the note; with `quotePoints` (moves priced per job) those points show instead of the rates */
+/** The rates on a purple panel; with `quotePoints` (moves priced per job) those points show instead of the rates */
 export function MovingPriceBlock({ note, quotePoints }: { note: string; quotePoints?: string[] }) {
   return (
     <section style={{ backgroundColor: CREAM }}>
-      <div className={`${sectionWrap} pb-16 sm:pb-20`}>
+      <div className={`${sectionWrap} py-8 lg:py-12`}>
         <FadeIn>
-          <div className="rounded-3xl p-7 sm:p-10 lg:p-12 grid lg:grid-cols-[1fr_1.2fr] gap-8 lg:gap-12 items-center" style={{ backgroundColor: GREEN }}>
+          <div className="rounded-[32px] p-6 sm:p-10 lg:p-12 grid lg:grid-cols-[1fr_1.15fr] gap-8 lg:gap-12 items-center" style={{ backgroundColor: PURPLE, color: '#FFFFFF' }}>
             <div>
-              <p className={eyebrow} style={{ color: '#B5C9B0' }}>{quotePoints ? 'Quoted for your move' : 'Clear hourly pricing'}</p>
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4" style={{ color: CREAM }}>Know the Price Before You Book</h2>
-              <p className="text-base leading-relaxed mb-7" style={{ color: '#B5C9B0' }}>{note}</p>
-              {/* Buttons drop to their own rows rather than breaking their labels */}
+              <Kicker light>{quotePoints ? 'Quoted for your move' : 'Clear hourly pricing'}</Kicker>
+              <h2 className={h2Size}>Know the Price Before You Book</h2>
+              <p className="mt-3 text-[16px] leading-relaxed mb-7" style={{ color: ON_PURPLE }}>{note}</p>
               <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
-                <Link href={MOVE_BOOK_HREF} className="flex items-center justify-center gap-2 rounded-full min-h-[56px] px-7 font-extrabold whitespace-nowrap transition-[transform,background-color] active:scale-[0.97] hover:bg-white" style={{ backgroundColor: CREAM, color: GREEN }}>
+                <Link href={MOVE_BOOK_HREF} className={`${btnOrange} whitespace-nowrap`} style={{ backgroundColor: ORANGE, color: '#FFFFFF' }}>
                   Request a Free Estimate <ArrowRight size={18} aria-hidden />
                 </Link>
-                <Link href="/pricing/moving" className="flex items-center justify-center rounded-full min-h-[56px] px-6 font-bold whitespace-nowrap transition-[transform,opacity] active:scale-[0.97] hover:opacity-80" style={{ color: CREAM, border: '2px solid rgba(250,247,242,0.6)' }}>
+                <Link href="/pricing/moving" className="inline-flex items-center justify-center sg-btn min-h-[52px] px-6 font-bold whitespace-nowrap border-2 border-[rgba(255,255,255,0.6)] hover:bg-white/10" style={{ color: '#FFFFFF' }}>
                   See All Moving Prices
                 </Link>
               </div>
             </div>
             {quotePoints ? (
-              <ul className="rounded-2xl p-6 sm:p-8 flex flex-col gap-4" style={{ backgroundColor: CREAM }}>
-                {quotePoints.map(p => (
-                  <li key={p} className="flex items-start gap-3 text-lg font-bold leading-snug" style={{ color: INK }}>
-                    <span className="w-7 h-7 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: GREEN }}>
-                      <Check size={15} strokeWidth={3} style={{ color: CREAM }} aria-hidden />
-                    </span>
+              <ul className="rounded-[24px] px-6 sm:px-8 py-2" style={{ backgroundColor: '#FFFFFF' }}>
+                {quotePoints.map((p, n) => (
+                  <li key={p} className="py-4 text-[17px] font-bold leading-snug" style={{ color: INK, borderTop: n ? `1px solid ${LINE}` : undefined }}>
                     {p}
                   </li>
                 ))}
               </ul>
             ) : (
-            <ul className="grid sm:grid-cols-2 gap-4">
-              {TIERS.map(t => (
-                <li key={t.crew} className="rounded-2xl p-6" style={{ backgroundColor: CREAM }}>
-                  <p className="font-bold" style={{ color: INK }}>{t.crew}</p>
-                  <p className="mt-2 flex items-end gap-1.5">
-                    <span className="text-5xl font-extrabold leading-none" style={{ color: GREEN }}>{t.price}</span>
-                    <span className="text-base font-semibold mb-1" style={{ color: MUTED }}>/hr + GST</span>
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed" style={{ color: MUTED }}>{t.fit}</p>
+            <ul className="grid grid-cols-2 gap-3 sm:gap-4">
+              {TIERS.map((t, i) => (
+                <li key={t.crew} className="rounded-[22px] p-4 sm:p-6 text-center" style={{ backgroundColor: i === 0 ? '#FFFFFF' : CARD, color: INK }}>
+                  <p className="text-[14px] sm:text-[16px] font-bold">{t.crew}</p>
+                  <p className="font-display mt-2 leading-none text-[clamp(2.2rem,5vw,3.3rem)]" style={{ color: PURPLE }}>{t.price}<span className="text-[0.38em] font-semibold" style={{ color: MUTED }}> /hr</span></p>
+                  <p className="mt-1 text-[13px] font-semibold" style={{ color: MUTED }}>+ GST</p>
+                  <p className="mt-2 text-[13px] sm:text-[14px] leading-snug" style={{ color: MUTED }}>{t.fit}</p>
                 </li>
               ))}
             </ul>
@@ -197,21 +200,14 @@ export function MovingPriceBlock({ note, quotePoints }: { note: string; quotePoi
 
 export function MovingReviews() {
   return (
-    <section style={{ borderTop: `1px solid ${LINE}`, backgroundColor: CREAM }}>
-      <div className={`${sectionWrap} py-16`}>
+    <section style={{ backgroundColor: CREAM }}>
+      <div className={`${sectionWrap} py-10 lg:py-14`}>
         <FadeIn>
-          <p className={`${eyebrow} text-center`} style={{ color: GREEN }}>Reviews</p>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-center mb-4" style={{ color: INK }}>What Our Customers Say</h2>
-          <div className="flex items-center justify-center gap-2 mb-14">
-            <div className="flex items-center gap-1">
-              {Array.from({ length: 5 }, (_, i) => <Star key={i} size={18} fill="#D4A017" style={{ color: '#D4A017' }} aria-hidden />)}
-            </div>
-            <span className="flex items-center gap-1.5 text-sm font-semibold" style={{ color: INK }}><GoogleLogo size={16} /> 4.9 from Google reviews</span>
-          </div>
+          <Intro kicker="Reviews" title="What Our Customers Say" text={<span className="inline-flex items-center gap-2 font-semibold" style={{ color: INK }}><Stars size={17} /> <GoogleLogo size={16} /> 4.9 from Google reviews</span>} />
         </FadeIn>
         <ReviewsRow reviews={MOVING_REVIEWS} />
         <div className="text-center">
-          <a href="https://maps.app.goo.gl/ooQYs564eGP7JZbC6" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full min-h-[52px] px-8 font-bold transition-[transform,background-color] active:scale-[0.97] hover:bg-[#00341A]" style={{ backgroundColor: GREEN, color: CREAM }}>
+          <a href="https://maps.app.goo.gl/ooQYs564eGP7JZbC6" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 sg-btn min-h-[52px] px-7 font-bold hover:bg-[#EEE7FA]" style={{ backgroundColor: CARD, color: PURPLE }}>
             <span className="flex items-center justify-center w-6 h-6 rounded-full bg-white"><GoogleLogo size={14} /></span> Read More Reviews on Google →
           </a>
         </div>
@@ -220,14 +216,14 @@ export function MovingReviews() {
   )
 }
 
-/** Pill links to city pages */
+/** Links to city pages, as soft lavender chips */
 export function CityPills({ links }: { links: { href: string; label: string }[] }) {
   return (
     <ul className="flex flex-wrap gap-2.5">
       {links.map(l => (
         <li key={l.href}>
-          <Link href={l.href} className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition-colors hover:bg-[#E8F0E6]" style={{ backgroundColor: '#FFFFFF', border: `1px solid ${LINE}`, color: INK }}>
-            <MapPin size={13} style={{ color: GREEN }} aria-hidden /> {l.label}
+          <Link href={l.href} className="inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-[15px] font-bold transition-colors hover:bg-[#EEE7FA]" style={{ backgroundColor: CARD, color: INK }}>
+            <MapPin size={14} style={{ color: PURPLE }} aria-hidden /> {l.label}
           </Link>
         </li>
       ))}
@@ -235,26 +231,33 @@ export function CityPills({ links }: { links: { href: string; label: string }[] 
   )
 }
 
-/** Questions, with the mascot beside them on desktop */
-export function MovingFaq({ heading, faqs }: { heading: string; faqs: { q: string; a: string }[] }) {
+/** Questions as soft cards that open in place, with a call button beside them; `mascot` adds the mascot under it on desktop */
+export function MovingFaq({ heading, faqs, mascot = false }: { heading: string; faqs: { q: string; a: string }[]; mascot?: boolean }) {
   return (
-    <section style={{ borderTop: `1px solid ${LINE}`, backgroundColor: CREAM }}>
-      <div className={`${sectionWrap} pt-16 grid lg:grid-cols-[1fr_1.6fr] gap-10 lg:gap-16`}>
+    <section style={{ backgroundColor: CREAM }}>
+      <div className={`${sectionWrap} py-10 lg:py-14 grid lg:grid-cols-[1fr_1.7fr] gap-8 lg:gap-14`}>
         <div className="flex flex-col">
-          <h2 className="text-3xl font-extrabold tracking-tight mb-3" style={{ color: INK }}>{heading}</h2>
-          <p className="text-base leading-relaxed mb-6" style={{ color: MUTED }}>Still have a question? Call us and we will walk you through it.</p>
-          <PhoneLink className="self-start flex items-center gap-2 rounded-full min-h-[52px] px-6 font-bold border-2 border-[#014421] transition-[transform,background-color] active:scale-[0.97] hover:bg-[#E8F0E6]" style={{ color: GREEN, fontVariantNumeric: 'lining-nums tabular-nums' }}>
+          <h2 className={`${h2Size} mb-3`} style={{ color: INK }}>{heading}</h2>
+          <p className="text-[16px] leading-relaxed mb-6" style={{ color: MUTED }}>Still have a question? Call us and we will walk you through it.</p>
+          <PhoneLink className={`${btnOutline} self-start`} style={{ color: PURPLE, fontVariantNumeric: 'lining-nums tabular-nums' }}>
             <Phone size={16} fill="currentColor" aria-hidden /> Call <PhoneNumber />
           </PhoneLink>
+          {mascot && (
+            <div className="hidden lg:block relative mt-auto pt-10 w-full max-w-[300px] aspect-square">
+              <Image src={MASCOT} alt="" fill sizes="300px" className="object-contain object-bottom" />
+            </div>
+          )}
         </div>
-        <div className="flex flex-col pb-16">
+        <div className="flex flex-col gap-3">
           {faqs.map(f => (
-            <details key={f.q} className="group py-5" style={{ borderBottom: `1px solid ${LINE}` }}>
-              <summary className="flex items-start justify-between gap-4 cursor-pointer list-none font-bold text-lg" style={{ color: INK }}>
+            <details key={f.q} className="group rounded-[20px] px-5 sm:px-6 py-4 sm:py-5 transition-colors open:bg-[#EEE7FA]" style={{ backgroundColor: CARD }}>
+              <summary className="flex items-start justify-between gap-4 cursor-pointer list-none text-[17px] font-bold leading-snug" style={{ color: INK }}>
                 {f.q}
-                <Plus size={20} className="shrink-0 mt-0.5 transition-transform group-open:rotate-45" style={{ color: GREEN }} aria-hidden />
+                <span className="shrink-0 w-8 h-8 -my-1 rounded-full flex items-center justify-center bg-white transition-transform group-open:rotate-45" aria-hidden>
+                  <Plus size={18} style={{ color: PURPLE }} />
+                </span>
               </summary>
-              <p className="mt-3 text-base leading-relaxed" style={{ color: MUTED }}>{f.a}</p>
+              <p className="mt-3 text-[16px] leading-relaxed" style={{ color: MUTED }}>{f.a}</p>
             </details>
           ))}
         </div>
@@ -263,25 +266,42 @@ export function MovingFaq({ heading, faqs }: { heading: string; faqs: { q: strin
   )
 }
 
-/** Close: book or call, with the mascot standing on the band's bottom edge */
-export function MovingClose({ heading, text }: { heading: string; text: string }) {
+/**
+ * Close: the homepage's closing panel. A small label, the headline with its last words in orange, book or call,
+ * hours and email, and the house from the truck (or the mascot, `art="mascot"`).
+ */
+export function MovingClose({ heading, text, art = 'house' }: { heading: string; text: string; art?: 'house' | 'mascot' }) {
+  const words = heading.split(' ')
+  const cut = Math.max(1, words.length - 2)
   return (
-    <section style={{ backgroundColor: GREEN }}>
-      <div className={`${sectionWrap} relative grid md:grid-cols-[1.3fr_1fr] items-end gap-4`}>
-        <div className="py-14 md:py-20">
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3" style={{ color: CREAM }}>{heading}</h2>
-          <p className="text-base leading-relaxed max-w-lg mb-8" style={{ color: '#B5C9B0' }}>{text}</p>
-          <div className="flex flex-col sm:flex-row gap-3">
-            <Link href={MOVE_BOOK_HREF} className="flex items-center justify-center gap-2 rounded-full min-h-[56px] px-7 font-extrabold transition-[transform,background-color] active:scale-[0.97] hover:bg-white" style={{ backgroundColor: CREAM, color: GREEN }}>
-              Check Moving Availability <ArrowRight size={18} aria-hidden />
-            </Link>
-            <PhoneLink className="flex items-center justify-center gap-2 rounded-full min-h-[56px] px-6 font-bold border-2 border-[rgba(250,247,242,0.7)] transition-[transform,background-color] active:scale-[0.97] hover:bg-white/10" style={{ color: CREAM, fontVariantNumeric: 'lining-nums tabular-nums' }}>
-              <Phone size={16} fill="currentColor" aria-hidden /> Call <PhoneNumber />
-            </PhoneLink>
+    <section style={{ backgroundColor: CREAM }}>
+      <div className={`${sectionWrap} pt-6 pb-16 lg:pb-24`}>
+        <div className={`relative overflow-hidden rounded-[32px] px-7 sm:px-12 grid md:grid-cols-[1.6fr_1fr] gap-8 ${art === 'house' ? 'py-10 sm:py-14 items-center' : 'pt-10 sm:pt-14 items-end'}`} style={{ backgroundColor: PURPLE, color: '#FFFFFF' }}>
+          <div className={art === 'mascot' ? 'md:pb-14' : ''}>
+            <p className="text-[13px] font-extrabold uppercase tracking-[0.22em]" style={{ color: 'rgba(255,255,255,0.75)' }}>Stonegate Moving Solutions</p>
+            <h2 className="mt-3 leading-[1.04] text-[clamp(2.1rem,4.2vw,3.4rem)]">
+              {words.slice(0, cut).join(' ')} <span style={{ color: ORANGE }}>{words.slice(cut).join(' ')}</span>
+            </h2>
+            <p className="mt-4 text-[17px] sm:text-[18px] leading-relaxed max-w-[46ch]" style={{ color: ON_PURPLE }}>{text}</p>
+            <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-3">
+              <Link href={MOVE_BOOK_HREF} className={`${btnOrange} whitespace-nowrap`} style={{ backgroundColor: ORANGE, color: '#FFFFFF' }}>
+                Check Moving Availability <ArrowRight size={18} aria-hidden />
+              </Link>
+              <PhoneLink className="inline-flex items-center justify-center gap-2 sg-btn min-h-[52px] px-6 font-bold whitespace-nowrap border-2 border-[rgba(255,255,255,0.6)] hover:bg-white/10" style={{ color: '#FFFFFF', fontVariantNumeric: 'lining-nums tabular-nums' }}>
+                Call <PhoneNumber />
+              </PhoneLink>
+            </div>
+            <p className="mt-6 text-[15px]" style={{ color: 'rgba(255,255,255,0.75)' }}>
+              6 am to 10 pm, 7 days a week · <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-4">{CONTACT_EMAIL}</a>
+            </p>
           </div>
-        </div>
-        <div className="relative justify-self-center md:justify-self-end w-[240px] sm:w-[300px] lg:w-[380px] aspect-square -mb-px">
-          <Image src={MASCOT} alt="Stonegate mascot giving a thumbs up and holding a moving box" fill sizes="(max-width: 768px) 240px, 380px" className="object-contain object-bottom" />
+          {art === 'house' ? (
+            <HouseMark className="w-full max-w-[340px] justify-self-center md:justify-self-end" />
+          ) : (
+            <div className="relative justify-self-center md:justify-self-end w-[220px] sm:w-[280px] lg:w-[340px] aspect-square -mb-px">
+              <Image src={MASCOT} alt="Stonegate mascot giving a thumbs up and holding a moving box" fill sizes="(max-width: 768px) 220px, 340px" className="object-contain object-bottom" />
+            </div>
+          )}
         </div>
       </div>
     </section>
