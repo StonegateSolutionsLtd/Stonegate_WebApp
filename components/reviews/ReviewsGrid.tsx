@@ -40,7 +40,7 @@ export default function ReviewsGrid() {
 
       <ul className="columns-1 md:columns-2 lg:columns-3 gap-5">
         {shown.map(r => (
-          <li key={r.name} className="break-inside-avoid mb-5 rounded-3xl p-6 bg-white" style={{ border: `1px solid ${LINE}` }}>
+          <li key={r.name} className="break-inside-avoid mb-5 rounded-[28px] p-6 " style={{ backgroundColor: '#F6F2FC' }}>
             <div className="flex items-center justify-between mb-3">
               <span className="flex items-center gap-0.5" aria-label="5 out of 5 stars">
                 {Array.from({ length: 5 }, (_, j) => <Star key={j} size={16} fill="#FBBC04" style={{ color: '#FBBC04' }} aria-hidden />)}

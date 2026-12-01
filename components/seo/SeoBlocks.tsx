@@ -13,8 +13,8 @@ export function JsonLd({ graph }: { graph: object[] }) {
 
 export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="max-w-6xl mx-auto px-6 pt-6">
-      <ol className="flex flex-wrap items-center gap-1.5 text-xs font-semibold" style={{ color: '#8A82A0' }}>
+    <nav aria-label="Breadcrumb" className="max-w-6xl 3xl:max-w-7xl mx-auto px-5 sm:px-6 3xl:px-8 pt-2">
+      <ol className="flex flex-wrap items-center gap-1.5 text-[13px] font-semibold" style={{ color: '#8A82A0' }}>
         {crumbs.map((c, i) => (
           <li key={c.href} className="flex items-center gap-1.5">
             {i > 0 && <ChevronRight size={12} aria-hidden />}

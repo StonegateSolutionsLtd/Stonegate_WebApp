@@ -1,21 +1,20 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import GoogleLogo from '@/components/GoogleLogo'
 import Image from 'next/image'
 import Navbar from '@/components/landing/Navbar'
 import Footer from '@/components/landing/Footer'
-import GoogleStars from '@/components/GoogleStars'
 import { Button } from '@/components/ui/button'
 import { PhoneLink, PhoneNumber } from '@/components/PhoneNumber'
 import {
-  Shield, DollarSign, Users, Truck, Star, CheckCircle2, Building2,
+  Truck, Building2,
   Home, MapPin, ArrowRight,
   Warehouse,
 } from 'lucide-react'
 import FadeIn from '@/components/landing/FadeIn'
 import LinkedText from '@/components/moving/LinkedText'
-import ReviewsRow from '@/components/landing/ReviewsRow'
-import { MOVING_REVIEWS } from '@/lib/moving-services'
+import { MovingHero, MovingReviews, eyebrow } from '@/components/moving/MovingSections'
+import StickyCallBar from '@/components/landing/StickyCallBar'
+import { HouseMark } from '@/components/brand'
 import { SITE_URL, providerLd, hourlyOfferLd, faqLd } from '@/lib/seo/site'
 import { JsonLd } from '@/components/seo/SeoBlocks'
 
@@ -105,69 +104,21 @@ export default function BurnabyMoversPage() {
 
       <main className="flex-1">
 
-        {/* Hero */}
-        <section className="relative overflow-hidden">
-          <div className="max-w-6xl mx-auto px-6 py-16 lg:py-20 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-            <div>
-              <FadeIn>
-                <GoogleStars onLight className="mb-4" />
-                <span
-                  className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest mb-6 border rounded-full px-4 py-1.5"
-                  style={{ color: '#3D1878', borderColor: '#CDBFEA' }}
-                >
-                  <MapPin size={13} /> Based in Burnaby
-                </span>
-                <h1 className="text-5xl sm:text-6xl font-extrabold tracking-tight leading-none mb-6" style={{ color: '#1E1530' }}>
-                  Professional Movers in <span style={{ color: '#3D1878' }}>Burnaby, BC</span>
-                </h1>
-                <p className="text-lg leading-relaxed max-w-lg mb-8" style={{ color: '#5F5870' }}>
-                  Stonegate Moving Solutions is a Burnaby moving company: a local, uniformed crew with a fully equipped truck for apartment, condo, house and storage unit moves across Burnaby and all of Metro Vancouver. Transparent hourly pricing, no hidden fees.
-                </p>
-                <div className="flex flex-wrap gap-4 mb-10">
-                  <Link href="/order">
-                    <Button className="text-base py-6 px-8 sg-btn font-bold border-0" style={{ backgroundColor: '#3D1878', color: '#FFFFFF' }}>
-                      Request a Free Estimate →
-                    </Button>
-                  </Link>
-                </div>
-                <div className="flex flex-wrap gap-x-6 gap-y-3">
-                  {([
-                    { Icon: GoogleLogo, label: '4.9 Google Rating' },
-                    { Icon: Shield, label: 'Insured' },
-                    { Icon: DollarSign, label: 'Transparent Pricing' },
-                    { Icon: Users, label: 'Local Crew' },
-                  ] as const).map(({ Icon, label }) => (
-                    <div key={label} className="flex items-center gap-2">
-                      <Icon size={15} style={{ color: '#3D1878' }} />
-                      <span className="text-xs font-bold" style={{ color: '#1E1530' }}>{label}</span>
-                    </div>
-                  ))}
-                </div>
-              </FadeIn>
-            </div>
-            <FadeIn delay={150}>
-              <div
-                className="relative mx-auto lg:mx-0 rounded-3xl overflow-hidden"
-                style={{ aspectRatio: '1125 / 2000', height: 'clamp(440px, 65vh, 760px)', width: 'auto', maxWidth: '100%', backgroundColor: '#F6F2FC' }}
-              >
-                <Image
-                  src="/burnaby/burnaby-movers-hero.jpg"
-                  alt="Stonegate Moving Solutions truck loaded with a wardrobe box and moving boxes during a Burnaby move"
-                  fill
-                  priority
-                  className="object-contain"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                />
-              </div>
-            </FadeIn>
-          </div>
-        </section>
+        {/* Hero: the same layout as the service and city pages (photo and quote card together) */}
+        <MovingHero
+          heading={['Professional Movers in', 'Burnaby, BC']}
+          intro="Stonegate Moving Solutions is a Burnaby moving company: a local, uniformed crew with a fully equipped truck for apartment, condo, house and storage unit moves across Burnaby and all of Metro Vancouver. Transparent hourly pricing, no hidden fees."
+          phoneLead="A local Burnaby moving company with a uniformed crew and a fully equipped truck."
+          photo={{ src: '/burnaby/burnaby-movers-hero.jpg', alt: 'Stonegate Moving Solutions truck loaded with a wardrobe box and moving boxes during a Burnaby move', pos: 'center 38%' }}
+        />
 
         {/* Local Burnaby Moving Company */}
-        <section style={{ borderTop: '1px solid #E6DFF0', borderBottom: '1px solid #E6DFF0' }}>
-          <div className="max-w-3xl mx-auto px-6 py-16 text-center">
+        <section>
+          <div className="max-w-6xl 3xl:max-w-7xl mx-auto px-5 sm:px-6 py-6">
+          <div className="rounded-[32px] px-6 sm:px-12 py-10 sm:py-14 text-center" style={{ backgroundColor: '#F6F2FC' }}>
+          <div className="max-w-3xl mx-auto">
             <FadeIn>
-              <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#4B1D8F' }}>Local Burnaby moving company</p>
+              <p className={`${eyebrow}`} style={{ color: '#4B1D8F' }}>Local Burnaby moving company</p>
               <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-5" style={{ color: '#1E1530' }}>
                 A Moving Company That Actually Lives Here
               </h2>
@@ -179,24 +130,26 @@ export default function BurnabyMoversPage() {
               </p>
             </FadeIn>
           </div>
+          </div>
+          </div>
         </section>
 
         {/* Moving Services */}
         <section>
-          <div className="max-w-6xl mx-auto px-6 py-16">
+          <div className="max-w-6xl 3xl:max-w-7xl mx-auto px-5 sm:px-6 py-10 lg:py-14">
             <FadeIn>
-              <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#4B1D8F' }}>What we do</p>
+              <p className={`${eyebrow}`} style={{ color: '#4B1D8F' }}>What we do</p>
               <h2 className="text-3xl font-extrabold tracking-tight mb-10" style={{ color: '#1E1530' }}>Moving Services in Burnaby</h2>
             </FadeIn>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {services.map(({ label, href, desc, Icon }, i) => (
                 <FadeIn key={label} delay={i * 80}>
-                  <Link href={href} className="block h-full rounded-2xl p-6 transition-colors hover:bg-[#EDE6DD]" style={{ backgroundColor: '#F6F2FC', border: '1px solid #E6DFF0' }}>
-                    <span className="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style={{ backgroundColor: '#EEE7FA' }}>
-                      <Icon size={20} style={{ color: '#3D1878' }} />
+                  <Link href={href} className="block h-full rounded-[22px] p-6 transition-colors hover:bg-[#EEE7FA]" style={{ backgroundColor: '#F6F2FC' }}>
+                    <span className="w-11 h-11 rounded-full flex items-center justify-center mb-4 bg-white">
+                      <Icon size={20} style={{ color: '#4B1D8F' }} />
                     </span>
-                    <p className="font-bold text-sm mb-2" style={{ color: '#1E1530' }}>{label}</p>
-                    <p className="text-xs leading-relaxed" style={{ color: '#8A82A0' }}>{desc}</p>
+                    <p className="font-display text-[17px] mb-2" style={{ color: '#1E1530' }}>{label}</p>
+                    <p className="text-[14px] leading-relaxed" style={{ color: '#5F5870' }}>{desc}</p>
                   </Link>
                 </FadeIn>
               ))}
@@ -205,33 +158,35 @@ export default function BurnabyMoversPage() {
         </section>
 
         {/* Why Choose Stonegate */}
-        <section style={{ borderTop: '1px solid #E6DFF0', backgroundColor: '#3D1878' }}>
-          <div className="max-w-6xl mx-auto px-6 py-16">
+        <section>
+          <div className="max-w-6xl 3xl:max-w-7xl mx-auto px-5 sm:px-6 py-6">
+          <div className="rounded-[32px] px-6 sm:px-12 py-10 sm:py-14" style={{ backgroundColor: '#4B1D8F' }}>
             <FadeIn>
-              <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#CDBFEA' }}>Why choose us</p>
+              <p className={eyebrow} style={{ color: '#FFFFFF' }}>Why choose us</p>
               <h2 className="text-3xl font-extrabold tracking-tight mb-10" style={{ color: '#FFFFFF' }}>Why Choose Stonegate</h2>
             </FadeIn>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {whyChoose.map((item, i) => (
                 <FadeIn key={item.title} delay={i * 60}>
                   <div className="flex items-start gap-3">
-                    <CheckCircle2 size={18} className="flex-shrink-0 mt-0.5" style={{ color: '#CDBFEA' }} />
+                    
                     <div>
-                      <p className="font-bold text-sm mb-1" style={{ color: '#FFFFFF' }}>{item.title}</p>
-                      <p className="text-sm leading-relaxed" style={{ color: '#CDBFEA' }}>{item.desc}</p>
+                      <p className="font-bold text-[16px] mb-1" style={{ color: '#FFFFFF' }}>{item.title}</p>
+                      <p className="text-[15px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.82)' }}>{item.desc}</p>
                     </div>
                   </div>
                 </FadeIn>
               ))}
             </div>
           </div>
+          </div>
         </section>
 
         {/* Burnaby Areas We Serve */}
         <section>
-          <div className="max-w-6xl mx-auto px-6 py-16">
+          <div className="max-w-6xl 3xl:max-w-7xl mx-auto px-5 sm:px-6 py-10 lg:py-14">
             <FadeIn>
-              <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#4B1D8F' }}>Coverage</p>
+              <p className={`${eyebrow}`} style={{ color: '#4B1D8F' }}>Coverage</p>
               <h2 className="text-3xl font-extrabold tracking-tight mb-4" style={{ color: '#1E1530' }}>Burnaby Areas We Serve</h2>
               <p className="text-base leading-relaxed max-w-2xl mb-8" style={{ color: '#5F5870' }}>
                 From Metrotown high-rises to houses near Deer Lake, we move Burnaby residents across every neighbourhood, including:
@@ -242,9 +197,9 @@ export default function BurnabyMoversPage() {
                 <FadeIn key={area} delay={i * 40}>
                   <span
                     className="inline-flex items-center gap-2 text-sm font-semibold rounded-full px-4 py-2"
-                    style={{ backgroundColor: '#F6F2FC', border: '1px solid #E6DFF0', color: '#1E1530' }}
+                    style={{ backgroundColor: '#F6F2FC', color: '#1E1530' }}
                   >
-                    <MapPin size={13} style={{ color: '#3D1878' }} /> {area}
+                    <MapPin size={13} style={{ color: '#4B1D8F' }} /> {area}
                   </span>
                 </FadeIn>
               ))}
@@ -256,16 +211,16 @@ export default function BurnabyMoversPage() {
         </section>
 
         {/* Real Moving Jobs */}
-        <section style={{ borderTop: '1px solid #E6DFF0', backgroundColor: '#F6F2FC' }}>
-          <div className="max-w-6xl mx-auto px-6 py-16">
+        <section>
+          <div className="max-w-6xl 3xl:max-w-7xl mx-auto px-5 sm:px-6 py-10 lg:py-14">
             <FadeIn>
-              <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#4B1D8F' }}>Real moves</p>
+              <p className={`${eyebrow}`} style={{ color: '#4B1D8F' }}>Real moves</p>
               <h2 className="text-3xl font-extrabold tracking-tight mb-10" style={{ color: '#1E1530' }}>Real Moving Jobs</h2>
             </FadeIn>
             <div className="grid sm:grid-cols-3 gap-4" style={{ gridAutoRows: '300px' }}>
               {jobs.map((job, i) => (
                 <FadeIn key={job.src} delay={i * 80}>
-                  <div className="relative rounded-2xl overflow-hidden h-full" style={{ border: '1px solid #E6DFF0' }}>
+                  <div className="relative rounded-[24px] overflow-hidden h-full" style={{ backgroundColor: '#E6DFF0' }}>
                     <Image src={job.src} alt={job.alt} fill className="object-cover" style={{ objectPosition: job.position }} />
                   </div>
                 </FadeIn>
@@ -274,50 +229,26 @@ export default function BurnabyMoversPage() {
           </div>
         </section>
 
-        {/* Reviews */}
-        <section>
-          <div className="max-w-6xl mx-auto px-6 py-16">
-            <FadeIn>
-              <p className="text-xs font-bold uppercase tracking-widest text-center mb-3" style={{ color: '#4B1D8F' }}>Reviews</p>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-center mb-4" style={{ color: '#1E1530' }}>What Our Customers Say</h2>
-              <div className="flex items-center justify-center gap-2 mb-14">
-                <div className="flex items-center gap-1">
-                  {Array.from({ length: 5 }, (_, i) => (
-                    <Star key={i} size={18} fill="#D4A017" style={{ color: '#D4A017' }} />
-                  ))}
-                </div>
-                <span className="flex items-center gap-1.5 text-sm font-semibold" style={{ color: '#1E1530' }}><GoogleLogo size={16} /> 4.9 from Google reviews</span>
-              </div>
-            </FadeIn>
-            <ReviewsRow reviews={MOVING_REVIEWS} />
-            <div className="text-center">
-              <a href="https://maps.app.goo.gl/ooQYs564eGP7JZbC6" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2">
-                <Button className="text-base py-6 px-8 sg-btn font-bold border-0" style={{ backgroundColor: '#4B1D8F', color: '#FFFFFF' }}>
-                  <span className="flex items-center justify-center w-6 h-6 rounded-full bg-white"><GoogleLogo size={14} /></span> Read More Reviews on Google →
-                </Button>
-              </a>
-            </div>
-          </div>
-        </section>
+        <MovingReviews />
 
         {/* Pricing summary */}
-        <section style={{ borderTop: '1px solid #E6DFF0' }}>
+        <section>
           <div className="max-w-4xl mx-auto px-6 py-16">
             <FadeIn>
               <div
-                className="rounded-3xl overflow-hidden flex flex-col sm:flex-row items-center gap-8 p-8 sm:p-10"
-                style={{ background: 'linear-gradient(135deg, #1e3a1a 0%, #3D1878 60%, #2f5229 100%)' }}
+                className="rounded-[28px] overflow-hidden flex flex-col sm:flex-row items-center gap-8 p-8 sm:p-10"
+                style={{ backgroundColor: '#4B1D8F' }}
               >
                 <div className="flex-1">
-                  <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: '#CDBFEA' }}>Moving pricing</p>
+                  <p className={eyebrow} style={{ color: '#FFFFFF' }}>Moving pricing</p>
                   <div className="flex items-end gap-2 mb-2">
-                    <span className="text-6xl font-extrabold leading-none" style={{ color: '#FFFFFF' }}>$130</span>
-                    <span className="text-lg font-semibold mb-1" style={{ color: '#CDBFEA' }}>/hr and up</span>
+                    <span className="font-display text-6xl leading-none" style={{ color: '#FFFFFF' }}>$130</span>
+                    <span className="text-lg font-semibold mb-1" style={{ color: 'rgba(255,255,255,0.75)' }}>/hr and up</span>
                   </div>
-                  <p className="text-sm" style={{ color: '#CDBFEA' }}>2 movers from $130/hr, or 3 movers + 16&apos; truck from $170/hr. Plus a one-time flat-rate travel fee, explained upfront.</p>
+                  <p className="text-sm" style={{ color: 'rgba(255,255,255,0.82)' }}>2 movers from $130/hr, or 3 movers + 16&apos; truck from $170/hr. Plus a one-time flat-rate travel fee, explained upfront.</p>
                 </div>
                 <Link href="/pricing/moving" className="flex-shrink-0">
-                  <Button className="sg-btn text-sm font-bold px-7 py-6 border-0" style={{ backgroundColor: '#FFFFFF', color: '#3D1878' }}>
+                  <Button className="sg-btn text-sm font-bold px-7 py-6 border-0 hover:bg-[#DD5A12]" style={{ backgroundColor: '#F26B21', color: '#FFFFFF' }}>
                     See Full Pricing <ArrowRight size={15} className="ml-1" />
                   </Button>
                 </Link>
@@ -327,16 +258,18 @@ export default function BurnabyMoversPage() {
         </section>
 
         {/* FAQ */}
-        <section style={{ borderTop: '1px solid #E6DFF0' }}>
-          <div className="max-w-6xl mx-auto px-6 py-16">
+        <section>
+          <div className="max-w-6xl 3xl:max-w-7xl mx-auto px-5 sm:px-6 py-10 lg:py-14">
             <FadeIn>
-              <p className="text-xs font-bold uppercase tracking-widest mb-10" style={{ color: '#1E1530' }}>Common questions</p>
+              <p className={`${eyebrow} mb-6`} style={{ color: '#4B1D8F' }}>Common questions</p>
             </FadeIn>
-            <div className="grid md:grid-cols-2 gap-x-12 gap-y-10">
+            <div className="grid md:grid-cols-2 gap-3 sm:gap-4">
               {faqs.map(({ q, a }, i) => (
-                <FadeIn key={q} delay={i * 60}>
-                  <p className="font-bold mb-2" style={{ color: '#1E1530' }}>{q}</p>
-                  <p className="text-sm leading-relaxed" style={{ color: '#5F5870' }}>{a}</p>
+                <FadeIn key={q} delay={i * 60} className="h-full">
+                  <div className="h-full rounded-[22px] p-6" style={{ backgroundColor: '#F6F2FC' }}>
+                    <p className="font-bold text-[17px] mb-2" style={{ color: '#1E1530' }}>{q}</p>
+                    <p className="text-[15px] leading-relaxed" style={{ color: '#5F5870' }}>{a}</p>
+                  </div>
                 </FadeIn>
               ))}
             </div>
@@ -344,25 +277,31 @@ export default function BurnabyMoversPage() {
         </section>
 
         {/* Final CTA */}
-        <section style={{ borderTop: '1px solid #E6DFF0' }}>
+        <section>
           <FadeIn>
-            <div className="max-w-6xl mx-auto px-6 py-20 text-center">
-              <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4" style={{ color: '#1E1530' }}>
-                Get a Free Estimate for Your Burnaby Move
+            <div className="max-w-6xl 3xl:max-w-7xl mx-auto px-5 sm:px-6 pt-6 pb-16 lg:pb-24">
+            <div className="rounded-[32px] px-7 sm:px-12 py-10 sm:py-14 grid md:grid-cols-[1.4fr_1fr] gap-8 items-center" style={{ backgroundColor: '#4B1D8F' }}>
+              <div>
+              <p className="text-[13px] font-extrabold uppercase tracking-[0.22em] mb-3" style={{ color: 'rgba(255,255,255,0.75)' }}>Stonegate Moving Solutions</p>
+              <h2 className="text-4xl sm:text-5xl leading-[1.06] mb-4" style={{ color: '#FFFFFF' }}>
+                Get a Free Estimate for <span style={{ color: '#F26B21' }}>Your Burnaby Move</span>
               </h2>
-              <p className="text-lg mb-10 max-w-lg mx-auto" style={{ color: '#5F5870' }}>
+              <p className="text-lg mb-8 max-w-lg" style={{ color: 'rgba(255,255,255,0.82)' }}>
                 Transparent hourly pricing, no surprises.
               </p>
-              <div className="flex flex-wrap justify-center gap-4">
+              <div className="flex flex-wrap gap-4">
                 <Link href="/order">
-                  <Button className="text-base px-10 py-6 sg-btn font-bold border-0" style={{ backgroundColor: '#3D1878', color: '#FFFFFF' }}>
+                  <Button className="text-base px-10 py-6 sg-btn font-bold border-0 hover:bg-[#DD5A12]" style={{ backgroundColor: '#F26B21', color: '#FFFFFF' }}>
                     Request a Free Estimate
                   </Button>
                 </Link>
-                <PhoneLink className="inline-flex items-center justify-center text-base px-10 py-3 sg-btn font-bold" style={{ color: '#3D1878', border: '2px solid #3D1878' }}>
+                <PhoneLink className="inline-flex items-center justify-center text-base px-10 py-3 sg-btn font-bold hover:bg-white/10" style={{ color: '#FFFFFF', border: '2px solid rgba(255,255,255,0.6)' }}>
                   Call <PhoneNumber />
                 </PhoneLink>
               </div>
+              </div>
+              <HouseMark className="w-full max-w-[320px] justify-self-center md:justify-self-end" />
+            </div>
             </div>
           </FadeIn>
         </section>
@@ -370,6 +309,7 @@ export default function BurnabyMoversPage() {
       </main>
 
       <Footer />
+      <StickyCallBar watchId="booking-start" quoteHref="/order" />
     </div>
   )
 }

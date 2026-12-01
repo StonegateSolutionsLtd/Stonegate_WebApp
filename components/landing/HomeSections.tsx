@@ -8,6 +8,7 @@ import { CITIES, cityMovingHref } from '@/lib/seo/cities'
 import { MOVING_REVIEWS, movingServiceCards } from '@/lib/moving-services'
 import { CONTACT_EMAIL } from '@/lib/contact'
 import ScrollRow from '@/components/landing/ScrollRow'
+import { HouseMark } from '@/components/brand'
 
 /**
  * The homepage below the hero, in the truck's brand: white as the main colour, Stonegate purple for the brand panels
@@ -20,7 +21,6 @@ const headline = Montserrat({ subsets: ['latin'], weight: ['700', '800'] })
 const display = `${headline.className} font-bold tracking-[-0.02em]`
 
 const PURPLE = '#4B1D8F'
-const PURPLE_DEEP = '#36146B'
 const LAVENDER = '#EEE7FA'
 const CARD = '#F6F2FC'
 const PAGE = '#FFFFFF'
@@ -102,8 +102,8 @@ function Price() {
         </div>
         <div className="mt-5 max-w-[960px] mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-center gap-2 sm:gap-6">
           <p className="text-[15px] font-extrabold shrink-0 text-center" style={{ color: PURPLE }}>Both include</p>
-          <ul className="w-fit mx-auto sm:mx-0 flex flex-col sm:flex-row gap-x-6 gap-y-1.5 text-[15px]" style={{ color: INK }}>
-            {included.map(t => <li key={t} className="flex items-start gap-2.5 leading-snug"><span aria-hidden className="shrink-0 mt-[7px] w-2 h-2 rounded-full" style={{ backgroundColor: ORANGE }} />{t}</li>)}
+          <ul className="flex flex-wrap justify-center gap-2 text-[14px] sm:text-[15px] font-semibold" style={{ color: INK }}>
+            {included.map(t => <li key={t} className="rounded-full px-3.5 py-1.5" style={{ backgroundColor: CARD }}>{t}</li>)}
           </ul>
         </div>
         {/* Owner-confirmed wording: CGL covers damage to property; there is no cargo insurance, so belongings are not claimed as covered */}
@@ -249,21 +249,6 @@ function Areas() {
         <p className="mt-5 text-center"><Link href="/locations" className="inline-flex items-center gap-2 font-bold" style={{ color: PURPLE }}>View all service areas <ArrowRight size={16} aria-hidden /></Link></p>
       </div>
     </section>
-  )
-}
-
-/** The house from the truck: a white house with its orange door open, at the end of an orange path */
-function HouseMark({ className = '' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 320 240" className={className} aria-hidden>
-      <path d="M8 214 C 90 196, 150 226, 228 206 S 300 196, 316 200" fill="none" stroke={ORANGE} strokeWidth="14" strokeLinecap="round" />
-      <path d="M150 196V110l70-58 70 58v86z" fill={WHITE} />
-      <path d="M128 118l92-76 92 76" fill="none" stroke={WHITE} strokeWidth="18" strokeLinecap="round" strokeLinejoin="round" />
-      <rect x="196" y="126" width="44" height="70" rx="4" fill={PURPLE_DEEP} />
-      <path d="M196 126l30 8v70l-30-8z" fill={ORANGE} />
-      <circle cx="220" cy="168" r="3.5" fill={WHITE} />
-      <path d="M104 92l-16-12M112 70l-6-18M96 108l-20 0" stroke={ORANGE} strokeWidth="8" strokeLinecap="round" />
-    </svg>
   )
 }
 

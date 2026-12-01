@@ -12,7 +12,7 @@ const columns: { title: string; links: { label: string; href: string; desktopOnl
     title: 'Moving',
     links: [
       { label: 'Local Moving', href: '/moving' },
-      { label: 'Residential Moving', href: '/residential-moving' },
+      { label: 'House Moving', href: '/residential-moving' },
       { label: 'Apartment & Condo Moving', href: '/apartment-moving' },
       { label: 'Commercial Moving & Corporate Relocation', href: '/commercial-moving' },
       { label: 'Office Moving', href: '/office-moving' },

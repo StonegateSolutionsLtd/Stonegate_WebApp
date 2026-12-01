@@ -42,7 +42,7 @@ export const BUSINESS_PROFILES = [
 
 const MOVING_SERVICES_LD = [
   { name: 'Local Moving', path: '/moving' },
-  { name: 'Residential Moving', path: '/residential-moving' },
+  { name: 'House & Residential Moving', path: '/residential-moving' },
   { name: 'Commercial Moving & Corporate Relocation', path: '/commercial-moving' },
   { name: 'Office Moving', path: '/office-moving' },
   { name: 'Packing Services', path: '/packing-services' },

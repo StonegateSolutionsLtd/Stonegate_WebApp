@@ -463,7 +463,7 @@ export const GUIDES: Guide[] = [
       { q: 'When does the clock start?', a: 'When the crew arrives at your pickup address. It stops when the last piece is in place at the new home.' },
     ],
     related: [
-      { href: '/residential-moving', label: 'Residential Moving', text: 'House and townhouse moves across Metro Vancouver.' },
+      { href: '/residential-moving', label: 'House Moving', text: 'House and townhouse moves across Metro Vancouver.' },
       { href: '/pricing/moving', label: 'Moving Rates', text: 'Hourly rates for 2 and 3 movers, and a quick estimate by home size.' },
       { href: '/packing-services', label: 'Packing Services', text: 'Have it boxed before the crew arrives.' },
     ],
@@ -588,7 +588,7 @@ export const GUIDES: Guide[] = [
     related: [
       { href: '/pricing/moving', label: 'Moving Rates', text: 'Both crews, the 3-hour minimum and how the travel fee works.' },
       { href: '/guides/how-long-does-it-take-to-move-a-house', label: 'How Long Does a Move Take?', text: 'Average times by home size.' },
-      { href: '/residential-moving', label: 'Residential Moving', text: 'House and townhouse moves with a crew of 3.' },
+      { href: '/residential-moving', label: 'House Moving', text: 'House and townhouse moves with a crew of 3.' },
       { href: '/apartment-moving', label: 'Apartment & Condo Moving', text: 'Studios to three-bedroom suites, around elevator bookings.' },
     ],
   },
@@ -697,7 +697,7 @@ export const GUIDES: Guide[] = [
     related: [
       { href: '/guides/2-vs-3-movers', label: '2 vs. 3 Movers', text: 'Which crew is cheaper for your move.' },
       { href: '/pricing/moving', label: 'Moving Rates', text: 'Both crews and trucks, and how the travel fee works.' },
-      { href: '/residential-moving', label: 'Residential Moving', text: 'Houses and townhouses with our 26 ft truck.' },
+      { href: '/residential-moving', label: 'House Moving', text: 'Houses and townhouses with our 26 ft truck.' },
     ],
   },
   {
@@ -1051,7 +1051,7 @@ export const GUIDES: Guide[] = [
     related: [
       { href: '/pricing/moving', label: 'Moving Rates', text: 'Hourly rates for both crews, the minimum and how the travel fee works.' },
       { href: '/reviews', label: 'Customer Reviews', text: 'What our customers say about their moves.' },
-      { href: '/residential-moving', label: 'Residential Moving', text: 'House, townhouse and apartment moves across Metro Vancouver.' },
+      { href: '/residential-moving', label: 'House Moving', text: 'House, townhouse and apartment moves across Metro Vancouver.' },
       { href: '/locations/vancouver', label: 'Movers in Vancouver', text: 'Local moves within Vancouver and to the rest of Metro Vancouver.' },
     ],
   },

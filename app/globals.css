@@ -191,3 +191,14 @@
 @media (prefers-reduced-motion: reduce) {
   .sg-btn, .sg-btn:hover:not(:disabled), .sg-btn:active:not(:disabled) { transition: none; transform: none; }
 }
+
+/*
+ * Brand headlines (public site): every h1/h2 is set in the homepage's bold geometric sans, tight and in sentence weight,
+ * so pages share one voice without sharing one layout. Unlayered so it wins over older per-heading weight utilities.
+ * The admin (.admin-ui) keeps its own type.
+ */
+:is(h1, h2):not(.admin-ui *), .font-display {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}

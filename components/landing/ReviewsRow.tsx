@@ -38,8 +38,8 @@ export default function ReviewsRow({ reviews }: { reviews: Review[] }) {
         {reviews.map(review => (
           <div
             key={review.name}
-            className="flex flex-col shrink-0 p-6 rounded-2xl w-[85vw] sm:w-[300px]"
-            style={{ border: '1px solid #E6DFF0', backgroundColor: '#F6F2FC', maxWidth: '300px', scrollSnapAlign: 'start' }}
+            className="flex flex-col shrink-0 p-6 rounded-[22px] w-[85vw] sm:w-[300px]"
+            style={{ backgroundColor: '#F6F2FC', maxWidth: '300px', scrollSnapAlign: 'start' }}
           >
             <div className="flex items-center gap-3 mb-3">
               <span
@@ -52,10 +52,10 @@ export default function ReviewsRow({ reviews }: { reviews: Review[] }) {
             </div>
             <div className="flex items-center gap-1 mb-3">
               {Array.from({ length: 5 }, (_, j) => (
-                <Star key={j} size={14} fill="#D4A017" style={{ color: '#D4A017' }} />
+                <Star key={j} size={14} fill="#F5B301" style={{ color: '#F5B301' }} />
               ))}
             </div>
-            <p className="text-sm leading-relaxed" style={{ color: '#5F5870' }}>{review.text}</p>
+            <p className="text-[15px] leading-relaxed" style={{ color: '#5F5870' }}>{review.text}</p>
           </div>
         ))}
       </div>

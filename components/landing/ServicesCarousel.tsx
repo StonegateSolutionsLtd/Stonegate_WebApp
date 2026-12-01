@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 
 export interface ServiceCard {
   href: string
@@ -31,11 +31,8 @@ export default function ServicesCarousel({ cards, label }: { cards: ServiceCard[
       >
         {cards.map(c => (
           <li key={c.href} className={`snap-start shrink-0 w-[84vw] max-w-[400px] sm:w-[400px] lg:max-w-none ${oneRow ? 'lg:w-auto' : rowsOfThree ? 'lg:w-[calc((100%-4.5rem)/3)]' : 'lg:w-[calc((100%-6rem)/4)]'}`}>
-            <div
-              className="group h-full flex flex-col rounded-[28px] p-3.5 pb-5 lg:p-5 lg:pb-6 text-center transition-shadow hover:shadow-lg"
-              style={{ backgroundColor: '#FFFFFF', boxShadow: '0 6px 24px -12px rgba(30,21,48,0.18)' }}
-            >
-              <Link href={c.href} tabIndex={-1} aria-hidden className="relative block aspect-[16/9] rounded-[20px] overflow-hidden mb-4" style={{ backgroundColor: '#E6DFF0' }}>
+            <Link href={c.href} className="group h-full flex flex-col rounded-[24px] overflow-hidden transition-transform hover:-translate-y-0.5" style={{ backgroundColor: '#F6F2FC' }}>
+              <span className="relative block aspect-[16/10]" style={{ backgroundColor: '#E6DFF0' }}>
                 <Image
                   src={c.image.src}
                   alt={c.image.alt}
@@ -44,20 +41,18 @@ export default function ServicesCarousel({ cards, label }: { cards: ServiceCard[
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                   style={{ objectPosition: c.image.pos ?? 'center', filter: c.image.brightness ? `brightness(${c.image.brightness})` : undefined }}
                 />
-              </Link>
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] mb-1" style={{ color: MUTED }}>{c.kind}</p>
-              <h3 className="text-lg lg:text-xl font-extrabold uppercase tracking-tight mb-2 px-1" style={{ color: GREEN }}>
-                <Link href={c.href}>{c.name}</Link>
-              </h3>
-              <p className="text-[14px] lg:text-[15px] leading-relaxed mb-4 px-2 line-clamp-4" style={{ color: MUTED }}>{c.text}</p>
-              <Link
-                href={c.href}
-                className="mt-auto self-center inline-flex items-center gap-1.5 sg-btn px-5 py-2.5 text-[15px] font-bold hover:bg-[#4B1D8F] hover:text-[#FFFFFF]"
-                style={{ border: `2px solid ${GREEN}`, color: GREEN }}
-              >
-                Learn More <ArrowUpRight size={16} aria-hidden />
-              </Link>
-            </div>
+              </span>
+              <span className="flex items-start gap-3 p-5 pb-6">
+                <span className="min-w-0">
+                  <span className="block text-[13px] font-bold mb-1" style={{ color: MUTED }}>{c.kind}</span>
+                  <h3 className="font-display text-[19px] leading-snug" style={{ color: '#1E1530' }}>{c.name}</h3>
+                  <span className="block mt-1.5 text-[14px] lg:text-[15px] leading-relaxed line-clamp-4" style={{ color: MUTED }}>{c.text}</span>
+                </span>
+                <span className="ml-auto shrink-0 w-9 h-9 rounded-full flex items-center justify-center transition-colors group-hover:bg-[#4B1D8F] group-hover:text-white" style={{ backgroundColor: '#EEE7FA', color: GREEN }} aria-hidden>
+                  <ArrowRight size={17} />
+                </span>
+              </span>
+            </Link>
           </li>
         ))}
       </ul>

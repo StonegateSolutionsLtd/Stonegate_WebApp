@@ -47,7 +47,7 @@ export default function PriceEstimator() {
   }
 
   return (
-    <div className="rounded-3xl p-5 sm:p-8 lg:p-10 grid lg:grid-cols-[1fr_1.1fr] gap-8 lg:gap-12" style={{ backgroundColor: '#FFFFFF', boxShadow: '0 18px 48px -24px rgba(30,21,48,0.25)' }}>
+    <div className="rounded-[28px] p-5 sm:p-8 lg:p-10 grid lg:grid-cols-[1fr_1.1fr] gap-8 lg:gap-12" style={{ backgroundColor: '#FFFFFF', boxShadow: '0 18px 48px -24px rgba(30,21,48,0.25)' }}>
       <div>
         <p className="font-bold text-lg mb-4" style={{ color: INK }}>How big is your home?</p>
         <div role="radiogroup" aria-label="Home size" className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-3 gap-2.5">
@@ -60,7 +60,7 @@ export default function PriceEstimator() {
                 role="radio"
                 aria-checked={on}
                 onClick={() => setSize(k)}
-                className="rounded-2xl min-h-[60px] px-3 text-[15px] font-bold transition-[transform,background-color,color] duration-150 active:scale-[0.97]"
+                className="rounded-[22px] min-h-[60px] px-3 text-[15px] font-bold transition-[transform,background-color,color] duration-150 active:scale-[0.97]"
                 style={on
                   ? { backgroundColor: GREEN, color: CREAM }
                   : { backgroundColor: '#F6F2FC', color: INK }}
@@ -76,7 +76,7 @@ export default function PriceEstimator() {
       </div>
 
       {/* Keyed so the result fades in fresh on every choice */}
-      <div key={size} className="rounded-2xl p-6 sm:p-7 animate-in fade-in slide-in-from-bottom-2 duration-300" style={{ backgroundColor: GREEN }} aria-live="polite">
+      <div key={size} className="rounded-[22px] p-6 sm:p-7 animate-in fade-in slide-in-from-bottom-2 duration-300" style={{ backgroundColor: GREEN }} aria-live="polite">
         <div className="flex flex-wrap gap-x-6 gap-y-2 mb-5">
           <span className="flex items-center gap-2 text-sm font-semibold" style={{ color: '#CDBFEA' }}>
             <Users size={16} aria-hidden /> {CREW_LABEL[crew]} · ${rate}/hr

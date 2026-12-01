@@ -25,7 +25,7 @@ const servicesGroup: NavGroup = {
   href: '/moving',
   links: [
     { label: 'Local Moving', href: '/moving' },
-    { label: 'Residential Moving', href: '/residential-moving' },
+    { label: 'House Moving', href: '/residential-moving' },
     { label: 'Apartment & Condo Moving', href: '/apartment-moving' },
     { label: 'Commercial Moving & Corporate Relocation', href: '/commercial-moving' },
     { label: 'Office Moving', href: '/office-moving' },
@@ -72,7 +72,7 @@ const MEGA: Record<string, { kicker: string; columns: MegaColumn[]; footer?: Nav
     columns: [
       { title: 'Home moving', links: [
         { label: 'Local Moving', href: '/moving' },
-        { label: 'Residential Moving', href: '/residential-moving' },
+        { label: 'House Moving', href: '/residential-moving' },
         { label: 'Apartment & Condo Moving', href: '/apartment-moving' },
         { label: 'Senior Moving', href: '/senior-moving' },
       ] },
@@ -230,11 +230,6 @@ export default function Navbar({ minimalMobile = false }: { minimalMobile?: bool
           </Link>
 
           <nav className="hidden lg:flex items-center gap-5 xl:gap-7">
-            {!isHome && (
-              <Link href="/" className="flex items-center gap-1.5 whitespace-nowrap text-base font-extrabold transition-opacity hover:opacity-70" style={{ color: '#FFFFFF' }}>
-                <Home size={16} /> Home
-              </Link>
-            )}
             {groups.map(group => <DesktopDropdown key={group.label} group={group} />)}
             <Link href={PRICING_HREF} className="whitespace-nowrap text-base font-extrabold transition-opacity hover:opacity-70" style={{ color: '#FFFFFF' }}>
               Pricing
@@ -246,12 +241,17 @@ export default function Navbar({ minimalMobile = false }: { minimalMobile?: bool
             {/* The phone number as a solid deep-purple pill */}
             <a
               href={phone.tel}
-              className="flex items-center gap-2 rounded-full px-4 py-[9px] text-[15px] font-extrabold whitespace-nowrap transition-colors hover:bg-[#2A0F55]"
+              className="flex items-center gap-2.5 rounded-full pl-4 pr-5 py-1.5 whitespace-nowrap transition-colors hover:bg-[#2A0F55]"
               style={{ backgroundColor: '#36146B', color: '#FFFFFF', fontVariantNumeric: 'lining-nums tabular-nums' }}
             >
-              <Phone size={15} fill="currentColor" aria-hidden /> <PhoneNumber />
+              <Phone size={15} fill="currentColor" aria-hidden />
+              {/* The opening hours live with the number they apply to */}
+              <span className="flex flex-col leading-tight">
+                <span className="text-[15px] font-extrabold"><PhoneNumber /></span>
+                <span className="text-[11px] font-semibold" style={{ color: 'rgba(255,255,255,0.75)' }}>7 days a week · 6AM–10PM</span>
+              </span>
             </a>
-            {/* Get Quote, with the opening hours under it on the white page just below the bar */}
+            {/* Get Quote */}
             <div className="relative">
               <Link
                 href={MOVE_BOOK_HREF}
@@ -260,7 +260,6 @@ export default function Navbar({ minimalMobile = false }: { minimalMobile?: bool
               >
                 Get Quote
               </Link>
-              <span className={`absolute right-0 text-[13px] font-bold whitespace-nowrap leading-none pointer-events-none ${isHome ? '' : 'bg-white rounded-full px-2.5 py-1.5 shadow-[0_2px_8px_rgba(30,21,48,0.15)]'}`} style={{ top: isHome ? 'calc(100% + 20px)' : 'calc(100% + 16px)', color: '#4B1D8F' }}>7 days a week · 6AM–10PM</span>
             </div>
           </nav>
 
