@@ -883,7 +883,7 @@ export const GUIDES: Guide[] = [
       { label: 'Stonegate Moving Solutions: Moving rates', href: 'https://www.stonegatemoving.com/pricing/moving' },
     ],
     related: [
-      { href: '/residential-moving', label: 'Residential Moving', text: 'House and townhouse moves with a crew of 3.' },
+      { href: '/residential-moving', label: 'House Moving', text: 'House and townhouse moves with a crew of 3.' },
       { href: '/packing-services', label: 'Packing Services', text: 'Full or partial packing, at the moving rate.' },
       { href: '/guides/2-vs-3-movers', label: '2 vs. 3 Movers', text: 'Why a third mover usually costs less on a house.' },
       { href: '/guides/how-long-does-it-take-to-move-a-house', label: 'How Long Does a Move Take?', text: 'Average times by home size.' },
