@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { CircleCheck, Clock, HardHat, PackageCheck, ReceiptText, ShieldCheck } from 'lucide-react'
+import { Clock, HardHat, PackageCheck, ReceiptText, ShieldCheck } from 'lucide-react'
 import Navbar from '@/components/landing/Navbar'
 import Footer from '@/components/landing/Footer'
 import GoogleStars from '@/components/GoogleStars'
 import FadeIn from '@/components/landing/FadeIn'
 import StickyCallBar from '@/components/landing/StickyCallBar'
 import GoogleLogo from '@/components/GoogleLogo'
-import { MovingReviews, MovingClose, GREEN, INK, MUTED, CREAM, CLAY, LINE, eyebrow, sectionWrap } from '@/components/moving/MovingSections'
+import { MovingReviews, MovingClose, GREEN, INK, MUTED, CREAM, LINE, eyebrow, sectionWrap } from '@/components/moving/MovingSections'
 import { CITIES } from '@/lib/seo/cities'
 import { MOVE_BOOK_HREF, WORKSAFEBC_STATEMENT } from '@/lib/seo/site'
 
@@ -77,16 +77,16 @@ export default function AboutPage() {
         {/* Hero: who we are, with the crew photo in a rounded frame */}
         <section id="about-hero" style={{ backgroundColor: CREAM }}>
           <div className={`${sectionWrap} pt-10 pb-14 sm:pt-14 lg:py-16 short:py-10 grid lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-14 items-center`}>
-            <div>
-              <GoogleStars onLight className="mb-5" />
+            <div className="text-center lg:text-left">
+              <GoogleStars onLight className="mb-5 mx-auto lg:mx-0" />
               <p className={eyebrow} style={{ color: GREEN }}>About Stonegate</p>
               <h1 className="text-[2.6rem] sm:text-6xl short:text-[3.4rem] font-extrabold tracking-tight leading-[1.02] mb-5" style={{ color: INK }}>
-                Meet the <span style={{ color: CLAY }}>Stonegate Crew</span>
+                Meet the <span style={{ color: GREEN }}>Stonegate Crew</span>
               </h1>
-              <p className="text-[18px] sm:text-xl leading-relaxed max-w-[520px] mb-8" style={{ color: MUTED }}>
-                A young, local moving team from Burnaby, making moves across Metro Vancouver feel effortless. The people who answer your call are the people who show up with the truck.
+              <p className="text-[18px] sm:text-xl leading-relaxed max-w-[520px] mb-8 mx-auto lg:mx-0" style={{ color: MUTED }}>
+                A young, local moving team from Burnaby, making moves across Metro Vancouver feel effortless.
               </p>
-              <ul className="grid grid-cols-3 max-w-[520px]" style={{ borderTop: `1px solid ${LINE}` }}>
+              <ul className="grid grid-cols-3 max-w-[520px] mx-auto lg:mx-0 text-left" style={{ backgroundColor: CREAM }}>
                 {facts.map((f, i) => (
                   <li key={f.small} className={`pt-5 ${i ? 'pl-4 sm:pl-6' : ''}`} style={i ? { borderLeft: `1px solid ${LINE}` } : undefined}>
                     <p className="flex items-center gap-1.5 text-2xl sm:text-3xl font-extrabold tracking-tight" style={{ color: INK }}>
@@ -99,7 +99,7 @@ export default function AboutPage() {
             </div>
 
             <div className="relative">
-              <div className="relative rounded-[28px] overflow-hidden aspect-[4/3] shadow-[0_24px_60px_-28px_rgba(26,23,20,0.45)]" style={{ backgroundColor: LINE }}>
+              <div className="relative rounded-[28px] overflow-hidden aspect-[4/3] shadow-[0_24px_60px_-28px_rgba(30,21,48,0.45)]" style={{ backgroundColor: LINE }}>
                 <Image
                   src="/about/photo-3.jpg"
                   alt="The three-person Stonegate crew standing in front of the moving truck"
@@ -111,7 +111,7 @@ export default function AboutPage() {
                   style={{ objectPosition: 'center 60%' }}
                 />
               </div>
-              <div className="absolute -bottom-6 left-4 sm:left-6 lg:-left-6 flex items-center gap-3 rounded-2xl px-4 py-3 bg-white shadow-[0_12px_32px_-12px_rgba(26,23,20,0.35)]">
+              <div className="absolute -bottom-6 left-4 sm:left-6 lg:-left-6 flex items-center gap-3 rounded-[22px] px-4 py-3 bg-white shadow-[0_12px_32px_-12px_rgba(30,21,48,0.35)]">
                 <span className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: GREEN }}>
                   <ShieldCheck size={20} style={{ color: CREAM }} aria-hidden />
                 </span>
@@ -125,13 +125,13 @@ export default function AboutPage() {
         </section>
 
         {/* Our story */}
-        <section style={{ borderTop: `1px solid ${LINE}`, backgroundColor: CREAM }}>
-          <div className={`${sectionWrap} py-16 sm:py-24 grid md:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-16 items-center`}>
+        <section style={{ backgroundColor: CREAM }}>
+          <div className={`${sectionWrap} py-10 lg:py-16 grid md:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-16 items-center`}>
             <FadeIn>
               <div>
                 <p className={eyebrow} style={{ color: GREEN }}>Our story</p>
                 <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.05] mb-7" style={{ color: INK }}>
-                  Moving Should Be Easy. <span style={{ color: CLAY }}>So We Made It That Way.</span>
+                  Moving Should Be Easy. <span style={{ color: GREEN }}>So We Made It That Way.</span>
                 </h2>
                 <div className="flex flex-col gap-5 text-[17px] sm:text-lg leading-relaxed" style={{ color: INK }}>
                   <p>
@@ -147,7 +147,7 @@ export default function AboutPage() {
               </div>
             </FadeIn>
             <FadeIn delay={120}>
-              <div className="relative rounded-3xl overflow-hidden aspect-[4/5] max-w-[460px] mx-auto md:ml-auto" style={{ backgroundColor: LINE }}>
+              <div className="relative rounded-[28px] overflow-hidden aspect-[4/5] max-w-[460px] mx-auto md:ml-auto" style={{ backgroundColor: LINE }}>
                 <Image src="/about/photo-6.png" alt="The Stonegate crew sitting on the roof of their moving truck" fill sizes="(max-width: 768px) 100vw, 460px" className="object-cover" style={{ objectPosition: 'center 48%' }} />
               </div>
             </FadeIn>
@@ -155,8 +155,8 @@ export default function AboutPage() {
         </section>
 
         {/* What we stand for, each with a photo */}
-        <section style={{ borderTop: `1px solid ${LINE}`, backgroundColor: '#F5F0EB' }}>
-          <div className={`${sectionWrap} py-16 sm:py-20`}>
+        <section style={{ backgroundColor: CREAM }}>
+          <div className={`${sectionWrap} py-10 lg:py-14`}>
             <FadeIn>
               <p className={`${eyebrow} text-center`} style={{ color: GREEN }}>What we stand for</p>
               <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-center mb-10 sm:mb-14" style={{ color: INK }}>How We Work on Every Move</h2>
@@ -165,10 +165,10 @@ export default function AboutPage() {
               {values.map(({ Icon, title, text, photo }, i) => (
                 <li key={title}>
                   <FadeIn delay={i * 100} className="h-full">
-                    <div className="h-full rounded-3xl overflow-hidden flex flex-col" style={{ backgroundColor: '#FFFFFF' }}>
+                    <div className="h-full rounded-[28px] overflow-hidden flex flex-col" style={{ backgroundColor: '#FFFFFF' }}>
                       <div className="relative aspect-[4/3]" style={{ backgroundColor: LINE }}>
                         <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" style={{ objectPosition: photo.pos }} />
-                        <span className="absolute left-4 -bottom-6 w-12 h-12 rounded-2xl flex items-center justify-center" style={{ backgroundColor: GREEN }}>
+                        <span className="absolute left-4 -bottom-6 w-12 h-12 rounded-[22px] flex items-center justify-center" style={{ backgroundColor: GREEN }}>
                           <Icon size={22} style={{ color: CREAM }} aria-hidden />
                         </span>
                       </div>
@@ -194,7 +194,7 @@ export default function AboutPage() {
 
         {/* How a move with us works, step by step */}
         <section style={{ backgroundColor: CREAM }}>
-          <div className={`${sectionWrap} py-16 sm:py-20 grid lg:grid-cols-[0.85fr_1.15fr] gap-10 lg:gap-16`}>
+          <div className={`${sectionWrap} py-10 lg:py-14 grid lg:grid-cols-[0.85fr_1.15fr] gap-10 lg:gap-16`}>
             <FadeIn>
               <p className={eyebrow} style={{ color: GREEN }}>How we work</p>
               <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-[1.1] mb-5" style={{ color: INK }}>
@@ -203,11 +203,9 @@ export default function AboutPage() {
               <p className="text-[17px] leading-relaxed mb-8" style={{ color: MUTED }}>
                 Everything that affects your price is settled before moving day, so the day itself is just the move.
               </p>
-              <ul className="flex flex-col gap-3">
-                {included.map(item => (
-                  <li key={item} className="flex items-start gap-3 text-[16px] font-semibold" style={{ color: INK }}>
-                    <CircleCheck size={20} className="shrink-0 mt-0.5" style={{ color: GREEN }} aria-hidden /> {item}
-                  </li>
+              <ul className="rounded-[22px] px-5 py-1" style={{ backgroundColor: '#F6F2FC' }}>
+                {included.map((item, n) => (
+                  <li key={item} className="py-3 text-[16px] font-semibold" style={{ color: INK, borderTop: n ? `1px solid ${LINE}` : undefined }}>{item}</li>
                 ))}
               </ul>
             </FadeIn>
@@ -215,8 +213,8 @@ export default function AboutPage() {
               {steps.map((st, i) => (
                 <li key={st.title}>
                   <FadeIn delay={i * 80}>
-                    <div className="flex gap-5 rounded-3xl p-6 sm:p-7 bg-white" style={{ border: `1px solid ${LINE}` }}>
-                      <span className="w-11 h-11 rounded-full flex items-center justify-center shrink-0 text-lg font-extrabold" style={{ backgroundColor: '#E8F0E6', color: GREEN }}>{i + 1}</span>
+                    <div className="flex gap-5 rounded-[28px] p-6 sm:p-7 " style={{ backgroundColor: '#F6F2FC' }}>
+                      <span className="w-11 h-11 rounded-full flex items-center justify-center shrink-0 text-lg font-extrabold" style={{ backgroundColor: '#EEE7FA', color: GREEN }}>{i + 1}</span>
                       <div>
                         <h3 className="text-lg sm:text-xl font-extrabold mb-1.5" style={{ color: INK }}>{st.title}</h3>
                         <p className="text-base leading-relaxed" style={{ color: MUTED }}>{st.text}</p>
@@ -230,18 +228,18 @@ export default function AboutPage() {
         </section>
 
         {/* The crew in action: swipe row on phones, grid on desktop */}
-        <section style={{ borderTop: `1px solid ${LINE}`, backgroundColor: CREAM }}>
-          <div className={`${sectionWrap} pt-16 sm:pt-20`}>
+        <section style={{ backgroundColor: CREAM }}>
+          <div className={`${sectionWrap} pt-10 lg:pt-14`}>
             <FadeIn>
               <p className={eyebrow} style={{ color: GREEN }}>The team in action</p>
               <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-8" style={{ color: INK }}>A Day on the Job</h2>
             </FadeIn>
           </div>
-          <ul className="flex lg:grid lg:grid-cols-4 gap-4 lg:gap-5 overflow-x-auto snap-x snap-mandatory px-6 pb-16 sm:pb-20 scroll-px-6 max-w-6xl 3xl:max-w-7xl mx-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <ul className="flex lg:grid lg:grid-cols-4 gap-4 lg:gap-5 overflow-x-auto snap-x snap-mandatory px-6 pb-10 lg:pb-14 scroll-px-6 max-w-6xl 3xl:max-w-7xl mx-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {gallery.map((g, i) => (
               <li key={g.src} className="snap-start shrink-0 w-[72vw] max-w-[300px] lg:w-auto lg:max-w-none">
                 <FadeIn delay={i * 80}>
-                  <figure className="relative aspect-[3/4] rounded-2xl overflow-hidden group" style={{ backgroundColor: LINE }}>
+                  <figure className="relative aspect-[3/4] rounded-[22px] overflow-hidden group" style={{ backgroundColor: LINE }}>
                     <Image src={g.src} alt={g.alt} fill sizes="(max-width: 1024px) 72vw, 25vw" className="object-cover transition-transform duration-700 group-hover:scale-105" style={{ objectPosition: g.pos, filter: g.brightness ? `brightness(${g.brightness})` : undefined }} />
                     <figcaption className="absolute inset-x-0 bottom-0 p-4 pt-12 text-[15px] font-bold" style={{ color: '#FFFFFF', background: 'linear-gradient(to top, rgba(0,0,0,0.7), transparent)' }}>
                       {g.caption}
@@ -258,6 +256,7 @@ export default function AboutPage() {
         <MovingClose
           heading="Ready to work with us?"
           text="Pick a day and time online in a couple of minutes, or call and we will book it with you."
+          art="mascot"
         />
       </main>
 

@@ -6,7 +6,7 @@ import Navbar from '@/components/landing/Navbar'
 import Footer from '@/components/landing/Footer'
 import GoogleLogo from '@/components/GoogleLogo'
 import ReviewsGrid from '@/components/reviews/ReviewsGrid'
-import { GREEN, INK, MUTED, CREAM, CLAY, LINE, MASCOT, eyebrow, sectionWrap } from '@/components/moving/MovingSections'
+import { GREEN, INK, MUTED, CREAM, MASCOT, eyebrow, sectionWrap } from '@/components/moving/MovingSections'
 import { BUSINESS_PROFILES, MOVE_BOOK_HREF, SITE_URL, breadcrumbLd } from '@/lib/seo/site'
 import { JsonLd } from '@/components/seo/SeoBlocks'
 import { GOOGLE_MOVING_REVIEWS } from '@/lib/reviews'
@@ -55,7 +55,7 @@ export default function ReviewsPage() {
                 <div>
                   <p className={eyebrow} style={{ color: GREEN }}>Google reviews</p>
                   <h1 className="text-[2.3rem] min-[400px]:text-[2.5rem] sm:text-6xl font-extrabold tracking-tight leading-[1.02]" style={{ color: INK }}>
-                    Stonegate Moving <span style={{ color: CLAY }}>Reviews</span>
+                    Stonegate Moving <span style={{ color: GREEN }}>Reviews</span>
                   </h1>
                 </div>
                 <div className="lg:hidden relative shrink-0 w-[130px] min-[400px]:w-[140px] sm:w-[190px] aspect-square -mb-1">
@@ -76,8 +76,8 @@ export default function ReviewsPage() {
               href={GOOGLE_PROFILE}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex-1 min-w-0 flex flex-col rounded-3xl p-5 sm:p-7 bg-white transition-shadow hover:shadow-[0_16px_40px_-20px_rgba(26,23,20,0.35)]"
-              style={{ border: `1px solid ${LINE}` }}
+              className="group flex-1 min-w-0 flex flex-col rounded-[28px] p-5 sm:p-7 bg-white transition-shadow hover:shadow-[0_16px_40px_-20px_rgba(30,21,48,0.35)]"
+              style={{ backgroundColor: '#F6F2FC' }}
             >
               <span className="flex items-center gap-3 mb-2">
                 <GoogleLogo size={28} />
@@ -95,7 +95,7 @@ export default function ReviewsPage() {
           </div>
         </section>
 
-        <section style={{ borderTop: `1px solid ${LINE}` }}>
+        <section style={{ backgroundColor: CREAM }}>
           <div className={`${sectionWrap} py-10 sm:py-14`}>
             <ReviewsGrid />
             <p className="mt-4 text-sm" style={{ color: MUTED }}>
@@ -106,14 +106,14 @@ export default function ReviewsPage() {
         </section>
 
         {/* Ask past customers for a review; a quiet link for anyone planning a move */}
-        <section style={{ borderTop: `1px solid ${LINE}`, backgroundColor: '#F5F0EB' }}>
+        <section style={{ backgroundColor: CREAM }}>
           <div className={`${sectionWrap} py-14 sm:py-16 flex flex-col md:flex-row md:items-center justify-between gap-6`}>
             <div>
               <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2" style={{ color: INK }}>Moved with Stonegate?</h2>
               <p className="text-[17px]" style={{ color: MUTED }}>Tell others how it went. Every review helps a small local crew.</p>
             </div>
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
-              <a href={GOOGLE_PROFILE} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full min-h-[52px] px-6 font-bold whitespace-nowrap transition-[transform,background-color] active:scale-[0.97] hover:bg-[#00341A]" style={{ backgroundColor: GREEN, color: CREAM }}>
+              <a href={GOOGLE_PROFILE} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 sg-btn min-h-[52px] px-6 font-bold whitespace-nowrap hover:bg-[#36146B]" style={{ backgroundColor: GREEN, color: CREAM }}>
                 <span className="flex items-center justify-center w-6 h-6 rounded-full bg-white"><GoogleLogo size={14} /></span> Leave a Google review
               </a>
               <Link href={MOVE_BOOK_HREF} className="inline-flex items-center gap-1.5 font-bold whitespace-nowrap hover:underline underline-offset-4" style={{ color: GREEN }}>
