@@ -82,13 +82,13 @@ export default function PriceEstimator() {
             <Users size={16} aria-hidden /> {CREW_LABEL[crew]} · ${rate}/hr
           </span>
           <span className="flex items-center gap-2 text-sm font-semibold" style={{ color: '#CDBFEA' }}>
-            <Clock size={16} aria-hidden /> {hours ? (hours[0] === hours[1] ? `About ${hours[0]} hours` : `${hours[0]}–${hours[1]} hours`) : 'About 6 hours to a full day'}
+            <Clock size={16} aria-hidden /> {hours ? (hours[0] === hours[1] ? `About ${hours[0]} hours` : `${hours[0]}-${hours[1]} hours`) : 'About 6 hours to a full day'}
           </span>
         </div>
         {hours ? (
           <p className="flex flex-wrap items-end gap-x-2 leading-none" style={{ color: CREAM }}>
             <span className="text-[2.6rem] min-[400px]:text-5xl sm:text-6xl font-extrabold tracking-tight whitespace-nowrap">
-              {money(rate * Math.max(MIN_HOURS, hours[0]))}{hours[1] > hours[0] && <>–{money(rate * hours[1])}</>}
+              {money(rate * Math.max(MIN_HOURS, hours[0]))}{hours[1] > hours[0] && <>-{money(rate * hours[1])}</>}
             </span>
             <span className="text-base font-semibold mb-1.5" style={{ color: '#CDBFEA' }}>+ fixed travel fee + GST</span>
           </p>

@@ -26,7 +26,7 @@ export default function AdminSidebar() {
         .adm-sidebar {
           width: 220px;
           min-width: 220px;
-          background: #254220;
+          background: #4B1D8F;
           display: flex;
           flex-direction: column;
           position: sticky;
@@ -44,7 +44,7 @@ export default function AdminSidebar() {
           .adm-mobile-bar {
             display: flex;
             align-items: center;
-            background: #254220;
+            background: #4B1D8F;
             padding: 10px 12px;
             gap: 6px;
             overflow-x: auto;
@@ -59,7 +59,7 @@ export default function AdminSidebar() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <Image src="/logo.png" alt="Stonegate" width={28} height={28} style={{ objectFit: 'contain', filter: 'brightness(0) invert(1)', flexShrink: 0 }} />
             <div>
-              <div style={{ color: 'white', fontWeight: 700, fontSize: '13px', lineHeight: 1.2 }}>Admin Panel</div>
+              <div className="font-display" style={{ color: 'white', fontSize: '14px', lineHeight: 1.2 }}>Admin Panel</div>
               <div style={{ color: 'rgba(255,255,255,0.45)', fontSize: '10px', marginTop: '2px' }}>Stonegate Moving</div>
             </div>
           </div>
@@ -75,11 +75,12 @@ export default function AdminSidebar() {
                 href={item.href}
                 style={{
                   display: 'flex', alignItems: 'center', gap: '10px',
-                  padding: '9px 10px', borderRadius: '8px', marginBottom: '2px',
+                  padding: '9px 10px', borderRadius: '10px', marginBottom: '2px',
                   textDecoration: 'none',
-                  background: active ? 'rgba(255,255,255,0.15)' : 'transparent',
-                  color: active ? 'white' : 'rgba(255,255,255,0.6)',
-                  fontSize: '13px', fontWeight: active ? 600 : 400,
+                  background: active ? 'rgba(255,255,255,0.14)' : 'transparent',
+                  boxShadow: active ? 'inset 3px 0 0 #F26B21' : 'none',
+                  color: active ? 'white' : 'rgba(255,255,255,0.68)',
+                  fontSize: '13px', fontWeight: active ? 700 : 500,
                 }}
               >
                 <span style={{ fontSize: '14px' }}>{item.icon}</span>
@@ -116,9 +117,9 @@ export default function AdminSidebar() {
               style={{
                 padding: '5px 10px', borderRadius: '20px',
                 textDecoration: 'none', whiteSpace: 'nowrap',
-                background: active ? 'rgba(255,255,255,0.18)' : 'transparent',
-                color: active ? 'white' : 'rgba(255,255,255,0.6)',
-                fontSize: '12px', fontWeight: active ? 600 : 400,
+                background: active ? '#F26B21' : 'transparent',
+                color: active ? 'white' : 'rgba(255,255,255,0.7)',
+                fontSize: '12px', fontWeight: active ? 700 : 500,
               }}
             >
               {item.label}

@@ -7,6 +7,6 @@ export const metadata: Metadata = {
 }
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  // .admin-ui keeps the admin out of the public site's headline styling; NoAdminTracking keeps admin visits out of GA4 and Ads
-  return <div className="admin-ui contents"><NoAdminTracking />{children}</div>
+  // NoAdminTracking keeps admin visits out of GA4 and Ads
+  return <><NoAdminTracking />{children}</>
 }

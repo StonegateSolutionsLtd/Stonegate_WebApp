@@ -3,7 +3,7 @@ export const SIZE_SHORT: Record<string, string> = {
 }
 
 export const TYPE_STYLE = {
-  moving: { bg: '#D6E8D3', color: '#254220', icon: '🚛' },
+  moving: { bg: '#EEE7FA', color: '#4B1D8F', icon: '🚛' },
   junk_removal: { bg: '#FDE4C8', color: '#9A4B12', icon: '🗑️' },
 } as const
 
