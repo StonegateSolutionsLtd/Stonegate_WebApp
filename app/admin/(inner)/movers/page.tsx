@@ -86,13 +86,13 @@ export default async function MoversPage({ searchParams }: { searchParams: Promi
   return (
     <div style={{ padding: '24px 20px', maxWidth: '1200px', margin: '0 auto' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', marginBottom: '10px' }}>
-        <h1 style={{ color: '#254220', fontSize: '20px', fontWeight: 700, margin: 0 }}>Movers &amp; Payroll</h1>
+        <h1 style={{ color: '#4B1D8F', fontSize: '20px', fontWeight: 700, margin: 0 }}>Movers &amp; Payroll</h1>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
           <MoversWeekNav weekStartStr={weekStartStr} label={weekLabel} />
           <AddMoverButton />
         </div>
       </div>
-      <p style={{ fontSize: '12px', color: '#9A8E83', margin: '0 0 16px' }}>
+      <p style={{ fontSize: '12px', color: '#8A82A0', margin: '0 0 16px' }}>
         Hours are logged per calendar job — assign movers from the Calendar tab, then fill in hours here once a job is done. Payments are tracked against this pay period, however early you pay. Any unpaid balance carries forward to the next week until it&apos;s settled.
       </p>
 

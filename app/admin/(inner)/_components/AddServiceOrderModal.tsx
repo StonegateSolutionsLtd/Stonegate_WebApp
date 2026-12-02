@@ -71,12 +71,12 @@ export default function AddServiceOrderModal({ orderType }: Props) {
   }
 
   const inp: React.CSSProperties = {
-    width: '100%', padding: '9px 12px', border: '1.5px solid #E8E0D5',
+    width: '100%', padding: '9px 12px', border: '1.5px solid #E6DFF0',
     borderRadius: '8px', fontSize: '14px', outline: 'none', boxSizing: 'border-box',
     background: 'white',
   }
   const lbl: React.CSSProperties = {
-    display: 'block', fontSize: '12px', fontWeight: 600, color: '#6B5E54', marginBottom: '4px',
+    display: 'block', fontSize: '12px', fontWeight: 600, color: '#5F5870', marginBottom: '4px',
   }
   const row2: React.CSSProperties = { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }
 
@@ -84,7 +84,7 @@ export default function AddServiceOrderModal({ orderType }: Props) {
     <>
       <button
         onClick={() => setOpen(true)}
-        style={{ background: '#254220', color: 'white', border: 'none', borderRadius: '8px', padding: '9px 16px', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}
+        style={{ background: '#4B1D8F', color: 'white', border: 'none', borderRadius: '8px', padding: '9px 16px', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}
       >
         + Add Order
       </button>
@@ -95,14 +95,14 @@ export default function AddServiceOrderModal({ orderType }: Props) {
           onClick={e => e.target === e.currentTarget && setOpen(false)}
         >
           <div style={{ background: 'white', borderRadius: '16px', width: '100%', maxWidth: '520px', overflow: 'hidden', boxShadow: '0 20px 60px rgba(0,0,0,0.2)' }}>
-            <div style={{ background: '#254220', padding: '16px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ background: '#4B1D8F', padding: '16px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span style={{ color: 'white', fontWeight: 700, fontSize: '15px' }}>Add {TYPE_LABELS[orderType]} Order</span>
               <button onClick={() => setOpen(false)} style={{ background: 'transparent', border: 'none', color: 'rgba(255,255,255,0.7)', fontSize: '20px', cursor: 'pointer', lineHeight: 1 }}>×</button>
             </div>
 
             <form onSubmit={handleSubmit} style={{ padding: '20px' }}>
               <div style={{ marginBottom: '16px' }}>
-                <div style={{ fontSize: '11px', fontWeight: 700, color: '#9A8E83', letterSpacing: '1px', marginBottom: '10px' }}>CUSTOMER</div>
+                <div style={{ fontSize: '11px', fontWeight: 700, color: '#8A82A0', letterSpacing: '1px', marginBottom: '10px' }}>CUSTOMER</div>
                 <div style={row2}>
                   <div>
                     <label style={lbl}>Full Name *</label>
@@ -120,7 +120,7 @@ export default function AddServiceOrderModal({ orderType }: Props) {
               </div>
 
               <div style={{ marginBottom: '16px' }}>
-                <div style={{ fontSize: '11px', fontWeight: 700, color: '#9A8E83', letterSpacing: '1px', marginBottom: '10px' }}>SERVICE DETAILS</div>
+                <div style={{ fontSize: '11px', fontWeight: 700, color: '#8A82A0', letterSpacing: '1px', marginBottom: '10px' }}>SERVICE DETAILS</div>
                 <div>
                   <label style={lbl}>Address *</label>
                   <input style={inp} required value={form.address} onChange={e => set('address', e.target.value)} placeholder="123 Main St, Vancouver" />
@@ -145,7 +145,7 @@ export default function AddServiceOrderModal({ orderType }: Props) {
               </div>
 
               <div style={{ marginBottom: '16px' }}>
-                <div style={{ fontSize: '11px', fontWeight: 700, color: '#9A8E83', letterSpacing: '1px', marginBottom: '10px' }}>WHERE DID THE CLIENT COME FROM?</div>
+                <div style={{ fontSize: '11px', fontWeight: 700, color: '#8A82A0', letterSpacing: '1px', marginBottom: '10px' }}>WHERE DID THE CLIENT COME FROM?</div>
                 <LeadSourcePicker value={form.leadSource} onChange={v => set('leadSource', v)} />
               </div>
 
@@ -153,12 +153,12 @@ export default function AddServiceOrderModal({ orderType }: Props) {
 
               <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end' }}>
                 <button type="button" onClick={() => setOpen(false)}
-                  style={{ padding: '10px 20px', border: '1.5px solid #E8E0D5', borderRadius: '8px', background: 'white', color: '#6B5E54', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}
+                  style={{ padding: '10px 20px', border: '1.5px solid #E6DFF0', borderRadius: '8px', background: 'white', color: '#5F5870', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}
                 >
                   Cancel
                 </button>
                 <button type="submit" disabled={saving}
-                  style={{ padding: '10px 24px', background: saving ? '#9A8E83' : '#254220', color: 'white', border: 'none', borderRadius: '8px', fontSize: '13px', fontWeight: 700, cursor: saving ? 'not-allowed' : 'pointer' }}
+                  style={{ padding: '10px 24px', background: saving ? '#8A82A0' : '#4B1D8F', color: 'white', border: 'none', borderRadius: '8px', fontSize: '13px', fontWeight: 700, cursor: saving ? 'not-allowed' : 'pointer' }}
                 >
                   {saving ? 'Saving…' : 'Create Order'}
                 </button>

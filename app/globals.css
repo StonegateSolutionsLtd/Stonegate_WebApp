@@ -195,9 +195,9 @@
 /*
  * Brand headlines (public site): every h1/h2 is set in the homepage's bold geometric sans, tight and in sentence weight,
  * so pages share one voice without sharing one layout. Unlayered so it wins over older per-heading weight utilities.
- * The admin (.admin-ui) keeps its own type.
+ * The admin uses it too, so it looks like part of the same brand.
  */
-:is(h1, h2):not(.admin-ui *), .font-display {
+:is(h1, h2), .font-display {
   font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   font-weight: 700;
   letter-spacing: -0.02em;

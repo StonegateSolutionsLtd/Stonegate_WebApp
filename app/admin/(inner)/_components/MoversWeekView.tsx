@@ -53,33 +53,33 @@ export default function MoversWeekView({ movers, assignments, payments, carryove
   return (
     <div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginBottom: '16px' }}>
-        <div style={{ flex: '1 1 140px', background: 'white', border: '1px solid #F5F0EB', borderRadius: '10px', padding: '12px 14px' }}>
-          <div style={{ fontSize: '11px', color: '#9A8E83', fontWeight: 700, letterSpacing: '0.4px' }}>TOTAL HOURS</div>
-          <div style={{ fontSize: '18px', fontWeight: 700, color: '#254220' }}>{totals.hours.toFixed(2)}</div>
+        <div style={{ flex: '1 1 140px', background: 'white', border: '1px solid #F6F2FC', borderRadius: '10px', padding: '12px 14px' }}>
+          <div style={{ fontSize: '11px', color: '#8A82A0', fontWeight: 700, letterSpacing: '0.4px' }}>TOTAL HOURS</div>
+          <div style={{ fontSize: '18px', fontWeight: 700, color: '#4B1D8F' }}>{totals.hours.toFixed(2)}</div>
         </div>
-        <div style={{ flex: '1 1 140px', background: 'white', border: '1px solid #F5F0EB', borderRadius: '10px', padding: '12px 14px' }}>
-          <div style={{ fontSize: '11px', color: '#9A8E83', fontWeight: 700, letterSpacing: '0.4px' }}>OWED THIS WEEK</div>
-          <div style={{ fontSize: '18px', fontWeight: 700, color: '#254220' }}>{money(totals.owed)}</div>
+        <div style={{ flex: '1 1 140px', background: 'white', border: '1px solid #F6F2FC', borderRadius: '10px', padding: '12px 14px' }}>
+          <div style={{ fontSize: '11px', color: '#8A82A0', fontWeight: 700, letterSpacing: '0.4px' }}>OWED THIS WEEK</div>
+          <div style={{ fontSize: '18px', fontWeight: 700, color: '#4B1D8F' }}>{money(totals.owed)}</div>
         </div>
-        <div style={{ flex: '1 1 140px', background: 'white', border: '1px solid #F5F0EB', borderRadius: '10px', padding: '12px 14px' }}>
-          <div style={{ fontSize: '11px', color: '#9A8E83', fontWeight: 700, letterSpacing: '0.4px' }}>PAID THIS WEEK</div>
-          <div style={{ fontSize: '18px', fontWeight: 700, color: '#254220' }}>{money(totals.paid)}</div>
+        <div style={{ flex: '1 1 140px', background: 'white', border: '1px solid #F6F2FC', borderRadius: '10px', padding: '12px 14px' }}>
+          <div style={{ fontSize: '11px', color: '#8A82A0', fontWeight: 700, letterSpacing: '0.4px' }}>PAID THIS WEEK</div>
+          <div style={{ fontSize: '18px', fontWeight: 700, color: '#4B1D8F' }}>{money(totals.paid)}</div>
         </div>
-        <div style={{ flex: '1 1 140px', background: totals.remaining > 0.004 ? '#FDE4C8' : '#D6E8D3', border: '1px solid #F5F0EB', borderRadius: '10px', padding: '12px 14px' }}>
-          <div style={{ fontSize: '11px', color: '#6B5E54', fontWeight: 700, letterSpacing: '0.4px' }}>REMAINING (ALL-TIME)</div>
-          <div style={{ fontSize: '18px', fontWeight: 700, color: totals.remaining > 0.004 ? '#9A4B12' : '#254220' }}>{money(totals.remaining)}</div>
+        <div style={{ flex: '1 1 140px', background: totals.remaining > 0.004 ? '#FDE4C8' : '#EEE7FA', border: '1px solid #F6F2FC', borderRadius: '10px', padding: '12px 14px' }}>
+          <div style={{ fontSize: '11px', color: '#5F5870', fontWeight: 700, letterSpacing: '0.4px' }}>REMAINING (ALL-TIME)</div>
+          <div style={{ fontSize: '18px', fontWeight: 700, color: totals.remaining > 0.004 ? '#9A4B12' : '#4B1D8F' }}>{money(totals.remaining)}</div>
         </div>
       </div>
 
       {hiddenInactiveCount > 0 && (
-        <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', color: '#6B5E54', marginBottom: '14px', cursor: 'pointer' }}>
+        <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', color: '#5F5870', marginBottom: '14px', cursor: 'pointer' }}>
           <input type="checkbox" checked={showInactive} onChange={e => setShowInactive(e.target.checked)} />
           Show {hiddenInactiveCount} inactive mover{hiddenInactiveCount === 1 ? '' : 's'} with no activity this week
         </label>
       )}
 
       {visibleMovers.length === 0 ? (
-        <div style={{ background: 'white', border: '1px solid #F5F0EB', borderRadius: '12px', padding: '32px', textAlign: 'center', color: '#9A8E83', fontSize: '13px' }}>
+        <div style={{ background: 'white', border: '1px solid #F6F2FC', borderRadius: '12px', padding: '32px', textAlign: 'center', color: '#8A82A0', fontSize: '13px' }}>
           No movers yet — add your crew with the button above.
         </div>
       ) : (

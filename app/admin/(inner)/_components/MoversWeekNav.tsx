@@ -30,18 +30,18 @@ export default function MoversWeekNav({ weekStartStr, label }: { weekStartStr: s
 
   const btn: React.CSSProperties = {
     width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center',
-    border: '1.5px solid #E8E0D5', borderRadius: '8px', background: 'white', color: '#254220',
+    border: '1.5px solid #E6DFF0', borderRadius: '8px', background: 'white', color: '#4B1D8F',
     fontSize: '15px', fontWeight: 700, cursor: 'pointer',
   }
 
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
       <button style={btn} onClick={() => go(shiftWeek(weekStartStr, -1))} aria-label="Previous week">‹</button>
-      <span style={{ fontSize: '14px', fontWeight: 700, color: '#1A1714', minWidth: '190px', textAlign: 'center' }}>{label}</span>
+      <span style={{ fontSize: '14px', fontWeight: 700, color: '#1E1530', minWidth: '190px', textAlign: 'center' }}>{label}</span>
       <button style={btn} onClick={() => go(shiftWeek(weekStartStr, 1))} aria-label="Next week">›</button>
       <button
         onClick={() => go(currentWeekStart())}
-        style={{ padding: '0 12px', height: '32px', border: '1.5px solid #E8E0D5', borderRadius: '8px', background: 'white', color: '#6B5E54', fontSize: '12px', fontWeight: 600, cursor: 'pointer', marginLeft: '4px' }}
+        style={{ padding: '0 12px', height: '32px', border: '1.5px solid #E6DFF0', borderRadius: '8px', background: 'white', color: '#5F5870', fontSize: '12px', fontWeight: 600, cursor: 'pointer', marginLeft: '4px' }}
       >
         This Week
       </button>

@@ -28,18 +28,18 @@ export default function CalendarGrid({ weeks, jobsByDate }: Props) {
   return (
     <>
       <style>{`
-        .cal-card { background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); border: 1px solid #F5F0EB; overflow: hidden; }
+        .cal-card { background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); border: 1px solid #F6F2FC; overflow: hidden; }
         .cal-header-row, .cal-week-row { display: grid; grid-template-columns: repeat(7, 1fr); }
-        .cal-header-row { background: #254220; }
+        .cal-header-row { background: #4B1D8F; }
         .cal-header-cell { padding: 10px 6px; text-align: center; font-size: 11px; font-weight: 700; color: white; letter-spacing: 0.5px; }
-        .cal-week-row { border-bottom: 1px solid #F5F0EB; }
+        .cal-week-row { border-bottom: 1px solid #F6F2FC; }
         .cal-week-row:last-child { border-bottom: none; }
         .cal-day-cell {
           height: 128px;
           min-width: 0;
           padding: 6px;
           cursor: pointer;
-          border-right: 1px solid #F5F0EB;
+          border-right: 1px solid #F6F2FC;
           display: flex;
           flex-direction: column;
           gap: 3px;
@@ -89,7 +89,7 @@ export default function CalendarGrid({ weeks, jobsByDate }: Props) {
         }
         .cal-job-subline {
           font-size: 9.5px;
-          color: #6B5E54;
+          color: #5F5870;
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
@@ -121,7 +121,7 @@ export default function CalendarGrid({ weeks, jobsByDate }: Props) {
                   className="cal-day-cell"
                   onClick={() => setDayView(cell.date)}
                   style={{
-                    background: cell.isToday ? '#FAF7F2' : 'white',
+                    background: cell.isToday ? '#FAF8FD' : 'white',
                     opacity: cell.inMonth ? 1 : 0.4,
                   }}
                 >
@@ -129,8 +129,8 @@ export default function CalendarGrid({ weeks, jobsByDate }: Props) {
                     className="cal-day-badge"
                     style={{
                       fontWeight: cell.isToday ? 800 : 600,
-                      color: cell.isToday ? '#254220' : '#9A8E83',
-                      background: cell.isToday ? '#D6E8D3' : 'transparent',
+                      color: cell.isToday ? '#4B1D8F' : '#8A82A0',
+                      background: cell.isToday ? '#EEE7FA' : 'transparent',
                     }}
                   >
                     {cell.day}
@@ -151,7 +151,7 @@ export default function CalendarGrid({ weeks, jobsByDate }: Props) {
                           title={`${style.icon} ${formatTime(job.event_time)}${job.pickup_address ? ' · ' + job.pickup_address : ''}`}
                           style={{
                             background: style.bg, color: style.color,
-                            borderLeft: job.is_subcontract ? '3px solid #7C3AED' : `3px solid ${style.color}`,
+                            borderLeft: job.is_subcontract ? '3px solid #0F766E' : `3px solid ${style.color}`,
                           }}
                         >
                           <div className="cal-job-row">
