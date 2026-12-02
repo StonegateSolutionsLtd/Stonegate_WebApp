@@ -8,7 +8,7 @@ export default function InnerAdminLayout({ children }: { children: React.ReactNo
           display: flex;
           flex-direction: row;
           min-height: 100vh;
-          background: #FAF7F2;
+          background: #FAF8FD;
         }
         @media (max-width: 768px) {
           .admin-shell { flex-direction: column; }

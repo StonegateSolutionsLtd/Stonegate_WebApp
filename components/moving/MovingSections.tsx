@@ -137,7 +137,7 @@ export function MovingHero({ heading, divider = 'METRO VANCOUVER', dividerInH1 =
 
         {/* Phones and tablets: the card overlaps the photo's lower edge.
             Desktop: one low, wide bar centred on the page under the headline and photo. */}
-        <div className="relative z-10 -mt-10 sm:-mt-14 mx-1.5 sm:mx-8 rounded-[24px] px-3 sm:px-6 pt-4 pb-4 sm:pt-5 sm:pb-5 lg:col-span-2 lg:row-start-2 lg:mt-8 lg:mx-auto lg:w-full lg:max-w-[940px] lg:px-7 lg:py-4 shadow-[0_14px_30px_-20px_rgba(30,21,48,0.35)]" style={{ backgroundColor: PURPLE }}>
+        <div className="relative z-10 -mt-10 sm:-mt-14 mx-1.5 sm:mx-8 rounded-[24px] px-3 sm:px-6 pt-4 pb-4 sm:pt-5 sm:pb-5 md:px-7 md:py-4 lg:col-span-2 lg:row-start-2 lg:mt-8 lg:mx-auto lg:w-full lg:max-w-[940px] shadow-[0_14px_30px_-20px_rgba(30,21,48,0.35)]" style={{ backgroundColor: PURPLE }}>
           <BookingStart id="booking-start" desktopRow />
         </div>
 

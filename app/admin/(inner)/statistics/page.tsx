@@ -316,12 +316,12 @@ export default async function StatisticsPage({ searchParams }: { searchParams: P
   const paidJobsCount = calendarJobs.filter(j => j.amount_paid != null).length
 
   const sourceRows = sourceBreakdown(allRecords, calendarJobs)
-  const rangeLabel = `${shortDate(chartStart)} – ${shortDate(addDays(range.endExclusive, -1))}`
+  const rangeLabel = `${shortDate(chartStart)} - ${shortDate(addDays(range.endExclusive, -1))}`
 
   return (
     <div style={{ padding: '24px 20px', maxWidth: '1100px', margin: '0 auto' }}>
-      <h1 style={{ color: '#254220', fontSize: '20px', fontWeight: 700, margin: '0 0 4px' }}>Statistics</h1>
-      <p style={{ fontSize: '13px', color: '#9A8E83', margin: '0 0 18px' }}>
+      <h1 style={{ color: '#4B1D8F', fontSize: '20px', fontWeight: 700, margin: '0 0 4px' }}>Statistics</h1>
+      <p style={{ fontSize: '13px', color: '#8A82A0', margin: '0 0 18px' }}>
         Paid = what clients paid on calendar jobs (by job date). Payroll = mover pay from the Movers tab. Quoted = quotes on orders received in the period. Cancelled orders are excluded.
       </p>
 
@@ -335,8 +335,8 @@ export default async function StatisticsPage({ searchParams }: { searchParams: P
 
       <div style={{ marginBottom: '32px' }}>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px', marginBottom: '14px' }}>
-          <h2 style={{ fontSize: '15px', fontWeight: 700, color: '#1A1714', margin: 0 }}>Jobs &amp; Leads</h2>
-          <span style={{ fontSize: '12px', color: '#9A8E83' }}>{rangeLabel} · jobs from the Calendar tab</span>
+          <h2 style={{ fontSize: '15px', fontWeight: 700, color: '#1E1530', margin: 0 }}>Jobs &amp; Leads</h2>
+          <span style={{ fontSize: '12px', color: '#8A82A0' }}>{rangeLabel} · jobs from the Calendar tab</span>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px', marginBottom: '16px' }}>
           <SmallCard label="Jobs Scheduled" value={String(jobsScheduled)}>
@@ -370,7 +370,7 @@ function PeriodPicker({ range, today, rangeLabel }: { range: Range; today: Date;
 
   return (
     <div style={{ marginBottom: '28px' }}>
-      <div style={{ display: 'inline-flex', flexWrap: 'wrap', gap: '4px', background: 'white', border: '1px solid #E8E0D5', borderRadius: '12px', padding: '4px' }}>
+      <div style={{ display: 'inline-flex', flexWrap: 'wrap', gap: '4px', background: 'white', border: '1px solid #E6DFF0', borderRadius: '12px', padding: '4px' }}>
         {PERIODS.map(p => {
           const on = range.period === p.value
           return (
@@ -379,7 +379,7 @@ function PeriodPicker({ range, today, rangeLabel }: { range: Range; today: Date;
               href={`/admin/statistics?period=${p.value}`}
               style={{
                 padding: '8px 16px', borderRadius: '9px', fontSize: '13px', fontWeight: 600, textDecoration: 'none', whiteSpace: 'nowrap',
-                background: on ? '#254220' : 'transparent', color: on ? 'white' : '#6B5E54',
+                background: on ? '#4B1D8F' : 'transparent', color: on ? 'white' : '#5F5870',
               }}
             >
               {p.label}
@@ -391,36 +391,36 @@ function PeriodPicker({ range, today, rangeLabel }: { range: Range; today: Date;
       {range.period === 'custom' ? (
         <form method="get" action="/admin/statistics" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', gap: '10px', marginTop: '12px' }}>
           <input type="hidden" name="period" value="custom" />
-          <label style={{ fontSize: '12px', fontWeight: 600, color: '#6B5E54' }}>
+          <label style={{ fontSize: '12px', fontWeight: 600, color: '#5F5870' }}>
             From
             <input type="date" name="from" defaultValue={customFrom} max={fmt(today)} style={dateInput} />
           </label>
-          <label style={{ fontSize: '12px', fontWeight: 600, color: '#6B5E54' }}>
+          <label style={{ fontSize: '12px', fontWeight: 600, color: '#5F5870' }}>
             To
             <input type="date" name="to" defaultValue={customTo} style={dateInput} />
           </label>
-          <button type="submit" style={{ padding: '8px 18px', background: '#254220', color: 'white', border: 'none', borderRadius: '8px', fontSize: '13px', fontWeight: 700, cursor: 'pointer' }}>
+          <button type="submit" style={{ padding: '8px 18px', background: '#4B1D8F', color: 'white', border: 'none', borderRadius: '8px', fontSize: '13px', fontWeight: 700, cursor: 'pointer' }}>
             Apply
           </button>
         </form>
       ) : (
-        <div style={{ fontSize: '12px', color: '#9A8E83', marginTop: '8px' }}>{rangeLabel}</div>
+        <div style={{ fontSize: '12px', color: '#8A82A0', marginTop: '8px' }}>{rangeLabel}</div>
       )}
     </div>
   )
 }
 
 const dateInput: React.CSSProperties = {
-  display: 'block', marginTop: '4px', padding: '7px 10px', border: '1.5px solid #E8E0D5', borderRadius: '8px',
-  fontSize: '13px', color: '#1A1714', background: 'white',
+  display: 'block', marginTop: '4px', padding: '7px 10px', border: '1.5px solid #E6DFF0', borderRadius: '8px',
+  fontSize: '13px', color: '#1E1530', background: 'white',
 }
 
 function SmallCard({ label, value, children }: { label: string; value: string; children: React.ReactNode }) {
   return (
-    <div style={{ background: 'white', borderRadius: '14px', padding: '20px', border: '1px solid #F5F0EB', boxShadow: '0 2px 12px rgba(0,0,0,0.06)' }}>
-      <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.5px', textTransform: 'uppercase', color: '#9A8E83', marginBottom: '8px' }}>{label}</div>
-      <div style={{ fontSize: '28px', fontWeight: 800, lineHeight: 1, marginBottom: '10px', color: '#1A1714' }}>{value}</div>
-      <div style={{ fontSize: '12px', color: '#9A8E83' }}>{children}</div>
+    <div style={{ background: 'white', borderRadius: '14px', padding: '20px', border: '1px solid #F6F2FC', boxShadow: '0 2px 12px rgba(0,0,0,0.06)' }}>
+      <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.5px', textTransform: 'uppercase', color: '#8A82A0', marginBottom: '8px' }}>{label}</div>
+      <div style={{ fontSize: '28px', fontWeight: 800, lineHeight: 1, marginBottom: '10px', color: '#1E1530' }}>{value}</div>
+      <div style={{ fontSize: '12px', color: '#8A82A0' }}>{children}</div>
     </div>
   )
 }
@@ -464,18 +464,18 @@ function PayrollSection({ rangeLabel, rows, revenue }: { rangeLabel: string; row
   const paidOut = round2(rows.reduce((n, r) => n + r.paidOut, 0))
   const hours = round2(rows.reduce((n, r) => n + r.hours, 0))
   const net = round2(revenue - earned)
-  const card: React.CSSProperties = { background: 'white', borderRadius: '14px', padding: '20px', border: '1px solid #F5F0EB', boxShadow: '0 2px 12px rgba(0,0,0,0.06)' }
-  const cardLabel: React.CSSProperties = { fontSize: '11px', fontWeight: 700, letterSpacing: '0.5px', textTransform: 'uppercase', color: '#9A8E83', marginBottom: '8px' }
-  const big: React.CSSProperties = { fontSize: '28px', fontWeight: 800, lineHeight: 1, marginBottom: '10px', color: '#1A1714' }
-  const small: React.CSSProperties = { fontSize: '12px', color: '#9A8E83' }
-  const th: React.CSSProperties = { fontSize: '11px', fontWeight: 700, letterSpacing: '0.5px', textTransform: 'uppercase', color: '#9A8E83', textAlign: 'right', padding: '0 0 10px 12px', whiteSpace: 'nowrap' }
-  const td: React.CSSProperties = { fontSize: '14px', color: '#1A1714', textAlign: 'right', padding: '10px 0 10px 12px', borderTop: '1px solid #F5F0EB', whiteSpace: 'nowrap' }
+  const card: React.CSSProperties = { background: 'white', borderRadius: '14px', padding: '20px', border: '1px solid #F6F2FC', boxShadow: '0 2px 12px rgba(0,0,0,0.06)' }
+  const cardLabel: React.CSSProperties = { fontSize: '11px', fontWeight: 700, letterSpacing: '0.5px', textTransform: 'uppercase', color: '#8A82A0', marginBottom: '8px' }
+  const big: React.CSSProperties = { fontSize: '28px', fontWeight: 800, lineHeight: 1, marginBottom: '10px', color: '#1E1530' }
+  const small: React.CSSProperties = { fontSize: '12px', color: '#8A82A0' }
+  const th: React.CSSProperties = { fontSize: '11px', fontWeight: 700, letterSpacing: '0.5px', textTransform: 'uppercase', color: '#8A82A0', textAlign: 'right', padding: '0 0 10px 12px', whiteSpace: 'nowrap' }
+  const td: React.CSSProperties = { fontSize: '14px', color: '#1E1530', textAlign: 'right', padding: '10px 0 10px 12px', borderTop: '1px solid #F6F2FC', whiteSpace: 'nowrap' }
 
   return (
     <div style={{ marginBottom: '32px' }}>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px', marginBottom: '14px' }}>
-        <h2 style={{ fontSize: '15px', fontWeight: 700, color: '#1A1714', margin: 0 }}>Payroll Expenses</h2>
-        <span style={{ fontSize: '12px', color: '#9A8E83' }}>{rangeLabel} · from the Movers tab</span>
+        <h2 style={{ fontSize: '15px', fontWeight: 700, color: '#1E1530', margin: 0 }}>Payroll Expenses</h2>
+        <span style={{ fontSize: '12px', color: '#8A82A0' }}>{rangeLabel} · from the Movers tab</span>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px', marginBottom: '16px' }}>
         <div style={card}>
@@ -493,7 +493,7 @@ function PayrollSection({ rangeLabel, rows, revenue }: { rangeLabel: string; row
               : 'all paid'}
           </div>
         </div>
-        <div style={{ ...card, background: '#254220', border: 'none' }}>
+        <div style={{ ...card, background: '#4B1D8F', border: 'none' }}>
           <div style={{ ...cardLabel, color: 'rgba(255,255,255,0.6)' }}>Paid − Payroll</div>
           <div style={{ ...big, color: net < 0 ? '#FCA5A5' : 'white' }}>{net < 0 ? '−' : ''}{money(Math.abs(net))}</div>
           <div style={{ ...small, color: 'rgba(255,255,255,0.7)' }}>
@@ -520,7 +520,7 @@ function PayrollSection({ rangeLabel, rows, revenue }: { rangeLabel: string; row
                   <td style={td}>{r.hours.toLocaleString('en-CA')}</td>
                   <td style={td}>{money(r.earned)}</td>
                   <td style={td}>{money(r.paidOut)}</td>
-                  <td style={{ ...td, color: r.earned - r.paidOut >= 0.01 ? '#B91C1C' : r.paidOut - r.earned >= 0.01 ? '#9A4B12' : '#9A8E83' }}>
+                  <td style={{ ...td, color: r.earned - r.paidOut >= 0.01 ? '#B91C1C' : r.paidOut - r.earned >= 0.01 ? '#9A4B12' : '#8A82A0' }}>
                     {r.paidOut - r.earned >= 0.01 ? `${money(round2(r.paidOut - r.earned))} over` : money(Math.max(0, round2(r.earned - r.paidOut)))}
                   </td>
                 </tr>
@@ -535,16 +535,16 @@ function PayrollSection({ rangeLabel, rows, revenue }: { rangeLabel: string; row
 
 function ClientSources({ rangeLabel, rows }: { rangeLabel: string; rows: SourceRow[] }) {
   const totalPaid = rows.reduce((n, r) => n + r.paid, 0)
-  const th: React.CSSProperties = { fontSize: '11px', fontWeight: 700, letterSpacing: '0.5px', textTransform: 'uppercase', color: '#9A8E83', textAlign: 'right', padding: '0 0 10px 12px', whiteSpace: 'nowrap' }
-  const td: React.CSSProperties = { fontSize: '14px', color: '#1A1714', textAlign: 'right', padding: '10px 0 10px 12px', borderTop: '1px solid #F5F0EB', whiteSpace: 'nowrap' }
+  const th: React.CSSProperties = { fontSize: '11px', fontWeight: 700, letterSpacing: '0.5px', textTransform: 'uppercase', color: '#8A82A0', textAlign: 'right', padding: '0 0 10px 12px', whiteSpace: 'nowrap' }
+  const td: React.CSSProperties = { fontSize: '14px', color: '#1E1530', textAlign: 'right', padding: '10px 0 10px 12px', borderTop: '1px solid #F6F2FC', whiteSpace: 'nowrap' }
 
   return (
     <div style={{ marginBottom: '32px' }}>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px', marginBottom: '14px' }}>
-        <h2 style={{ fontSize: '15px', fontWeight: 700, color: '#1A1714', margin: 0 }}>Where Clients Came From</h2>
-        <span style={{ fontSize: '12px', color: '#9A8E83' }}>{rangeLabel}</span>
+        <h2 style={{ fontSize: '15px', fontWeight: 700, color: '#1E1530', margin: 0 }}>Where Clients Came From</h2>
+        <span style={{ fontSize: '12px', color: '#8A82A0' }}>{rangeLabel}</span>
       </div>
-      <div style={{ background: 'white', borderRadius: '14px', padding: '20px', border: '1px solid #F5F0EB', boxShadow: '0 2px 12px rgba(0,0,0,0.06)', overflowX: 'auto' }}>
+      <div style={{ background: 'white', borderRadius: '14px', padding: '20px', border: '1px solid #F6F2FC', boxShadow: '0 2px 12px rgba(0,0,0,0.06)', overflowX: 'auto' }}>
         <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: '560px' }}>
           <thead>
             <tr>
@@ -562,13 +562,13 @@ function ClientSources({ rangeLabel, rows }: { rangeLabel: string; rows: SourceR
                 <tr key={r.label}>
                   <td style={{ ...td, textAlign: 'left', paddingLeft: 0, width: '40%' }}>
                     <div style={{ fontWeight: 600, marginBottom: '6px' }}>{r.label}</div>
-                    <div style={{ height: '6px', background: '#F5F0EB', borderRadius: '3px', overflow: 'hidden' }}>
-                      <div style={{ width: `${share * 100}%`, height: '100%', background: '#254220' }} />
+                    <div style={{ height: '6px', background: '#F6F2FC', borderRadius: '3px', overflow: 'hidden' }}>
+                      <div style={{ width: `${share * 100}%`, height: '100%', background: '#4B1D8F' }} />
                     </div>
                   </td>
                   <td style={td}>
                     {money(r.paid)}
-                    {totalPaid > 0 && <span style={{ color: '#9A8E83', fontSize: '12px' }}> · {Math.round(share * 100)}%</span>}
+                    {totalPaid > 0 && <span style={{ color: '#8A82A0', fontSize: '12px' }}> · {Math.round(share * 100)}%</span>}
                   </td>
                   <td style={td}>{r.jobs}</td>
                   <td style={td}>{r.orders}</td>
@@ -591,10 +591,10 @@ function BarChart({ title, unit, buckets, counts }: { title: string; unit: strin
     <div
       style={{
         background: 'white', borderRadius: '14px', padding: '20px',
-        border: '1px solid #F5F0EB', boxShadow: '0 2px 12px rgba(0,0,0,0.06)',
+        border: '1px solid #F6F2FC', boxShadow: '0 2px 12px rgba(0,0,0,0.06)',
       }}
     >
-      <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.5px', textTransform: 'uppercase', color: '#9A8E83', marginBottom: '14px' }}>
+      <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.5px', textTransform: 'uppercase', color: '#8A82A0', marginBottom: '14px' }}>
         {title}
       </div>
       <div style={{ display: 'flex', alignItems: 'flex-end', gap: '3px', height: '140px' }}>
@@ -608,7 +608,7 @@ function BarChart({ title, unit, buckets, counts }: { title: string; unit: strin
               style={{
                 width: '100%',
                 height: c > 0 ? `${Math.max(4, (c / max) * 100)}%` : '2px',
-                background: c > 0 ? '#254220' : '#E8E0D5',
+                background: c > 0 ? '#4B1D8F' : '#E6DFF0',
                 borderRadius: '2px 2px 0 0',
               }}
             />
@@ -617,7 +617,7 @@ function BarChart({ title, unit, buckets, counts }: { title: string; unit: strin
       </div>
       <div style={{ display: 'flex', gap: '3px', marginTop: '6px' }}>
         {buckets.map((b, i) => (
-          <div key={i} style={{ flex: 1, textAlign: 'center', fontSize: '9px', color: '#9A8E83', minWidth: 0, whiteSpace: 'nowrap', overflow: 'visible' }}>
+          <div key={i} style={{ flex: 1, textAlign: 'center', fontSize: '9px', color: '#8A82A0', minWidth: 0, whiteSpace: 'nowrap', overflow: 'visible' }}>
             {i % showLabelEvery === 0 ? b.label : ''}
           </div>
         ))}
@@ -629,7 +629,7 @@ function BarChart({ title, unit, buckets, counts }: { title: string; unit: strin
 function CardRow({ label, highlight, children }: { label: string; highlight?: boolean; children: React.ReactNode }) {
   return (
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
-      <span style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.5px', textTransform: 'uppercase', color: highlight ? 'rgba(255,255,255,0.6)' : '#9A8E83' }}>
+      <span style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.5px', textTransform: 'uppercase', color: highlight ? 'rgba(255,255,255,0.6)' : '#8A82A0' }}>
         {label}
       </span>
       {children}
@@ -649,18 +649,18 @@ function StatSection({
   return (
     <div style={{ marginBottom: '32px' }}>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px', marginBottom: '14px' }}>
-        <h2 style={{ fontSize: '15px', fontWeight: 700, color: '#1A1714', margin: 0 }}>{title}</h2>
-        <span style={{ fontSize: '12px', color: '#9A8E83' }}>{subtitle}</span>
+        <h2 style={{ fontSize: '15px', fontWeight: 700, color: '#1E1530', margin: 0 }}>{title}</h2>
+        <span style={{ fontSize: '12px', color: '#8A82A0' }}>{subtitle}</span>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }}>
         {cards.map(card => (
           <div
             key={card.label}
             style={{
-              background: card.highlight ? '#254220' : 'white',
+              background: card.highlight ? '#4B1D8F' : 'white',
               borderRadius: '14px',
               padding: '20px',
-              border: card.highlight ? 'none' : '1px solid #F5F0EB',
+              border: card.highlight ? 'none' : '1px solid #F6F2FC',
               boxShadow: '0 2px 12px rgba(0,0,0,0.06)',
             }}
           >
@@ -670,7 +670,7 @@ function StatSection({
                 fontWeight: 700,
                 letterSpacing: '0.5px',
                 textTransform: 'uppercase',
-                color: card.highlight ? 'rgba(255,255,255,0.6)' : '#9A8E83',
+                color: card.highlight ? 'rgba(255,255,255,0.6)' : '#8A82A0',
                 marginBottom: '8px',
               }}
             >
@@ -680,21 +680,21 @@ function StatSection({
               style={{
                 fontSize: '28px',
                 fontWeight: 800,
-                color: card.highlight ? 'white' : '#1A1714',
+                color: card.highlight ? 'white' : '#1E1530',
                 marginBottom: '10px',
                 lineHeight: 1,
               }}
             >
               {money(card.stats.paid)}
             </div>
-            <div style={{ fontSize: '12px', color: card.highlight ? 'rgba(255,255,255,0.7)' : '#9A8E83' }}>
+            <div style={{ fontSize: '12px', color: card.highlight ? 'rgba(255,255,255,0.7)' : '#8A82A0' }}>
               paid by clients &middot; {card.stats.jobsPaid} job{card.stats.jobsPaid === 1 ? '' : 's'}
             </div>
             <div
               style={{
                 display: 'flex', flexDirection: 'column', gap: '8px',
                 marginTop: '14px', paddingTop: '12px',
-                borderTop: card.highlight ? '1px solid rgba(255,255,255,0.15)' : '1px solid #F5F0EB',
+                borderTop: card.highlight ? '1px solid rgba(255,255,255,0.15)' : '1px solid #F6F2FC',
               }}
             >
               <CardRow label="Payroll" highlight={card.highlight}>
@@ -703,12 +703,12 @@ function StatSection({
                 </strong>
               </CardRow>
               <CardRow label="After payroll" highlight={card.highlight}>
-                <strong style={{ fontSize: '15px', fontWeight: 800, color: card.highlight ? 'white' : '#1A1714' }}>
+                <strong style={{ fontSize: '15px', fontWeight: 800, color: card.highlight ? 'white' : '#1E1530' }}>
                   {card.stats.paid - card.stats.payroll < 0 ? '−' : ''}{money(Math.abs(round2(card.stats.paid - card.stats.payroll)))}
                 </strong>
               </CardRow>
               <CardRow label="Quoted" highlight={card.highlight}>
-                <span style={{ fontSize: '12px', color: card.highlight ? 'rgba(255,255,255,0.7)' : '#9A8E83' }}>
+                <span style={{ fontSize: '12px', color: card.highlight ? 'rgba(255,255,255,0.7)' : '#8A82A0' }}>
                   {money(card.stats.total)} &middot; {card.stats.ordersQuoted} of {card.stats.ordersReceived} orders
                 </span>
               </CardRow>

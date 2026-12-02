@@ -248,7 +248,7 @@ export default function Navbar({ minimalMobile = false }: { minimalMobile?: bool
               {/* The opening hours live with the number they apply to */}
               <span className="flex flex-col leading-tight">
                 <span className="text-[15px] font-extrabold"><PhoneNumber /></span>
-                <span className="text-[11px] font-semibold" style={{ color: 'rgba(255,255,255,0.75)' }}>7 days a week · 6AM–10PM</span>
+                <span className="text-[11px] font-semibold" style={{ color: 'rgba(255,255,255,0.75)' }}>7 days a week · 6AM-10PM</span>
               </span>
             </a>
             {/* Get Quote */}

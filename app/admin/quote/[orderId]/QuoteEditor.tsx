@@ -122,7 +122,7 @@ export default function QuoteEditor({ order }: { order: Order }) {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: '#FAF7F2' }}>
+    <div style={{ minHeight: '100vh', background: '#FAF8FD' }}>
       <style>{`
         .qe-header { padding: 14px 20px; }
         .qe-title { font-size: 15px; }
@@ -137,7 +137,7 @@ export default function QuoteEditor({ order }: { order: Order }) {
       `}</style>
 
       {/* Header */}
-      <header className="qe-header" style={{ background: '#254220', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <header className="qe-header" style={{ background: '#4B1D8F', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
           <Link href="/admin/dashboard" style={{ color: 'rgba(255,255,255,0.7)', fontSize: '13px', textDecoration: 'none', whiteSpace: 'nowrap' }}>
             ← Dashboard
@@ -160,12 +160,12 @@ export default function QuoteEditor({ order }: { order: Order }) {
       <main className="qe-main">
         {/* Order Details */}
         <div style={{ background: 'white', borderRadius: '12px', padding: '28px', boxShadow: '0 2px 12px rgba(0,0,0,0.06)' }}>
-          <h2 style={{ color: '#254220', fontSize: '16px', fontWeight: 700, margin: '0 0 20px', borderBottom: '1px solid #F5F0EB', paddingBottom: '12px' }}>
+          <h2 style={{ color: '#4B1D8F', fontSize: '16px', fontWeight: 700, margin: '0 0 20px', borderBottom: '1px solid #F6F2FC', paddingBottom: '12px' }}>
             Order Details
           </h2>
           <div className="qe-detail-grid">
             <div>
-              <div style={{ fontSize: '11px', fontWeight: 700, color: '#9A8E83', letterSpacing: '1px', marginBottom: '12px' }}>CUSTOMER</div>
+              <div style={{ fontSize: '11px', fontWeight: 700, color: '#8A82A0', letterSpacing: '1px', marginBottom: '12px' }}>CUSTOMER</div>
               <Row label="Name" value={order.customer_name} />
               <Row label="Email" value={order.customer_email} />
               <Row label="Phone" value={order.phone} />
@@ -173,20 +173,20 @@ export default function QuoteEditor({ order }: { order: Order }) {
               <Row label="Move" value={sizeLabel} />
             </div>
             <div>
-              <div style={{ fontSize: '11px', fontWeight: 700, color: '#9A8E83', letterSpacing: '1px', marginBottom: '12px' }}>LOCATIONS</div>
-              <div style={{ fontSize: '12px', fontWeight: 600, color: '#254220', marginBottom: '6px' }}>FROM</div>
+              <div style={{ fontSize: '11px', fontWeight: 700, color: '#8A82A0', letterSpacing: '1px', marginBottom: '12px' }}>LOCATIONS</div>
+              <div style={{ fontSize: '12px', fontWeight: 600, color: '#4B1D8F', marginBottom: '6px' }}>FROM</div>
               <Row label="Address" value={order.pickup_address} />
               {/* The estimate form doesn't ask for floors or elevators, so only older orders have them */}
               {!order.move_type && <Row label="Floor" value={String(order.pickup_floor)} />}
               {!order.move_type && <Row label="Elevator" value={order.pickup_has_elevator ? 'Yes' : 'No'} />}
-              <div style={{ fontSize: '12px', fontWeight: 600, color: '#254220', margin: '12px 0 6px' }}>TO</div>
+              <div style={{ fontSize: '12px', fontWeight: 600, color: '#4B1D8F', margin: '12px 0 6px' }}>TO</div>
               <Row label="Address" value={order.dropoff_address} />
               {!order.move_type && <Row label="Floor" value={String(order.dropoff_floor)} />}
               {!order.move_type && <Row label="Elevator" value={order.dropoff_has_elevator ? 'Yes' : 'No'} />}
             </div>
           </div>
           {order.special_notes && (
-            <div style={{ marginTop: '20px', padding: '12px 16px', background: '#FAF7F2', borderRadius: '8px', fontSize: '13px', color: '#6B5E54' }}>
+            <div style={{ marginTop: '20px', padding: '12px 16px', background: '#FAF8FD', borderRadius: '8px', fontSize: '13px', color: '#5F5870' }}>
               <strong>Notes:</strong> {order.special_notes}
             </div>
           )}
@@ -202,11 +202,11 @@ export default function QuoteEditor({ order }: { order: Order }) {
 
         {/* Quote Input Panel */}
         <div style={{ background: 'white', borderRadius: '12px', padding: '24px', boxShadow: '0 2px 12px rgba(0,0,0,0.06)' }}>
-          <h2 style={{ color: '#254220', fontSize: '16px', fontWeight: 700, margin: '0 0 16px', borderBottom: '1px solid #F5F0EB', paddingBottom: '12px' }}>
+          <h2 style={{ color: '#4B1D8F', fontSize: '16px', fontWeight: 700, margin: '0 0 16px', borderBottom: '1px solid #F6F2FC', paddingBottom: '12px' }}>
             Quote Details
           </h2>
 
-          <div style={{ display: 'flex', gap: '6px', marginBottom: '20px', background: '#FAF7F2', borderRadius: '10px', padding: '4px' }}>
+          <div style={{ display: 'flex', gap: '6px', marginBottom: '20px', background: '#FAF8FD', borderRadius: '10px', padding: '4px' }}>
             {(['standard', 'detailed'] as const).map(t => (
               <button
                 key={t}
@@ -214,8 +214,8 @@ export default function QuoteEditor({ order }: { order: Order }) {
                 onClick={() => setTab(t)}
                 style={{
                   flex: 1, padding: '9px 10px', borderRadius: '8px', border: 'none',
-                  background: tab === t ? '#254220' : 'transparent',
-                  color: tab === t ? 'white' : '#6B5E54',
+                  background: tab === t ? '#4B1D8F' : 'transparent',
+                  color: tab === t ? 'white' : '#5F5870',
                   fontSize: '13px', fontWeight: 700, cursor: 'pointer',
                 }}
               >
@@ -227,11 +227,11 @@ export default function QuoteEditor({ order }: { order: Order }) {
           {tab === 'standard' && (
             <>
               <div style={{ marginBottom: '16px' }}>
-                <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#1A1714', marginBottom: '8px' }}>
+                <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#1E1530', marginBottom: '8px' }}>
                   Hourly Rate (CAD)
                 </label>
                 <div style={{ position: 'relative' }}>
-                  <span style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: '#9A8E83', fontSize: '15px' }}>$</span>
+                  <span style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: '#8A82A0', fontSize: '15px' }}>$</span>
                   <input
                     type="number"
                     min="1"
@@ -239,13 +239,13 @@ export default function QuoteEditor({ order }: { order: Order }) {
                     value={rate}
                     onChange={e => setRate(e.target.value)}
                     placeholder="80"
-                    style={{ width: '100%', padding: '11px 14px 11px 26px', border: '1.5px solid #E8E0D5', borderRadius: '10px', fontSize: '15px', outline: 'none', boxSizing: 'border-box' }}
+                    style={{ width: '100%', padding: '11px 14px 11px 26px', border: '1.5px solid #E6DFF0', borderRadius: '10px', fontSize: '15px', outline: 'none', boxSizing: 'border-box' }}
                   />
                 </div>
               </div>
 
               <div style={{ marginBottom: '16px' }}>
-                <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#1A1714', marginBottom: '8px' }}>
+                <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#1E1530', marginBottom: '8px' }}>
                   Estimated Hours
                 </label>
                 <input
@@ -255,16 +255,16 @@ export default function QuoteEditor({ order }: { order: Order }) {
                   value={hours}
                   onChange={e => setHours(e.target.value)}
                   placeholder="e.g. 5"
-                  style={{ width: '100%', padding: '11px 14px', border: '1.5px solid #E8E0D5', borderRadius: '10px', fontSize: '15px', outline: 'none', boxSizing: 'border-box' }}
+                  style={{ width: '100%', padding: '11px 14px', border: '1.5px solid #E6DFF0', borderRadius: '10px', fontSize: '15px', outline: 'none', boxSizing: 'border-box' }}
                 />
               </div>
 
               <div style={{ marginBottom: '20px' }}>
-                <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#1A1714', marginBottom: '8px' }}>
+                <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#1E1530', marginBottom: '8px' }}>
                   Additional Fees (CAD)
                 </label>
                 <div style={{ position: 'relative' }}>
-                  <span style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: '#9A8E83', fontSize: '15px' }}>$</span>
+                  <span style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: '#8A82A0', fontSize: '15px' }}>$</span>
                   <input
                     type="number"
                     min="0"
@@ -272,28 +272,28 @@ export default function QuoteEditor({ order }: { order: Order }) {
                     value={fees}
                     onChange={e => setFees(e.target.value)}
                     placeholder="0.00"
-                    style={{ width: '100%', padding: '11px 14px 11px 26px', border: '1.5px solid #E8E0D5', borderRadius: '10px', fontSize: '15px', outline: 'none', boxSizing: 'border-box' }}
+                    style={{ width: '100%', padding: '11px 14px 11px 26px', border: '1.5px solid #E6DFF0', borderRadius: '10px', fontSize: '15px', outline: 'none', boxSizing: 'border-box' }}
                   />
                 </div>
-                <p style={{ fontSize: '12px', color: '#9A8E83', marginTop: '6px' }}>
+                <p style={{ fontSize: '12px', color: '#8A82A0', marginTop: '6px' }}>
                   Extra charges beyond hourly rate (stairs, long carry, etc.)
                 </p>
               </div>
 
-              <label style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', marginBottom: '20px', padding: '12px', border: `1.5px solid ${includeTravel && travelEstimate ? '#254220' : '#E8E0D5'}`, borderRadius: '10px', cursor: travelEstimate ? 'pointer' : 'not-allowed', opacity: travelEstimate ? 1 : 0.6 }}>
+              <label style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', marginBottom: '20px', padding: '12px', border: `1.5px solid ${includeTravel && travelEstimate ? '#4B1D8F' : '#E6DFF0'}`, borderRadius: '10px', cursor: travelEstimate ? 'pointer' : 'not-allowed', opacity: travelEstimate ? 1 : 0.6 }}>
                 <input
                   type="checkbox"
                   checked={includeTravel && !!travelEstimate}
                   disabled={!travelEstimate}
                   onChange={e => setIncludeTravel(e.target.checked)}
-                  style={{ marginTop: '2px', accentColor: '#254220', width: '16px', height: '16px' }}
+                  style={{ marginTop: '2px', accentColor: '#4B1D8F', width: '16px', height: '16px' }}
                 />
-                <span style={{ fontSize: '13px', color: '#1A1714', lineHeight: 1.4 }}>
+                <span style={{ fontSize: '13px', color: '#1E1530', lineHeight: 1.4 }}>
                   <strong>Include travel fee</strong>
                   {travelEstimate
-                    ? <> · ${travelEstimate.fee} <span style={{ color: '#9A8E83' }}>({travelEstimate.totalMinutes} min drive × ${travelEstimate.rate}/hr)</span></>
-                    : <span style={{ color: '#9A8E83' }}> · calculate it in the Travel fee panel first</span>}
-                  <span style={{ display: 'block', fontSize: '12px', color: '#9A8E83', marginTop: '2px' }}>
+                    ? <> · ${travelEstimate.fee} <span style={{ color: '#8A82A0' }}>({travelEstimate.totalMinutes} min drive × ${travelEstimate.rate}/hr)</span></>
+                    : <span style={{ color: '#8A82A0' }}> · calculate it in the Travel fee panel first</span>}
+                  <span style={{ display: 'block', fontSize: '12px', color: '#8A82A0', marginTop: '2px' }}>
                     Unticked, the quote shows travel time as included.
                   </span>
                 </span>
@@ -308,50 +308,50 @@ export default function QuoteEditor({ order }: { order: Order }) {
           <button
             onClick={handleSaveAndPrint}
             disabled={saving}
-            style={{ width: '100%', padding: '12px', background: saving ? '#6B5E54' : '#254220', color: 'white', border: 'none', borderRadius: '10px', fontSize: '14px', fontWeight: 700, cursor: saving ? 'not-allowed' : 'pointer' }}
+            style={{ width: '100%', padding: '12px', background: saving ? '#5F5870' : '#4B1D8F', color: 'white', border: 'none', borderRadius: '10px', fontSize: '14px', fontWeight: 700, cursor: saving ? 'not-allowed' : 'pointer' }}
           >
             {saving ? 'Saving…' : 'Save & Open PDF Preview'}
           </button>
 
           {/* Pricing Summary */}
-          <div style={{ marginTop: '20px', padding: '12px', background: '#FAF7F2', borderRadius: '8px' }}>
-            <div style={{ fontSize: '11px', fontWeight: 700, color: '#9A8E83', letterSpacing: '1px', marginBottom: '8px' }}>PRICING SUMMARY</div>
+          <div style={{ marginTop: '20px', padding: '12px', background: '#FAF8FD', borderRadius: '8px' }}>
+            <div style={{ fontSize: '11px', fontWeight: 700, color: '#8A82A0', letterSpacing: '1px', marginBottom: '8px' }}>PRICING SUMMARY</div>
 
             {tab === 'standard' ? (
               <>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: '#6B5E54', marginBottom: '4px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: '#5F5870', marginBottom: '4px' }}>
                   <span>Rate</span><span>${parsedRate.toFixed(2)} / hr</span>
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: '#6B5E54', marginBottom: '4px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: '#5F5870', marginBottom: '4px' }}>
                   <span>Hours</span><span>{hours || '-'}</span>
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: '#6B5E54', marginBottom: '4px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: '#5F5870', marginBottom: '4px' }}>
                   <span>Base ({hours || '0'} × ${parsedRate.toFixed(0)})</span>
                   <span>${(parsedRate * parsedHours).toFixed(2)}</span>
                 </div>
                 {parsedFees > 0 && (
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: '#6B5E54', marginBottom: '4px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: '#5F5870', marginBottom: '4px' }}>
                     <span>Additional Fees</span><span>${parsedFees.toFixed(2)}</span>
                   </div>
                 )}
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: '#6B5E54', marginBottom: '4px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: '#5F5870', marginBottom: '4px' }}>
                   <span>Travel</span><span>{travelCharge > 0 ? `$${travelCharge.toFixed(2)}` : 'Included'}</span>
                 </div>
-                <div style={{ borderTop: '1px solid #E8E0D5', marginTop: '8px', paddingTop: '8px', display: 'flex', justifyContent: 'space-between', fontSize: '14px', fontWeight: 700, color: '#254220' }}>
+                <div style={{ borderTop: '1px solid #E6DFF0', marginTop: '8px', paddingTop: '8px', display: 'flex', justifyContent: 'space-between', fontSize: '14px', fontWeight: 700, color: '#4B1D8F' }}>
                   <span>Total</span><span>${total.toFixed(2)}</span>
                 </div>
               </>
             ) : (
               <>
                 {detailedResult.lineItems.length === 0 && (
-                  <div style={{ fontSize: '12px', color: '#9A8E83' }}>Enter quote details to see a breakdown.</div>
+                  <div style={{ fontSize: '12px', color: '#8A82A0' }}>Enter quote details to see a breakdown.</div>
                 )}
                 {detailedResult.lineItems.map(li => (
-                  <div key={li.label} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: '#6B5E54', marginBottom: '4px' }}>
+                  <div key={li.label} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: '#5F5870', marginBottom: '4px' }}>
                     <span>{li.label}</span><span>${li.amount.toFixed(2)}</span>
                   </div>
                 ))}
-                <div style={{ borderTop: '1px solid #E8E0D5', marginTop: '8px', paddingTop: '8px', display: 'flex', justifyContent: 'space-between', fontSize: '14px', fontWeight: 700, color: '#254220' }}>
+                <div style={{ borderTop: '1px solid #E6DFF0', marginTop: '8px', paddingTop: '8px', display: 'flex', justifyContent: 'space-between', fontSize: '14px', fontWeight: 700, color: '#4B1D8F' }}>
                   <span>Total</span><span>${detailedResult.total.toFixed(2)}</span>
                 </div>
               </>
@@ -366,8 +366,8 @@ export default function QuoteEditor({ order }: { order: Order }) {
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <div style={{ display: 'flex', gap: '8px', marginBottom: '6px', fontSize: '13px' }}>
-      <span style={{ color: '#9A8E83', minWidth: '70px' }}>{label}:</span>
-      <span style={{ color: '#1A1714', fontWeight: 500 }}>{value}</span>
+      <span style={{ color: '#8A82A0', minWidth: '70px' }}>{label}:</span>
+      <span style={{ color: '#1E1530', fontWeight: 500 }}>{value}</span>
     </div>
   )
 }

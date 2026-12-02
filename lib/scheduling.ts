@@ -59,7 +59,7 @@ export function formatTimeLabel(minutes: number): string {
 }
 
 export function formatSlotRange(startMinutes: number, durationMinutes: number): string {
-  return `${formatTimeLabel(startMinutes)}–${formatTimeLabel(startMinutes + durationMinutes)}`
+  return `${formatTimeLabel(startMinutes)}-${formatTimeLabel(startMinutes + durationMinutes)}`
 }
 
 export function formatDuration(minutes: number): string {

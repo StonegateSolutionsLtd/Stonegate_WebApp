@@ -133,17 +133,16 @@ export default async function GuidePage({ params }: PageProps<'/guides/[slug]'>)
               <LinkedText text={guide.answer} variant="article" />
             </p>
             {/* Key takeaways: the short summary skimmers and answer engines lift */}
-            <section aria-label="Key takeaways" className="mb-4 rounded-[22px] p-6 sm:p-7" style={{ backgroundColor: '#F6F2FC' }}>
-              <h2 className={`${label} mb-4`} style={{ color: ACCENT }}>Key takeaways</h2>
-              <ul className="flex flex-col gap-3">
-                {guide.takeaways.map(t => (
-                  <li key={t} className="flex gap-3 text-[16px] leading-relaxed">
-                    <span aria-hidden className="shrink-0 mt-[0.6em] w-1.5 h-1.5 rounded-full" style={{ backgroundColor: ACCENT }} />
-                    <span>{t}</span>
-                  </li>
+            {guide.takeaways.length > 0 && (
+            <section aria-label="Key takeaways" className="mb-4 rounded-[22px] px-6 sm:px-7 py-5 sm:py-6" style={{ backgroundColor: '#F6F2FC' }}>
+              <h2 className={`${label} mb-2`} style={{ color: ACCENT }}>Key takeaways</h2>
+              <ul>
+                {guide.takeaways.map((t, n) => (
+                  <li key={t} className="py-2.5 text-[16px] leading-relaxed" style={n ? { borderTop: `1px solid ${RULE}` } : undefined}>{t}</li>
                 ))}
               </ul>
             </section>
+            )}
             <GuideBody blocks={guide.body} />
 
             {guide.faqs && guide.faqs.length > 0 && (

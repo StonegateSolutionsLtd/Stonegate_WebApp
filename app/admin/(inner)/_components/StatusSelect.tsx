@@ -76,7 +76,7 @@ export default function StatusSelect({ orderId, current, apiPath }: Props) {
           position: 'absolute', top: 'calc(100% + 4px)', left: 0, zIndex: 50,
           background: 'white', borderRadius: '10px',
           boxShadow: '0 4px 20px rgba(0,0,0,0.12)',
-          border: '1px solid #E8E0D5', overflow: 'hidden', minWidth: '130px',
+          border: '1px solid #E6DFF0', overflow: 'hidden', minWidth: '130px',
         }}>
           {STATUSES.map(s => (
             <button
@@ -85,9 +85,9 @@ export default function StatusSelect({ orderId, current, apiPath }: Props) {
               style={{
                 display: 'flex', alignItems: 'center', gap: '8px',
                 width: '100%', padding: '8px 12px',
-                background: s === status ? '#FAF7F2' : 'white',
+                background: s === status ? '#FAF8FD' : 'white',
                 border: 'none', cursor: 'pointer', textAlign: 'left',
-                fontSize: '13px', fontWeight: s === status ? 600 : 400, color: '#1A1714',
+                fontSize: '13px', fontWeight: s === status ? 600 : 400, color: '#1E1530',
               }}
             >
               <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: COLORS[s].color, flexShrink: 0 }} />

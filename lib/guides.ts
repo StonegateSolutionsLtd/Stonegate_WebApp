@@ -20,6 +20,8 @@ export type GuideBlock =
   | { type: 'image'; src: string; alt: string; caption?: string; credit?: GuideCredit; portrait?: boolean }
   /** Pull quote: one line from the article, set large between paragraphs */
   | { type: 'quote'; text: string }
+  /** One of the Stonegate characters (transparent PNG), set small and centred between paragraphs; width/height are the file's pixels */
+  | { type: 'mascot'; src: string; alt: string; width: number; height: number }
 
 export interface GuideCredit {
   /** e.g. 'Robert Ashworth / Wikimedia Commons' */
@@ -1055,6 +1057,126 @@ export const GUIDES: Guide[] = [
       { href: '/locations/vancouver', label: 'Movers in Vancouver', text: 'Local moves within Vancouver and to the rest of Metro Vancouver.' },
     ],
   },
+  {
+    slug: 'cost-to-move-a-house-vancouver',
+    title: 'How Much Does It Cost to Move a House in Vancouver? (2026-2027 Price Guide)',
+    metaTitle: 'Cost to Move a House in Vancouver: 2026-2027 Price Guide',
+    description: 'Real 2026 Stonegate moving invoices for 1-bedroom condos, 2-bedroom apartments and 3-4-bedroom houses in Metro Vancouver, with the travel fee and 5% GST included.',
+    keywords: [
+      'cost to move a house in Vancouver',
+      'how much do movers cost in Vancouver',
+      'moving cost Vancouver 2026',
+      'average cost to move a 2 bedroom apartment Vancouver',
+      'cost to move a 3 bedroom house Vancouver',
+      'Metro Vancouver moving prices',
+    ],
+    takeaways: [],
+    short: 'Cost to move a house',
+    answer: 'This article is mainly based on our own experience from 2026 across Metro Vancouver.',
+    hero: { src: '/hero.jpg', alt: 'A bright, furnished living room with a grey sofa, rattan pendant lights and plants', pos: 'center 62%' },
+    published: '2026-12-01',
+    updated: '2026-12-01',
+    reviewed: '2026-12-01',
+    body: [
+      { type: 'p', text: 'Many people avoid hiring professional movers because they are afraid of spending too much money and, even more, are afraid of hidden costs.' },
+      { type: 'p', text: 'Most moving companies provide their hourly rates. However, we want to go further than that and share some real numbers we gathered during 2026. This should give people a better understanding of actual moving prices when planning a move in Vancouver in 2026 or 2027.' },
+      { type: 'p', text: 'The hourly rate tells you a lot, but not everything. We already have a guide about what is more cost-effective, [2 or 3 movers](/guides/2-vs-3-movers), which shows how you can sometimes save money overall by paying a higher hourly rate.' },
+      { type: 'p', text: 'This article is split into three sections:' },
+      { type: 'list', ordered: true, items: [
+        'Typical moving prices based on real invoices from our customers for 1, 2, 3 and 4-bedroom homes and apartments.',
+        "What to ask moving companies to avoid being surprised by the final invoice, and how Stonegate's pricing works.",
+        'What is included in these estimates and what types of moves are not covered.',
+      ] },
+
+      { type: 'h2', id: 'real-prices', text: '1. Real Moving Prices in 2026 by Stonegate Moving Solutions' },
+      { type: 'p', text: "First of all, it is important to mention that we are not describing every company's pricing. We are only providing our own numbers, as every moving company has different operating costs, starting from marketing and insurance and ending with movers' salaries." },
+      { type: 'p', text: 'In 2026, many of our invoices were between $700 and $1,500 CAD. We completed different types and sizes of moves. However, this number excludes large commercial and long-distance moves.' },
+      { type: 'p', text: 'The prices in this article are based on our own moving experience and customer invoices from 2026. All invoice ranges include the travel fee and 5% GST. These are typical prices our customers paid, not the minimum or maximum cost of moving. Every move is different, and larger homes, additional furniture, stairs, and longer moving times can increase the final price.' },
+      { type: 'h3', text: 'Typical Moving Costs in Metro Vancouver' },
+      { type: 'table', head: ['Home Size', 'Typical Final Invoice', 'Moving Time'], rows: [
+        ['1-bedroom condo or small storage', '600-900', '4-6 hours'],
+        ['2-bedroom apartment', '700-1,200', '4-8 hours'],
+        ['3-4-bedroom house', '1,200-2,400', '7-11 hours'],
+      ] },
+      { type: 'p', text: 'All prices are in Canadian dollars and include travel fees and 5% GST. These are our typical invoice ranges, not fixed quotes. Some larger 2-bedroom moves reached $1,600, while some 4-bedroom house moves reached $3,500.' },
+
+      { type: 'h3', text: '1-Bedroom Condos and Small Storage Moves' },
+      { type: 'p', text: 'For 1-bedroom condos or small storage moves, our typical invoices were between $600 and $900 CAD, including tax and the travel fee. Most of the time, we used 2 professional movers and a truck.' },
+      { type: 'p', text: 'An important note: make sure you book the elevator to help the move go smoothly. Also, ask your moving company what the gap between your pickup and drop-off elevator bookings should be. This can save a lot of time for both you and the movers.' },
+      { type: 'p', text: 'Based on our pricing and experience:' },
+      { type: 'list', items: [
+        '**Hourly rate:** $130 CAD for 2 movers and a truck.',
+        '**Average travel fee:** $60 to $120.',
+        '**Moving time:** Usually 4 to 6 hours.',
+        '**Typical final invoice:** $600 to $900 CAD, including GST and travel.',
+      ] },
+      { type: 'p', text: 'For example, a 4-hour move at $130 per hour, with a $60 travel fee and 5% GST, comes to $609 CAD.' },
+      { type: 'p', text: 'A longer 6-hour move with a $120 travel fee would cost $945 CAD, including GST.' },
+      { type: 'p', text: 'This is why the final cost can sometimes be slightly higher than our typical invoice range, especially when elevator access or walking distance adds extra time.' },
+      { type: 'image', src: '/guides/house-wrapped-sofas-living-room.jpg', alt: 'Sofas and chairs wrapped in moving blankets and stretch wrap in a bright living room, ready to go', portrait: true },
+
+      { type: 'h3', text: '2-Bedroom Apartments' },
+      { type: 'p', text: 'For 2-bedroom apartments, our typical invoices were between $700 and $1,200 CAD, including GST and travel. However, we also had some larger 2-bedroom moves with final invoices reaching $1,600 CAD.' },
+      { type: 'mascot', src: '/moving/mascot-couch.png', alt: 'The Stonegate mascot pushing a sofa on a dolly', width: 1774, height: 887 },
+      { type: 'p', text: 'A 2-bedroom apartment is a tricky one, as everyone stores a completely different amount of stuff in their home. It can vary from a very small move, close to a 1-bedroom one, to a very large move that can barely fit into a 16 ft truck.' },
+      { type: 'p', text: 'Based on our experience, month after month, we made the decision to assess 2-bedroom homes more carefully. Most of the time, we had to send 3 movers and a larger truck (20+ ft) to make sure we could avoid a second trip.' },
+      { type: 'p', text: 'Based on our pricing and experience:' },
+      { type: 'list', items: [
+        '**Hourly rate:** $170 CAD for 3 movers.',
+        '**Average travel fee:** $60 to $120.',
+        '**Moving time:** Usually 4 to 8 hours.',
+        '**Typical final invoice:** $700 to $1,200 CAD, including GST and travel.',
+        '**Larger 2-bedroom moves:** Some invoices reached $1,600 CAD.',
+      ] },
+      { type: 'p', text: 'For example, a 4-hour move with 3 movers at $170 per hour and a $60 travel fee comes to $777 CAD, including GST.' },
+      { type: 'p', text: 'However, if the same move takes 8 hours with a $120 travel fee, the final invoice would be $1,554 CAD.' },
+      { type: 'p', text: 'This is why we always recommend discussing the amount of furniture, boxes, and access conditions before the moving day. Even two apartments with the same number of bedrooms can have very different final prices.' },
+      { type: 'p', text: 'The truck size is selected based on the amount of furniture and other belongings. Our hourly pricing depends on the number of movers, not the size of the truck.' },
+
+      { type: 'h3', text: '3- and 4-Bedroom Houses' },
+      { type: 'p', text: 'For 3- and 4-bedroom houses, our typical invoices were much higher. However, with this size of move, things become much more variable and change from one move to another.' },
+      { type: 'p', text: 'Our typical invoices were between $1,200 and $2,400 CAD, including GST and travel. However, after looking through our completed jobs, we also found some 4-bedroom house moves with final invoices reaching $3,500 CAD.' },
+      { type: 'p', text: 'The mover and truck setup varied, from 3 to 4 movers and from 1 to 2 trucks sent to the site.' },
+      { type: 'p', text: 'Stairs, long walks, pianos, and extra-heavy items are routine for us, but not for customers who are moving them. Because of that, people are sometimes surprised by how long it takes to move a whole house.' },
+      { type: 'p', text: 'The moving time was usually a full day, from 7 to 11 hours. However, larger moves can take longer, especially when there is a lot of furniture, difficult access, or additional work involved.' },
+      { type: 'p', text: 'Our hourly rate for 3 movers is $170 CAD, and for 4 movers it is $220 CAD.' },
+      { type: 'p', text: 'For example, a 7-hour move with 3 movers at $170 per hour and a $60 travel fee comes to $1,312.50 CAD, including GST.' },
+      { type: 'p', text: 'A larger 11-hour move with 4 movers at $220 per hour and a $120 travel fee would cost $2,667 CAD, including GST, before any additional charges.' },
+      { type: 'p', text: 'This is why the final price can vary so much between two houses of the same size.' },
+      { type: 'image', src: '/guides/house-move-truck-at-house.jpg', alt: 'The Stonegate moving truck parked outside a two-storey house, the ramp down to the front path', portrait: true },
+      { type: 'p', text: 'Most moving companies also have additional fees for piano handling and heavy items weighing more than 200 pounds. The cost can also change depending on the amount of furniture, number of movers, stairs, walking distance, and other moving conditions.' },
+      { type: 'p', text: 'For larger houses, we sometimes recommend sending 4 movers and 2 trucks. Even though the hourly rate is higher, having the right number of movers and enough truck space can save time and help avoid a second trip.' },
+      { type: 'p', text: 'The key to keeping the moving cost reasonable is having the proper setup, the right number of movers, a great crew lead on site, and the proper tools.' },
+
+      { type: 'h2', id: 'what-to-ask', text: '2. What to Ask Moving Companies to Avoid Being Surprised by the Final Invoice' },
+      { type: 'p', text: 'Always ask moving companies about any additional charges.' },
+      { type: 'p', text: 'These may include materials, boxes, wrapping, blankets, travel fees, piano handling, stairs, insurance coverage, and other possible charges.' },
+      { type: 'p', text: "Some companies have a low hourly rate but charge extra for services or equipment. That's why it is important to understand what is included before booking." },
+      { type: 'h3', text: 'Stonegate Moving Solutions Pricing Rules' },
+      { type: 'mascot', src: '/moving/mascot-purple.png', alt: 'The Stonegate mascot giving a thumbs up and holding a moving box', width: 1254, height: 1254 },
+      { type: 'p', text: 'At Stonegate Moving Solutions, our pricing is simple.' },
+      { type: 'p', text: 'Our hourly rate depends on the number of movers assigned to the job. The final cost depends mainly on how many hours the move takes, the moving conditions, and the travel fee.' },
+      { type: 'p', text: 'The size of the truck does not determine our hourly rate. We select the truck based on the amount of furniture and belongings that need to be moved.' },
+      { type: 'p', text: "We charge an additional $100 to $200 for piano moves, depending on the piano's size and the stairs involved." },
+      { type: 'p', text: 'Our travel fee depends on the time it takes us to get from our truck parking location to the pickup address, and from the drop-off address back to our parking location.' },
+      { type: 'p', text: 'It is calculated based on our travel time, using a rate of $130 CAD per hour to cover gas and labour costs. The travel fee is provided upfront as part of the quote.' },
+      { type: 'p', text: "Other than that, we don't have any hidden fees. Everything is included in our hourly rate, with no additional charges for materials such as furniture wrapping, and no extra gas fees." },
+      { type: 'p', text: 'If you need boxes from us, we will include them in the quote at their wholesale price. Our goal is not to make money selling boxes. We want to make the move more comfortable and help customers avoid making an extra trip to the store.' },
+      { type: 'p', text: 'An important note: travel fees, piano handling, extra-heavy item handling, and boxes are all quoted upfront.' },
+      { type: 'p', text: 'The final cost depends on the total number of hours it takes to complete the move, plus any additional fees provided before moving day and applicable GST.' },
+
+      { type: 'h2', id: 'important-note', text: '3. Important Note About These Prices' },
+      { type: 'p', text: 'If you are planning a long-distance move or a full moving service, which includes packing all your belongings and moving everything from one place to another, the time and cost will be different from the numbers provided in this article.' },
+      { type: 'p', text: 'This guide mainly covers moving furniture and already packed boxes.' },
+      { type: 'p', text: 'Our other articles will cover pricing for full packing and moving services, commercial moves, and long-distance moves.' },
+    ],
+    related: [
+      { href: '/pricing/moving', label: 'Moving Rates', text: 'Both crews, the 3-hour minimum and how the travel fee works.' },
+      { href: '/guides/2-vs-3-movers', label: '2 vs. 3 Movers', text: 'When a bigger crew costs less overall.' },
+      { href: '/residential-moving', label: 'House Moving', text: 'House and townhouse moves across Metro Vancouver.' },
+      { href: '/guides/cheap-movers-vancouver', label: 'Cheap Movers: 7 Hidden Risks', text: 'What a low hourly rate can leave out.' },
+    ],
+  },
 ]
 
 export const GUIDE_BY_SLUG = new Map(GUIDES.map(g => [g.slug, g]))
@@ -1072,6 +1194,7 @@ export function readingMinutes(g: Guide) {
       case 'table': return b.rows.flat()
       case 'callout': return [b.title, b.text]
       case 'image': return [b.caption ?? '']
+      case 'mascot': return []
       default: return [b.text]
     }
   })].join(' ')
