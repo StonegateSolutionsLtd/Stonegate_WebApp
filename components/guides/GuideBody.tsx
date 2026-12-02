@@ -107,9 +107,15 @@ export default function GuideBody({ blocks }: { blocks: GuideBlock[] }) {
                 <p className={`font-display text-[1.6rem] sm:text-[2rem] leading-[1.25]`}>{b.text}</p>
               </blockquote>
             )
+          case 'mascot':
+            return (
+              <figure key={i} className="my-2 flex justify-center">
+                <Image src={b.src} alt={b.alt} width={b.width} height={b.height} sizes="320px" className={`h-auto ${b.width > b.height ? 'w-[260px] sm:w-[320px]' : 'w-[180px] sm:w-[210px]'}`} />
+              </figure>
+            )
           case 'image':
             return (
-              <figure key={i} className={`my-3 ${b.portrait ? 'sm:max-w-[400px]' : 'lg:-mx-16'}`}>
+              <figure key={i} className={`my-3 ${b.portrait ? 'w-full sm:max-w-[400px] mx-auto' : 'lg:-mx-16'}`}>
                 <div className={`relative overflow-hidden rounded-[22px] ${b.portrait ? 'aspect-[4/5]' : 'aspect-[3/2]'}`} style={{ backgroundColor: b.portrait ? RULE : '#FFFFFF' }}>
                   <Image src={b.src} alt={b.alt} fill sizes={b.portrait ? '(max-width: 640px) 100vw, 400px' : '(max-width: 1024px) 100vw, 840px'} className={b.portrait ? 'object-cover' : 'object-contain'} />
                 </div>

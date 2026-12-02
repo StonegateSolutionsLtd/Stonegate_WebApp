@@ -316,7 +316,7 @@ export default async function StatisticsPage({ searchParams }: { searchParams: P
   const paidJobsCount = calendarJobs.filter(j => j.amount_paid != null).length
 
   const sourceRows = sourceBreakdown(allRecords, calendarJobs)
-  const rangeLabel = `${shortDate(chartStart)} – ${shortDate(addDays(range.endExclusive, -1))}`
+  const rangeLabel = `${shortDate(chartStart)} - ${shortDate(addDays(range.endExclusive, -1))}`
 
   return (
     <div style={{ padding: '24px 20px', maxWidth: '1100px', margin: '0 auto' }}>
