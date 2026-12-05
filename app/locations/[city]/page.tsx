@@ -99,7 +99,7 @@ export default async function CityPage({ params }: PageProps<'/locations/[city]'
             <FadeIn className="order-2 md:order-1">
               {detail && (
                 <figure>
-                  <div className="relative rounded-[32px] overflow-hidden h-[360px] md:h-[580px]" style={{ backgroundColor: LINE }}>
+                  <div className="relative rounded-[4px] sg-leaf overflow-hidden h-[360px] md:h-[580px]" style={{ backgroundColor: LINE }}>
                     <Image src={detail.src} alt={detail.alt} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" style={{ objectPosition: detail.pos ?? 'center' }} />
                   </div>
                   <figcaption className="mt-2.5 text-xs" style={{ color: MUTED }}>
@@ -114,9 +114,9 @@ export default async function CityPage({ params }: PageProps<'/locations/[city]'
                 <h2 className={`${h2Size} mb-5`} style={{ color: INK }}>
                   {city.movingHeading ?? `Movers in ${city.name}`}
                 </h2>
-                <p className="text-base sm:text-lg leading-relaxed mb-5 [&_a]:font-bold [&_a]:text-[#4B1D8F] [&_a]:underline [&_a]:underline-offset-4" style={{ color: MUTED }}><LinkedText text={city.moving} /></p>
+                <p className="text-base sm:text-lg leading-relaxed mb-5 [&_a]:font-bold [&_a]:text-[#3D142B] [&_a]:underline [&_a]:underline-offset-4" style={{ color: MUTED }}><LinkedText text={city.moving} /></p>
                 {city.ourMoves && (
-                  <p className="text-[15px] leading-relaxed mb-8 rounded-[20px] p-5" style={{ backgroundColor: CARD, color: INK }}>
+                  <p className="text-[15px] leading-relaxed mb-8 rounded-[4px] p-5" style={{ backgroundColor: CARD, color: INK }}>
                     <span><strong>From our job calendar:</strong> {city.ourMoves}</span>
                   </p>
                 )}
@@ -124,7 +124,7 @@ export default async function CityPage({ params }: PageProps<'/locations/[city]'
                 <ul className="grid sm:grid-cols-2 gap-2.5 mb-8">
                   {services.map(s => (
                     <li key={s.href}>
-                      <Link href={s.href} className="h-full flex items-center justify-between gap-3 rounded-[16px] px-4 py-3 font-bold text-[15px] leading-snug transition-colors hover:bg-[#EEE7FA]" style={{ backgroundColor: CARD, color: INK }}>
+                      <Link href={s.href} className="h-full flex items-center justify-between gap-3 rounded-[4px] px-4 py-3 font-bold text-[15px] leading-snug transition-colors hover:bg-[#F1E4D5]" style={{ backgroundColor: CARD, color: INK }}>
                         {s.name} in {city.name}
                         <ArrowRight size={15} className="shrink-0" style={{ color: GREEN }} aria-hidden />
                       </Link>
@@ -153,7 +153,7 @@ export default async function CityPage({ params }: PageProps<'/locations/[city]'
         {city.trips?.length || city.access?.length ? (
           <section style={{ backgroundColor: CREAM }}>
             <div className={`${sectionWrap} py-6 lg:py-10`}>
-            <div className="rounded-[32px] p-6 sm:p-10 lg:p-12 grid lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-14 items-start" style={{ backgroundColor: CARD }}>
+            <div className="rounded-[4px] sg-leaf p-6 sm:p-10 lg:p-12 grid lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-14 items-start" style={{ backgroundColor: CARD }}>
               {city.trips?.length ? (
                 <FadeIn>
                   <p className={eyebrow} style={{ color: GREEN }}>Getting to {city.name}</p>
@@ -161,7 +161,7 @@ export default async function CityPage({ params }: PageProps<'/locations/[city]'
                   <p className="text-base leading-relaxed mb-7" style={{ color: MUTED }}>
                     The travel fee covers the truck&apos;s drive from where it parks to your pickup, and from your drop-off back, at ${TRAVEL_RATE_PER_HOUR}/hr of driving. Times are typical weekday traffic for a 9 am start and a 2 pm finish.
                   </p>
-                  <div className="rounded-[22px] overflow-hidden" style={{ backgroundColor: '#FFFFFF' }}>
+                  <div className="rounded-[4px] overflow-hidden" style={{ backgroundColor: '#FFFFFF' }}>
                     <table className="w-full text-left text-[15px]">
                       <thead>
                         <tr style={{ backgroundColor: GREEN, color: CREAM }}>
@@ -195,7 +195,7 @@ export default async function CityPage({ params }: PageProps<'/locations/[city]'
                   <h2 className={`${h2Small} mb-6`} style={{ color: INK }}>Local Rules and Access in {city.name}</h2>
                   <ul className="flex flex-col gap-4">
                     {city.access.map(n => (
-                      <li key={n.title} className="rounded-[22px] p-6" style={{ backgroundColor: '#FFFFFF' }}>
+                      <li key={n.title} className="rounded-[4px] p-6" style={{ backgroundColor: '#FFFFFF' }}>
                         <h3 className="text-lg font-extrabold tracking-tight mb-2" style={{ color: INK }}>{n.title}</h3>
                         <p className="text-[15px] leading-relaxed" style={{ color: MUTED }}>{n.text}</p>
                         {n.source && (
@@ -229,13 +229,13 @@ export default async function CityPage({ params }: PageProps<'/locations/[city]'
               </ul>
             </FadeIn>
             <FadeIn delay={120}>
-              <div className="rounded-[28px] p-7 sm:p-8" style={{ backgroundColor: ORANGE, color: CREAM }}>
+              <div className="sg-gold rounded-[4px] p-7 sm:p-8" style={{ backgroundColor: ORANGE, color: '#241E23' }}>
                 <span className="w-11 h-11 rounded-full flex items-center justify-center mb-5" style={{ backgroundColor: CREAM }}>
-                  <Lightbulb size={20} style={{ color: ORANGE }} aria-hidden />
+                  <Lightbulb size={20} style={{ color: '#3D142B' }} aria-hidden />
                 </span>
-                <p className="mb-2 text-[14px] font-bold" style={{ color: CREAM }}>Local tip</p>
+                <p className="mb-2 text-[14px] font-bold" style={{ color: 'rgba(255,255,255,0.85)' }}>Local tip</p>
                 <h3 className="font-display text-[22px] leading-snug mb-3">{city.localTip.title}</h3>
-                <p className="text-base leading-relaxed" style={{ color: 'rgba(255,255,255,0.9)' }}>{city.localTip.text}</p>
+                <p className="text-base leading-relaxed" style={{ color: 'rgba(255,255,255,0.92)' }}>{city.localTip.text}</p>
               </div>
             </FadeIn>
           </div>

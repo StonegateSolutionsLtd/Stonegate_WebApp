@@ -4,16 +4,22 @@
  * Pages share these pieces, not their layouts.
  */
 
-export const PURPLE = '#4B1D8F'
-export const PURPLE_DEEP = '#36146B'
-export const LAVENDER = '#EEE7FA'
-export const CARD = '#F6F2FC'
+export const PURPLE = '#3D142B'
+export const PURPLE_DEEP = '#3D142B'
+export const LAVENDER = '#F1E4D5'
+export const CARD = '#F6ECE1'
 export const WHITE = '#FFFFFF'
-export const INK = '#1E1530'
-export const MUTED = '#5F5870'
-export const ORANGE = '#F26B21'
-export const ORANGE_DEEP = '#DD5A12'
-export const LINE = '#E6DFF0'
+export const INK = '#241E23'
+export const MUTED = '#6A5562'
+/** Near Black: text and the "depth" colour (closing panels, admin sidebar) */
+export const NAVY = '#3D142B'
+/** Copper: the accent (buttons on dark or plum panels, accent words, the house) */
+export const ORANGE = '#C5A477'
+export const ORANGE_DEEP = '#3D142B'
+/** Light copper for accent words on near-black panels */
+export const PURPLE_ON_NAVY = '#3D142B'
+export const SILVER = '#EADBC9'
+export const LINE = '#E9D9C6'
 /** Soft text on purple panels */
 export const ON_PURPLE = 'rgba(255,255,255,0.82)'
 
@@ -23,14 +29,14 @@ export const h2Size = 'text-[clamp(1.6rem,2.8vw,2.4rem)] leading-[1.1]'
 export const h2Small = 'text-[clamp(1.4rem,2.3vw,2rem)] leading-[1.12]'
 /** Buttons: .sg-btn (globals.css) gives the shape; these give size */
 export const btn = 'inline-flex items-center justify-center gap-2 whitespace-nowrap sg-btn min-h-[52px] px-7 text-[15px] sm:text-[16px] font-bold'
-export const btnPrimary = `${btn} hover:bg-[#36146B]`
-export const btnOutline = `${btn} border-2 border-[#4B1D8F] hover:bg-[#EEE7FA]`
-export const btnOrange = `${btn} hover:bg-[#DD5A12]`
+export const btnPrimary = `${btn} hover:bg-[#2B0D1F]`
+export const btnOutline = `${btn} border-2 border-[#3D142B] hover:bg-[#F1E4D5]`
+export const btnOrange = `${btn} hover:bg-[#2B0D1F]`
 
 /** A small plain label over a headline (no dots, no all-caps) */
 export function Kicker({ children, light = false, className = '' }: { children: React.ReactNode; light?: boolean; className?: string }) {
   return (
-    <p className={`mb-2 text-[15px] font-semibold ${className}`} style={{ color: light ? 'rgba(255,255,255,0.8)' : PURPLE }}>
+    <p className={`mb-2 text-[15px] font-semibold ${className}`} style={{ color: light ? 'rgba(255,255,255,0.8)' : '#183B30' }}>
       {children}
     </p>
   )
@@ -60,7 +66,7 @@ export function Stars({ size = 18 }: { size?: number }) {
   return (
     <span className="inline-flex gap-0.5" aria-hidden>
       {Array.from({ length: 5 }, (_, i) => (
-        <svg key={i} width={size} height={size} viewBox="0 0 24 24"><path fill="#F5B301" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" /></svg>
+        <svg key={i} width={size} height={size} viewBox="0 0 24 24"><path fill="#C5A477" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" /></svg>
       ))}
     </span>
   )
@@ -72,13 +78,13 @@ export const initials = (n: string) => n.split(' ').filter(Boolean).map(w => w[0
 export function HouseMark({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 320 240" className={className} aria-hidden>
-      <path d="M8 214 C 90 196, 150 226, 228 206 S 300 196, 316 200" fill="none" stroke={ORANGE} strokeWidth="14" strokeLinecap="round" />
+      <path d="M8 214 C 90 196, 150 226, 228 206 S 300 196, 316 200" fill="none" stroke="#E7C9A2" strokeWidth="14" strokeLinecap="round" />
       <path d="M150 196V110l70-58 70 58v86z" fill={WHITE} />
       <path d="M128 118l92-76 92 76" fill="none" stroke={WHITE} strokeWidth="18" strokeLinecap="round" strokeLinejoin="round" />
-      <rect x="196" y="126" width="44" height="70" rx="4" fill={PURPLE_DEEP} />
-      <path d="M196 126l30 8v70l-30-8z" fill={ORANGE} />
+      <rect x="196" y="126" width="44" height="70" rx="4" fill={NAVY} />
+      <path d="M196 126l30 8v70l-30-8z" fill="#E7C9A2" />
       <circle cx="220" cy="168" r="3.5" fill={WHITE} />
-      <path d="M104 92l-16-12M112 70l-6-18M96 108l-20 0" stroke={ORANGE} strokeWidth="8" strokeLinecap="round" />
+      <path d="M104 92l-16-12M112 70l-6-18M96 108l-20 0" stroke="#E7C9A2" strokeWidth="8" strokeLinecap="round" />
     </svg>
   )
 }

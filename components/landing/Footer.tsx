@@ -43,26 +43,26 @@ const columns: { title: string; links: { label: string; href: string; desktopOnl
 
 export default function Footer() {
   return (
-    <footer style={{ borderTop: '1px solid #E6DFF0', backgroundColor: '#FFFFFF' }}>
+    <footer style={{ borderTop: '1px solid #E9D9C6', backgroundColor: '#F6ECE1' }}>
       <div className="max-w-6xl 3xl:max-w-[2200px] mx-auto px-6 3xl:px-16 pt-16 pb-10">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
           <div className="col-span-2 md:col-span-1 flex flex-col gap-4">
             <Link href="/" className="flex items-center gap-3">
               <Image src="/logo.png" alt="Stonegate logo" width={40} height={40} className="h-9 w-9 object-cover" />
-              <span className="font-extrabold text-base tracking-tight" style={{ color: '#1E1530' }}>Stonegate</span>
+              <span className="font-extrabold text-base tracking-tight" style={{ color: '#3D142B' }}>Stonegate</span>
             </Link>
             <div className="flex flex-col gap-1.5">
-              <PhoneLink className="text-sm font-semibold transition-opacity hover:opacity-60" style={{ color: '#5F5870' }} />
-              <a href={`mailto:${CONTACT_EMAIL}`} className="text-sm font-semibold transition-opacity hover:opacity-60" style={{ color: '#5F5870' }}>
+              <PhoneLink className="text-sm font-semibold transition-opacity hover:opacity-60" style={{ color: '#6A5562' }} />
+              <a href={`mailto:${CONTACT_EMAIL}`} className="text-sm font-semibold transition-opacity hover:opacity-60" style={{ color: '#6A5562' }}>
                 {CONTACT_EMAIL}
               </a>
             </div>
           </div>
           {columns.map(col => (
             <div key={col.title} className="flex flex-col gap-3">
-              <p className="text-sm font-extrabold" style={{ color: '#1E1530' }}>{col.title}</p>
+              <p className="text-sm font-extrabold" style={{ color: '#3D142B' }}>{col.title}</p>
               {col.links.map(link => (
-                <Link key={link.href} href={link.href} className={`${link.desktopOnly ? 'hidden sm:block' : ''} text-sm font-medium transition-opacity hover:opacity-60`} style={{ color: '#5F5870' }}>
+                <Link key={link.href} href={link.href} className={`${link.desktopOnly ? 'hidden sm:block' : ''} text-sm font-medium transition-opacity hover:opacity-60`} style={{ color: '#6A5562' }}>
                   {link.label}
                 </Link>
               ))}
@@ -70,8 +70,8 @@ export default function Footer() {
           ))}
         </div>
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pt-2">
-          <span className="text-sm font-medium" style={{ color: '#5F5870' }}>© {new Date().getFullYear()} Stonegate Moving Solutions. All rights reserved.</span>
-          <span className="text-sm font-medium" style={{ color: '#5F5870' }}>{WORKSAFEBC_STATEMENT}</span>
+          <span className="text-sm font-medium" style={{ color: '#6A5562' }}>© {new Date().getFullYear()} Stonegate Moving Solutions. All rights reserved.</span>
+          <span className="text-sm font-medium" style={{ color: '#6A5562' }}>{WORKSAFEBC_STATEMENT}</span>
         </div>
       </div>
     </footer>

@@ -42,7 +42,7 @@ export default function ServicePage({ service }: { service: MovingService }) {
         {/* What this service includes: a lavender panel with the photo filling one side */}
         <section style={{ backgroundColor: CREAM }}>
           <div className={`${sectionWrap} pt-2 pb-6 lg:pt-6 lg:pb-10`}>
-            <div className="rounded-[28px] md:rounded-[32px] overflow-hidden grid md:grid-cols-[0.9fr_1.1fr]" style={{ backgroundColor: CARD }}>
+            <div className="rounded-[4px] md:rounded-[4px] sg-leaf overflow-hidden grid md:grid-cols-[0.9fr_1.1fr]" style={{ backgroundColor: CARD }}>
               <div className="relative order-2 md:order-1 aspect-[4/3] md:aspect-auto md:min-h-[520px]" style={{ backgroundColor: LINE }}>
                 <Image src={service.listPhoto.src} alt={service.listPhoto.alt} fill sizes="(max-width: 768px) 100vw, 520px" className="object-cover" style={{ objectPosition: service.listPhoto.pos ?? 'center' }} />
               </div>
@@ -51,7 +51,7 @@ export default function ServicePage({ service }: { service: MovingService }) {
                 <h2 className={`${h2Size} mb-4`} style={{ color: INK }}>{service.includedHeading}</h2>
                 <ul className="mb-8">
                   {service.included.map((item, n) => (
-                    <li key={item.title} id={item.id} className="py-4" style={{ scrollMarginTop: '96px', borderTop: n ? '1px solid rgba(75,29,143,0.14)' : undefined }}>
+                    <li key={item.title} id={item.id} className="py-4" style={{ scrollMarginTop: '96px', borderTop: n ? '1px solid rgba(61,20,43,0.14)' : undefined }}>
                       <p className="font-display text-[18px]" style={{ color: INK }}>{item.title}</p>
                       <p className="mt-1 text-[15px] sm:text-base leading-relaxed" style={{ color: MUTED }}>{item.text}</p>
                     </li>
@@ -79,7 +79,7 @@ export default function ServicePage({ service }: { service: MovingService }) {
             {service.steps.map((step, i) => (
               <li key={step.verb} className="snap-start shrink-0 w-[74vw] max-w-[300px] lg:w-auto lg:max-w-none">
                 <FadeIn delay={i * 90} className="h-full">
-                  <div className="h-full rounded-[24px] overflow-hidden flex flex-col" style={{ backgroundColor: CARD }}>
+                  <div className="h-full rounded-[4px] overflow-hidden flex flex-col" style={{ backgroundColor: CARD }}>
                     <div className={`relative ${step.illustration ? 'aspect-square' : 'aspect-[4/3]'}`} style={{ backgroundColor: step.illustration ? '#FFFFFF' : LINE }}>
                       {step.illustration ? (
                         // Inset a little so the 520px artwork is never stretched past its own pixels
@@ -107,7 +107,7 @@ export default function ServicePage({ service }: { service: MovingService }) {
           <div className={`${sectionWrap} pb-8 lg:pb-12`}>
             <FadeIn className="max-w-3xl mx-auto pl-5 sm:pl-7" style={{ borderLeft: `4px solid ${ORANGE}` }}>
               <h2 className={`${h2Small} mb-3`} style={{ color: INK }}>{service.related.heading}</h2>
-              <p className="text-base sm:text-lg leading-relaxed [&_a]:font-bold [&_a]:text-[#4B1D8F] [&_a]:underline [&_a]:underline-offset-4" style={{ color: MUTED }}><LinkedText text={service.related.text} /></p>
+              <p className="text-base sm:text-lg leading-relaxed [&_a]:font-bold [&_a]:text-[#3D142B] [&_a]:underline [&_a]:underline-offset-4" style={{ color: MUTED }}><LinkedText text={service.related.text} /></p>
             </FadeIn>
           </div>
         </section>

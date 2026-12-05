@@ -189,12 +189,12 @@ export default function CalendarJobModal({ open, job, defaultDate, onClose, onSa
   }
 
   const inp: React.CSSProperties = {
-    width: '100%', padding: '9px 12px', border: '1.5px solid #E6DFF0',
+    width: '100%', padding: '9px 12px', border: '1.5px solid #E9D9C6',
     borderRadius: '8px', fontSize: '14px', outline: 'none', boxSizing: 'border-box',
     background: 'white',
   }
   const lbl: React.CSSProperties = {
-    display: 'block', fontSize: '12px', fontWeight: 600, color: '#5F5870', marginBottom: '4px',
+    display: 'block', fontSize: '12px', fontWeight: 600, color: '#6A5562', marginBottom: '4px',
   }
   const row: React.CSSProperties = { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }
 
@@ -204,7 +204,7 @@ export default function CalendarJobModal({ open, job, defaultDate, onClose, onSa
       onClick={e => e.target === e.currentTarget && onClose()}
     >
       <div style={{ background: 'white', borderRadius: '16px', width: '100%', maxWidth: '560px', overflow: 'hidden', boxShadow: '0 20px 60px rgba(0,0,0,0.2)' }}>
-        <div style={{ background: '#4B1D8F', padding: '16px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ background: '#3D142B', padding: '16px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span style={{ color: 'white', fontWeight: 700, fontSize: '15px' }}>{job ? 'Edit Calendar Job' : 'Add to Calendar'}</span>
           <button onClick={onClose} style={{ background: 'transparent', border: 'none', color: 'rgba(255,255,255,0.7)', fontSize: '20px', cursor: 'pointer', lineHeight: 1 }}>×</button>
         </div>
@@ -216,7 +216,7 @@ export default function CalendarJobModal({ open, job, defaultDate, onClose, onSa
               {JOB_TYPES.map(t => (
                 <button key={t.value} type="button"
                   onClick={() => set('jobType', t.value)}
-                  style={{ flex: 1, padding: '9px', border: '1.5px solid', borderColor: form.jobType === t.value ? '#4B1D8F' : '#E6DFF0', borderRadius: '8px', background: form.jobType === t.value ? '#4B1D8F' : 'white', color: form.jobType === t.value ? 'white' : '#5F5870', fontSize: '13px', cursor: 'pointer', fontWeight: 600 }}
+                  style={{ flex: 1, padding: '9px', border: '1.5px solid', borderColor: form.jobType === t.value ? '#3D142B' : '#E9D9C6', borderRadius: '8px', background: form.jobType === t.value ? '#3D142B' : 'white', color: form.jobType === t.value ? 'white' : '#6A5562', fontSize: '13px', cursor: 'pointer', fontWeight: 600 }}
                 >{t.icon} {t.label}</button>
               ))}
             </div>
@@ -246,7 +246,7 @@ export default function CalendarJobModal({ open, job, defaultDate, onClose, onSa
                 <option key={m} value={String(m)}>{formatDuration(m)}</option>
               ))}
             </select>
-            <p style={{ fontSize: '11.5px', color: '#8A82A0', margin: '5px 0 0' }}>
+            <p style={{ fontSize: '11.5px', color: '#9A8590', margin: '5px 0 0' }}>
               {form.eventTime
                 ? 'Blocks this window from the public booking form.'
                 : `With no time set, this blocks ${formatDuration(form.durationMinutes ? Number(form.durationMinutes) : UNSCHEDULED_JOB_BLOCK_MIN)} starting at opening, not the whole day.`}
@@ -259,7 +259,7 @@ export default function CalendarJobModal({ open, job, defaultDate, onClose, onSa
               {[true, false].map(v => (
                 <button key={String(v)} type="button"
                   onClick={() => set('isSubcontract', v)}
-                  style={{ flex: 1, padding: '8px', border: '1.5px solid', borderColor: form.isSubcontract === v ? '#4B1D8F' : '#E6DFF0', borderRadius: '8px', background: form.isSubcontract === v ? '#4B1D8F' : 'white', color: form.isSubcontract === v ? 'white' : '#5F5870', fontSize: '13px', cursor: 'pointer', fontWeight: 500 }}
+                  style={{ flex: 1, padding: '8px', border: '1.5px solid', borderColor: form.isSubcontract === v ? '#3D142B' : '#E9D9C6', borderRadius: '8px', background: form.isSubcontract === v ? '#3D142B' : 'white', color: form.isSubcontract === v ? 'white' : '#6A5562', fontSize: '13px', cursor: 'pointer', fontWeight: 500 }}
                 >{v ? 'Yes' : 'No'}</button>
               ))}
             </div>
@@ -291,7 +291,7 @@ export default function CalendarJobModal({ open, job, defaultDate, onClose, onSa
           <div style={{ marginBottom: '16px' }}>
             <label style={lbl}>Amount Paid</label>
             <div style={{ position: 'relative' }}>
-              <span style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#8A82A0', fontSize: '14px', pointerEvents: 'none' }}>$</span>
+              <span style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#9A8590', fontSize: '14px', pointerEvents: 'none' }}>$</span>
               <input style={{ ...inp, paddingLeft: '24px' }} type="number" inputMode="decimal" min="0" step="0.01"
                 value={form.amountPaid} onChange={e => set('amountPaid', e.target.value)} placeholder="Leave blank if not paid yet" />
             </div>
@@ -305,7 +305,7 @@ export default function CalendarJobModal({ open, job, defaultDate, onClose, onSa
           <div style={{ marginBottom: '16px' }}>
             <label style={lbl}>Assigned Movers</label>
             {movers.length === 0 ? (
-              <p style={{ fontSize: '12px', color: '#8A82A0', margin: '4px 0 0' }}>
+              <p style={{ fontSize: '12px', color: '#9A8590', margin: '4px 0 0' }}>
                 No active movers yet — add them from the Movers tab.
               </p>
             ) : (
@@ -315,7 +315,7 @@ export default function CalendarJobModal({ open, job, defaultDate, onClose, onSa
                   return (
                     <button key={m.id} type="button"
                       onClick={() => toggleMover(m.id)}
-                      style={{ padding: '6px 12px', border: '1.5px solid', borderColor: on ? '#4B1D8F' : '#E6DFF0', borderRadius: '20px', background: on ? '#4B1D8F' : 'white', color: on ? 'white' : '#5F5870', fontSize: '12.5px', cursor: 'pointer', fontWeight: 600 }}
+                      style={{ padding: '6px 12px', border: '1.5px solid', borderColor: on ? '#3D142B' : '#E9D9C6', borderRadius: '20px', background: on ? '#3D142B' : 'white', color: on ? 'white' : '#6A5562', fontSize: '12.5px', cursor: 'pointer', fontWeight: 600 }}
                     >{on ? '✓ ' : ''}{m.name}</button>
                   )
                 })}
@@ -340,12 +340,12 @@ export default function CalendarJobModal({ open, job, defaultDate, onClose, onSa
             )}
             <div style={{ display: 'flex', gap: '10px' }}>
               <button type="button" onClick={onClose}
-                style={{ padding: '10px 20px', border: '1.5px solid #E6DFF0', borderRadius: '8px', background: 'white', color: '#5F5870', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}
+                style={{ padding: '10px 20px', border: '1.5px solid #E9D9C6', borderRadius: '8px', background: 'white', color: '#6A5562', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}
               >
                 Cancel
               </button>
               <button type="submit" disabled={saving}
-                style={{ padding: '10px 24px', background: saving ? '#8A82A0' : '#4B1D8F', color: 'white', border: 'none', borderRadius: '8px', fontSize: '13px', fontWeight: 700, cursor: saving ? 'not-allowed' : 'pointer' }}
+                style={{ padding: '10px 24px', background: saving ? '#9A8590' : '#3D142B', color: 'white', border: 'none', borderRadius: '8px', fontSize: '13px', fontWeight: 700, cursor: saving ? 'not-allowed' : 'pointer' }}
               >
                 {saving ? 'Saving…' : job ? 'Save Changes' : 'Add to Calendar'}
               </button>

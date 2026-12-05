@@ -7,7 +7,7 @@ const GOOGLE_PROFILE = BUSINESS_PROFILES[0]
 function StarIcon({ size }: { size: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden>
-      <path fill="#FBBC04" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" />
+      <path fill="#C5A477" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" />
     </svg>
   )
 }
@@ -35,7 +35,7 @@ export default function GoogleStars({ className, size = 'md', onLight = false, l
       <span className="flex items-center gap-px">
         {Array.from({ length: 5 }, (_, i) => <StarIcon key={i} size={star} />)}
       </span>
-      {label && <span className="ml-1 text-[15px] font-bold" style={{ color: onLight ? '#1E1530' : '#FFFFFF' }}>{label}</span>}
+      {label && <span className="ml-1 text-[15px] font-bold" style={{ color: onLight ? '#3D142B' : '#FFFFFF' }}>{label}</span>}
     </a>
   )
 }

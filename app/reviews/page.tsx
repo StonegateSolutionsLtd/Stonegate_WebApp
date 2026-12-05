@@ -76,15 +76,15 @@ export default function ReviewsPage() {
               href={GOOGLE_PROFILE}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex-1 min-w-0 flex flex-col rounded-[28px] p-5 sm:p-7 bg-white transition-shadow hover:shadow-[0_16px_40px_-20px_rgba(30,21,48,0.35)]"
-              style={{ backgroundColor: '#F6F2FC' }}
+              className="group flex-1 min-w-0 flex flex-col rounded-[4px] p-5 sm:p-7 bg-white transition-shadow hover:shadow-[0_16px_40px_-20px_rgba(61,20,43,0.35)]"
+              style={{ backgroundColor: '#FFFFFF' }}
             >
               <span className="flex items-center gap-3 mb-2">
                 <GoogleLogo size={28} />
                 <span className="text-5xl font-extrabold tracking-tight" style={{ color: INK }}>4.9</span>
               </span>
               <span className="flex items-center gap-0.5 mb-3" aria-label="5 out of 5 stars">
-                {Array.from({ length: 5 }, (_, j) => <Star key={j} size={18} fill="#FBBC04" style={{ color: '#FBBC04' }} aria-hidden />)}
+                {Array.from({ length: 5 }, (_, j) => <Star key={j} size={18} fill="#C5A477" style={{ color: '#C5A477' }} aria-hidden />)}
               </span>
               <span className="text-[15px] font-semibold mb-4" style={{ color: MUTED }}>Average rating on Google</span>
               <span className="text-[15px] font-bold leading-snug" style={{ color: GREEN }}>
@@ -113,7 +113,7 @@ export default function ReviewsPage() {
               <p className="text-[17px]" style={{ color: MUTED }}>Tell others how it went. Every review helps a small local crew.</p>
             </div>
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
-              <a href={GOOGLE_PROFILE} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 sg-btn min-h-[52px] px-6 font-bold whitespace-nowrap hover:bg-[#36146B]" style={{ backgroundColor: GREEN, color: CREAM }}>
+              <a href={GOOGLE_PROFILE} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 sg-btn min-h-[52px] px-6 font-bold whitespace-nowrap hover:bg-[#2B0D1F]" style={{ backgroundColor: GREEN, color: CREAM }}>
                 <span className="flex items-center justify-center w-6 h-6 rounded-full bg-white"><GoogleLogo size={14} /></span> Leave a Google review
               </a>
               <Link href={MOVE_BOOK_HREF} className="inline-flex items-center gap-1.5 font-bold whitespace-nowrap hover:underline underline-offset-4" style={{ color: GREEN }}>

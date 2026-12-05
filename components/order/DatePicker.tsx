@@ -112,12 +112,12 @@ export default function DatePicker({ id, value, onChange, min }: DatePickerProps
         className="w-full h-9 flex items-center gap-2.5 px-3 rounded-md border text-sm transition-colors focus:outline-none"
         style={{
           backgroundColor: '#FFFFFF',
-          borderColor: open ? '#3D1878' : '#E3DCEC',
-          color: displayValue ? '#1E1530' : '#BDB4CF',
-          boxShadow: open ? '0 0 0 3px rgba(75,29,143,0.15)' : 'none',
+          borderColor: open ? '#3D142B' : '#EADBC9',
+          color: displayValue ? '#3D142B' : '#DDCBB4',
+          boxShadow: open ? '0 0 0 3px rgba(61,20,43,0.15)' : 'none',
         }}
       >
-        <CalendarDays size={15} style={{ color: '#8A82A0', flexShrink: 0 }} />
+        <CalendarDays size={15} style={{ color: '#9A8590', flexShrink: 0 }} />
         <span className="flex-1 text-left">{displayValue || 'Select date'}</span>
       </button>
 
@@ -130,7 +130,7 @@ export default function DatePicker({ id, value, onChange, min }: DatePickerProps
             left: panelPos.left,
             width: Math.max(panelPos.width, 280),
             backgroundColor: '#FFFFFF',
-            borderColor: '#E6DFF0',
+            borderColor: '#E9D9C6',
             boxShadow: '0 8px 30px rgba(0,0,0,0.12)',
           }}
         >
@@ -139,19 +139,19 @@ export default function DatePicker({ id, value, onChange, min }: DatePickerProps
             <button
               type="button"
               onClick={prevMonth}
-              className="w-7 h-7 flex items-center justify-center rounded-lg transition-colors hover:bg-[#E6DFF0]"
+              className="w-7 h-7 flex items-center justify-center rounded-lg transition-colors hover:bg-[#E9D9C6]"
             >
-              <ChevronLeft size={14} style={{ color: '#5F5870' }} />
+              <ChevronLeft size={14} style={{ color: '#6A5562' }} />
             </button>
-            <span className="text-sm font-semibold" style={{ color: '#1E1530' }}>
+            <span className="text-sm font-semibold" style={{ color: '#3D142B' }}>
               {MONTHS[viewMonth]} {viewYear}
             </span>
             <button
               type="button"
               onClick={nextMonth}
-              className="w-7 h-7 flex items-center justify-center rounded-lg transition-colors hover:bg-[#E6DFF0]"
+              className="w-7 h-7 flex items-center justify-center rounded-lg transition-colors hover:bg-[#E9D9C6]"
             >
-              <ChevronRight size={14} style={{ color: '#5F5870' }} />
+              <ChevronRight size={14} style={{ color: '#6A5562' }} />
             </button>
           </div>
 
@@ -179,16 +179,16 @@ export default function DatePicker({ id, value, onChange, min }: DatePickerProps
                   onClick={() => selectDay(day)}
                   className="h-8 w-8 mx-auto flex items-center justify-center rounded-full text-sm font-medium transition-colors"
                   style={{
-                    backgroundColor: sel ? '#3D1878' : 'transparent',
-                    color: disabled ? '#DDD5EA' : sel ? '#FFFFFF' : today ? '#3D1878' : '#1E1530',
+                    backgroundColor: sel ? '#3D142B' : 'transparent',
+                    color: disabled ? '#DDD5EA' : sel ? '#FFFFFF' : today ? '#3D142B' : '#3D142B',
                     fontWeight: sel || today ? 600 : 400,
                     cursor: disabled ? 'not-allowed' : 'pointer',
-                    outline: today && !sel ? '2px solid #3D1878' : 'none',
+                    outline: today && !sel ? '2px solid #3D142B' : 'none',
                     outlineOffset: '-2px',
                   }}
                   onMouseEnter={e => {
                     if (!disabled && !sel)
-                      (e.currentTarget as HTMLElement).style.backgroundColor = '#E6DFF0'
+                      (e.currentTarget as HTMLElement).style.backgroundColor = '#E9D9C6'
                   }}
                   onMouseLeave={e => {
                     if (!disabled && !sel)

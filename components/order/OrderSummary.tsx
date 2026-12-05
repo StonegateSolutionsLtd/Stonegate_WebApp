@@ -3,26 +3,26 @@
 function Row({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="flex justify-between items-start gap-4 py-2 text-sm">
-      <span className="w-32 shrink-0" style={{ color: '#8A82A0' }}>{label}</span>
-      <span className="font-medium text-right" style={{ color: '#1E1530' }}>{value}</span>
+      <span className="w-32 shrink-0" style={{ color: '#9A8590' }}>{label}</span>
+      <span className="font-medium text-right" style={{ color: '#3D142B' }}>{value}</span>
     </div>
   )
 }
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
-    <p className="text-xs font-semibold uppercase tracking-widest pt-4 pb-1" style={{ color: '#3D1878' }}>{children}</p>
+    <p className="text-xs font-semibold uppercase tracking-widest pt-4 pb-1" style={{ color: '#3D142B' }}>{children}</p>
   )
 }
 
 export default function OrderSummary({ order }: { order: OrderFormData }) {
   return (
-    <div className="rounded-xl p-6" style={{ backgroundColor: '#EEE9F5', border: '1px solid #E6DFF0' }}>
+    <div className="rounded-xl p-6" style={{ backgroundColor: '#F1E4D5', border: '1px solid #E9D9C6' }}>
       <div className="flex items-center justify-between mb-3">
-        <h2 className="text-lg font-bold" style={{ color: '#1E1530' }}>Estimate request</h2>
+        <h2 className="text-lg font-bold" style={{ color: '#3D142B' }}>Estimate request</h2>
         <span
           className="text-xs font-semibold uppercase tracking-widest border rounded-full px-3 py-1"
-          style={{ color: '#3D1878', borderColor: '#CDBFEA' }}
+          style={{ color: '#3D142B', borderColor: '#EADBC9' }}
         >
           Free
         </span>
@@ -47,7 +47,7 @@ export default function OrderSummary({ order }: { order: OrderFormData }) {
       {order.specialNotes && (
         <>
           <SectionTitle>Notes</SectionTitle>
-          <p className="text-sm py-1" style={{ color: '#5F5870' }}>{order.specialNotes}</p>
+          <p className="text-sm py-1" style={{ color: '#6A5562' }}>{order.specialNotes}</p>
         </>
       )}
     </div>

@@ -36,7 +36,7 @@ export function DetailedQuoteForm(props: DetailedQuoteFormProps) {
         type="number" min="0" step="1" value={distanceKm} onChange={e => setDistanceKm(e.target.value)} placeholder="0"
         style={inputStyle}
       />
-      <div style={{ fontSize: '11px', color: '#8A82A0', margin: '4px 0 16px' }}>
+      <div style={{ fontSize: '11px', color: '#9A8590', margin: '4px 0 16px' }}>
         Charged both ways at ${KM_RATE}/km for gas.
       </div>
 
@@ -47,9 +47,9 @@ export function DetailedQuoteForm(props: DetailedQuoteFormProps) {
             <button key={m} type="button" onClick={() => setLoadMode(m)}
               style={{
                 flex: 1, padding: '7px 8px', borderRadius: '8px',
-                border: `1.5px solid ${loadMode === m ? '#4B1D8F' : '#E6DFF0'}`,
-                background: loadMode === m ? '#F6F2FC' : 'white',
-                color: loadMode === m ? '#4B1D8F' : '#5F5870',
+                border: `1.5px solid ${loadMode === m ? '#3D142B' : '#E9D9C6'}`,
+                background: loadMode === m ? '#FFFFFF' : 'white',
+                color: loadMode === m ? '#3D142B' : '#6A5562',
                 fontSize: '12px', fontWeight: 600, cursor: 'pointer',
               }}
             >
@@ -69,13 +69,13 @@ export function DetailedQuoteForm(props: DetailedQuoteFormProps) {
                 style={{
                   display: 'flex', justifyContent: 'space-between', alignItems: 'center',
                   padding: '9px 12px', borderRadius: '8px',
-                  border: `1.5px solid ${active ? '#4B1D8F' : '#E6DFF0'}`,
-                  background: active ? '#F6F2FC' : 'white',
+                  border: `1.5px solid ${active ? '#3D142B' : '#E9D9C6'}`,
+                  background: active ? '#FFFFFF' : 'white',
                   cursor: 'pointer', textAlign: 'left',
                 }}
               >
-                <span style={{ fontSize: '13px', fontWeight: 600, color: active ? '#4B1D8F' : '#1E1530' }}>{f.label}</span>
-                <span style={{ fontSize: '13px', fontWeight: 700, color: active ? '#4B1D8F' : '#5F5870' }}>${price.toFixed(2)}</span>
+                <span style={{ fontSize: '13px', fontWeight: 600, color: active ? '#3D142B' : '#3D142B' }}>{f.label}</span>
+                <span style={{ fontSize: '13px', fontWeight: 700, color: active ? '#3D142B' : '#6A5562' }}>${price.toFixed(2)}</span>
               </button>
             )
           })}
@@ -86,7 +86,7 @@ export function DetailedQuoteForm(props: DetailedQuoteFormProps) {
             type="number" min="0" step="1" value={loadWeightKg} onChange={e => setLoadWeightKg(e.target.value)} placeholder="0"
             style={inputStyle}
           />
-          <div style={{ fontSize: '11px', color: '#8A82A0', marginTop: '4px' }}>
+          <div style={{ fontSize: '11px', color: '#9A8590', marginTop: '4px' }}>
             ${(WEIGHT_RATE_PER_KG * 1000).toFixed(0)} per 1000kg (${WEIGHT_RATE_PER_KG.toFixed(2)}/kg).
           </div>
         </div>
@@ -99,15 +99,15 @@ export function DetailedQuoteForm(props: DetailedQuoteFormProps) {
       <FieldLabel>Team Labour</FieldLabel>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '8px', marginBottom: '4px' }}>
         <div>
-          <div style={{ fontSize: '11px', color: '#8A82A0', marginBottom: '4px' }}>Workers</div>
+          <div style={{ fontSize: '11px', color: '#9A8590', marginBottom: '4px' }}>Workers</div>
           <input type="number" min="0" step="1" value={laborWorkers} onChange={e => setLaborWorkers(e.target.value)} placeholder="0" style={inputStyle} />
         </div>
         <div>
-          <div style={{ fontSize: '11px', color: '#8A82A0', marginBottom: '4px' }}>$/hr each</div>
+          <div style={{ fontSize: '11px', color: '#9A8590', marginBottom: '4px' }}>$/hr each</div>
           <input type="number" min="0" step="1" value={laborRate} onChange={e => setLaborRate(e.target.value)} placeholder="0" style={inputStyle} />
         </div>
         <div>
-          <div style={{ fontSize: '11px', color: '#8A82A0', marginBottom: '4px' }}>Hours</div>
+          <div style={{ fontSize: '11px', color: '#9A8590', marginBottom: '4px' }}>Hours</div>
           <input type="number" min="0" step="0.5" value={laborHours} onChange={e => setLaborHours(e.target.value)} placeholder="0" style={inputStyle} />
         </div>
       </div>
@@ -117,7 +117,7 @@ export function DetailedQuoteForm(props: DetailedQuoteFormProps) {
           <FieldLabel>Floors with No Elevator</FieldLabel>
           <input type="number" min="0" step="1" value={stairsFloors} onChange={e => setStairsFloors(e.target.value)} placeholder="0"
             style={inputStyle} />
-          <div style={{ fontSize: '11px', color: '#8A82A0', marginTop: '4px' }}>
+          <div style={{ fontSize: '11px', color: '#9A8590', marginTop: '4px' }}>
             +{(STAIRS_FEE_RATE_PER_FLOOR * 100).toFixed(0)}% of the base quote per floor.
           </div>
         </div>
@@ -133,7 +133,7 @@ export function DetailedQuoteForm(props: DetailedQuoteFormProps) {
 
 function FieldLabel({ children }: { children: React.ReactNode }) {
   return (
-    <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#1E1530', marginBottom: '8px' }}>
+    <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#3D142B', marginBottom: '8px' }}>
       {children}
     </label>
   )
@@ -141,14 +141,14 @@ function FieldLabel({ children }: { children: React.ReactNode }) {
 
 function CheckboxRow({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
-    <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: '#1E1530', cursor: 'pointer' }}>
-      <input type="checkbox" checked={checked} onChange={e => onChange(e.target.checked)} style={{ width: '16px', height: '16px', accentColor: '#4B1D8F' }} />
+    <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: '#3D142B', cursor: 'pointer' }}>
+      <input type="checkbox" checked={checked} onChange={e => onChange(e.target.checked)} style={{ width: '16px', height: '16px', accentColor: '#3D142B' }} />
       {label}
     </label>
   )
 }
 
 const inputStyle: React.CSSProperties = {
-  width: '100%', padding: '9px 12px', border: '1.5px solid #E6DFF0', borderRadius: '8px',
+  width: '100%', padding: '9px 12px', border: '1.5px solid #E9D9C6', borderRadius: '8px',
   fontSize: '14px', outline: 'none', boxSizing: 'border-box',
 }

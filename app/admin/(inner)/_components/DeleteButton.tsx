@@ -46,15 +46,15 @@ export default function DeleteButton({ orderId, customerName, apiPath }: Props) 
             <div style={{ width: '44px', height: '44px', borderRadius: '50%', background: '#FEE2E2', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px', fontSize: '20px' }}>
               🗑️
             </div>
-            <h3 style={{ margin: '0 0 8px', fontSize: '16px', fontWeight: 700, color: '#1E1530' }}>Delete order?</h3>
-            <p style={{ margin: '0 0 24px', fontSize: '13px', color: '#5F5870', whiteSpace: 'normal', wordBreak: 'break-word', maxWidth: '100%' }}>
+            <h3 style={{ margin: '0 0 8px', fontSize: '16px', fontWeight: 700, color: '#3D142B' }}>Delete order?</h3>
+            <p style={{ margin: '0 0 24px', fontSize: '13px', color: '#6A5562', whiteSpace: 'normal', wordBreak: 'break-word', maxWidth: '100%' }}>
               This will permanently remove <strong>{customerName}</strong>&apos;s order. This cannot be undone.
             </p>
             <div style={{ display: 'flex', gap: '10px' }}>
               <button
                 onClick={() => setConfirming(false)}
                 disabled={deleting}
-                style={{ flex: 1, padding: '10px', borderRadius: '8px', border: '1.5px solid #E6DFF0', background: 'white', color: '#5F5870', fontSize: '14px', fontWeight: 600, cursor: 'pointer' }}
+                style={{ flex: 1, padding: '10px', borderRadius: '8px', border: '1.5px solid #E9D9C6', background: 'white', color: '#6A5562', fontSize: '14px', fontWeight: 600, cursor: 'pointer' }}
               >
                 Cancel
               </button>

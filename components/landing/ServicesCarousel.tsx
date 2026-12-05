@@ -10,8 +10,8 @@ export interface ServiceCard {
   image: { src: string; alt: string; pos?: string; brightness?: number }
 }
 
-const GREEN = '#4B1D8F'
-const MUTED = '#5F5870'
+const GREEN = '#3D142B'
+const MUTED = '#6A5562'
 
 // Up to four cards sit in one row on desktop
 const ONE_ROW: Record<number, string> = { 2: 'lg:grid-cols-2', 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4' }
@@ -31,8 +31,8 @@ export default function ServicesCarousel({ cards, label }: { cards: ServiceCard[
       >
         {cards.map(c => (
           <li key={c.href} className={`snap-start shrink-0 w-[84vw] max-w-[400px] sm:w-[400px] lg:max-w-none ${oneRow ? 'lg:w-auto' : rowsOfThree ? 'lg:w-[calc((100%-4.5rem)/3)]' : 'lg:w-[calc((100%-6rem)/4)]'}`}>
-            <Link href={c.href} className="group h-full flex flex-col rounded-[24px] overflow-hidden transition-transform hover:-translate-y-0.5" style={{ backgroundColor: '#F6F2FC' }}>
-              <span className="relative block aspect-[16/10]" style={{ backgroundColor: '#E6DFF0' }}>
+            <Link href={c.href} className="group h-full flex flex-col rounded-[4px] overflow-hidden transition-transform hover:-translate-y-0.5" style={{ backgroundColor: '#FFFFFF' }}>
+              <span className="relative block aspect-[16/10]" style={{ backgroundColor: '#E9D9C6' }}>
                 <Image
                   src={c.image.src}
                   alt={c.image.alt}
@@ -45,10 +45,10 @@ export default function ServicesCarousel({ cards, label }: { cards: ServiceCard[
               <span className="flex items-start gap-3 p-5 pb-6">
                 <span className="min-w-0">
                   <span className="block text-[13px] font-bold mb-1" style={{ color: MUTED }}>{c.kind}</span>
-                  <h3 className="font-display text-[19px] leading-snug" style={{ color: '#1E1530' }}>{c.name}</h3>
+                  <h3 className="font-display text-[19px] leading-snug" style={{ color: '#3D142B' }}>{c.name}</h3>
                   <span className="block mt-1.5 text-[14px] lg:text-[15px] leading-relaxed line-clamp-4" style={{ color: MUTED }}>{c.text}</span>
                 </span>
-                <span className="ml-auto shrink-0 w-9 h-9 rounded-full flex items-center justify-center transition-colors group-hover:bg-[#4B1D8F] group-hover:text-white" style={{ backgroundColor: '#EEE7FA', color: GREEN }} aria-hidden>
+                <span className="ml-auto shrink-0 w-9 h-9 rounded-full flex items-center justify-center transition-colors group-hover:bg-[#3D142B] group-hover:text-white" style={{ backgroundColor: '#F1E4D5', color: GREEN }} aria-hidden>
                   <ArrowRight size={17} />
                 </span>
               </span>

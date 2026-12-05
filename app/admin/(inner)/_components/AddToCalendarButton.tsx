@@ -14,7 +14,7 @@ export default function AddToCalendarButton({ payload, alreadyAdded }: Props) {
 
   if (added) {
     return (
-      <span style={{ background: '#F6F2FC', color: '#8A82A0', padding: '7px 14px', borderRadius: '8px', fontSize: '13px', fontWeight: 600, whiteSpace: 'nowrap', display: 'inline-block', boxSizing: 'border-box', border: '1.5px solid transparent' }}>
+      <span style={{ background: '#FFFFFF', color: '#9A8590', padding: '7px 14px', borderRadius: '8px', fontSize: '13px', fontWeight: 600, whiteSpace: 'nowrap', display: 'inline-block', boxSizing: 'border-box', border: '1.5px solid transparent' }}>
         📅 On Calendar
       </span>
     )
@@ -40,7 +40,7 @@ export default function AddToCalendarButton({ payload, alreadyAdded }: Props) {
     <button
       onClick={handleClick}
       disabled={adding}
-      style={{ background: 'white', color: '#4B1D8F', border: '1.5px solid #4B1D8F', borderRadius: '8px', padding: '7px 14px', fontSize: '13px', fontWeight: 600, cursor: adding ? 'not-allowed' : 'pointer', whiteSpace: 'nowrap', boxSizing: 'border-box' }}
+      style={{ background: 'white', color: '#3D142B', border: '1.5px solid #3D142B', borderRadius: '8px', padding: '7px 14px', fontSize: '13px', fontWeight: 600, cursor: adding ? 'not-allowed' : 'pointer', whiteSpace: 'nowrap', boxSizing: 'border-box' }}
     >
       {adding ? 'Adding…' : '📅 Add to Calendar'}
     </button>

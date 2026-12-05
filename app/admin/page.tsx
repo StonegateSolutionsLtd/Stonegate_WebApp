@@ -31,17 +31,17 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#FAF8FD' }}>
+    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#F9F1EA' }}>
       <div style={{ background: 'white', padding: '48px', borderRadius: '16px', boxShadow: '0 4px 24px rgba(0,0,0,0.08)', width: '100%', maxWidth: '400px' }}>
         <div style={{ textAlign: 'center', marginBottom: '32px' }}>
           <Image src="/logo.png" alt="Stonegate" width={80} height={80} style={{ objectFit: 'contain', marginBottom: '16px' }} />
-          <h1 style={{ color: '#4B1D8F', fontSize: '20px', fontWeight: 700, margin: 0 }}>Admin Access</h1>
-          <p style={{ color: '#8A82A0', fontSize: '14px', margin: '8px 0 0' }}>Stonegate Moving Solutions</p>
+          <h1 style={{ color: '#3D142B', fontSize: '20px', fontWeight: 700, margin: 0 }}>Admin Access</h1>
+          <p style={{ color: '#9A8590', fontSize: '14px', margin: '8px 0 0' }}>Stonegate Moving Solutions</p>
         </div>
 
         <form onSubmit={handleSubmit}>
           <div style={{ marginBottom: '16px' }}>
-            <label style={{ display: 'block', fontSize: '14px', fontWeight: 600, color: '#1E1530', marginBottom: '8px' }}>
+            <label style={{ display: 'block', fontSize: '14px', fontWeight: 600, color: '#3D142B', marginBottom: '8px' }}>
               Email
             </label>
             <input
@@ -51,12 +51,12 @@ export default function AdminLoginPage() {
               placeholder="you@stonegatemoving.com"
               required
               autoComplete="username"
-              style={{ width: '100%', padding: '12px 16px', border: '1px solid #E6DFF0', borderRadius: '10px', fontSize: '16px', outline: 'none', boxSizing: 'border-box' }}
+              style={{ width: '100%', padding: '12px 16px', border: '1px solid #E9D9C6', borderRadius: '10px', fontSize: '16px', outline: 'none', boxSizing: 'border-box' }}
             />
           </div>
 
           <div style={{ marginBottom: '16px' }}>
-            <label style={{ display: 'block', fontSize: '14px', fontWeight: 600, color: '#1E1530', marginBottom: '8px' }}>
+            <label style={{ display: 'block', fontSize: '14px', fontWeight: 600, color: '#3D142B', marginBottom: '8px' }}>
               Password
             </label>
             <input
@@ -66,7 +66,7 @@ export default function AdminLoginPage() {
               placeholder="Enter your password"
               required
               autoComplete="current-password"
-              style={{ width: '100%', padding: '12px 16px', border: '1px solid #E6DFF0', borderRadius: '10px', fontSize: '16px', outline: 'none', boxSizing: 'border-box' }}
+              style={{ width: '100%', padding: '12px 16px', border: '1px solid #E9D9C6', borderRadius: '10px', fontSize: '16px', outline: 'none', boxSizing: 'border-box' }}
             />
           </div>
 
@@ -77,7 +77,7 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            style={{ width: '100%', padding: '12px', background: loading ? '#5F5870' : '#4B1D8F', color: 'white', border: 'none', borderRadius: '10px', fontSize: '16px', fontWeight: 600, cursor: loading ? 'not-allowed' : 'pointer', transition: 'background 0.2s' }}
+            style={{ width: '100%', padding: '12px', background: loading ? '#6A5562' : '#3D142B', color: 'white', border: 'none', borderRadius: '10px', fontSize: '16px', fontWeight: 600, cursor: loading ? 'not-allowed' : 'pointer', transition: 'background 0.2s' }}
           >
             {loading ? 'Signing in…' : 'Sign In'}
           </button>

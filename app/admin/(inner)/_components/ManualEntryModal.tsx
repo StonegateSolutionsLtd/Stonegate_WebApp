@@ -59,12 +59,12 @@ export default function ManualEntryModal({ open, moverId, moverName, hourlyRate,
   }
 
   const inp: React.CSSProperties = {
-    width: '100%', padding: '9px 12px', border: '1.5px solid #E6DFF0',
+    width: '100%', padding: '9px 12px', border: '1.5px solid #E9D9C6',
     borderRadius: '8px', fontSize: '14px', outline: 'none', boxSizing: 'border-box',
     background: 'white',
   }
   const lbl: React.CSSProperties = {
-    display: 'block', fontSize: '12px', fontWeight: 600, color: '#5F5870', marginBottom: '4px',
+    display: 'block', fontSize: '12px', fontWeight: 600, color: '#6A5562', marginBottom: '4px',
   }
   const row: React.CSSProperties = { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }
 
@@ -77,7 +77,7 @@ export default function ManualEntryModal({ open, moverId, moverName, hourlyRate,
       onClick={e => e.target === e.currentTarget && onClose()}
     >
       <div style={{ background: 'white', borderRadius: '16px', width: '100%', maxWidth: '440px', overflow: 'hidden', boxShadow: '0 20px 60px rgba(0,0,0,0.2)' }}>
-        <div style={{ background: '#4B1D8F', padding: '16px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ background: '#3D142B', padding: '16px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span style={{ color: 'white', fontWeight: 700, fontSize: '15px' }}>Add Entry · {moverName}</span>
           <button onClick={onClose} style={{ background: 'transparent', border: 'none', color: 'rgba(255,255,255,0.7)', fontSize: '20px', cursor: 'pointer', lineHeight: 1 }}>×</button>
         </div>
@@ -87,10 +87,10 @@ export default function ManualEntryModal({ open, moverId, moverName, hourlyRate,
             <label style={lbl}>Entry Type</label>
             <div style={{ display: 'flex', gap: '6px' }}>
               <button type="button" onClick={() => setMode('hours')}
-                style={{ flex: 1, padding: '9px', border: '1.5px solid', borderColor: mode === 'hours' ? '#4B1D8F' : '#E6DFF0', borderRadius: '8px', background: mode === 'hours' ? '#4B1D8F' : 'white', color: mode === 'hours' ? 'white' : '#5F5870', fontSize: '13px', cursor: 'pointer', fontWeight: 600 }}
+                style={{ flex: 1, padding: '9px', border: '1.5px solid', borderColor: mode === 'hours' ? '#3D142B' : '#E9D9C6', borderRadius: '8px', background: mode === 'hours' ? '#3D142B' : 'white', color: mode === 'hours' ? 'white' : '#6A5562', fontSize: '13px', cursor: 'pointer', fontWeight: 600 }}
               >⏱ Hours Worked</button>
               <button type="button" onClick={() => setMode('amount')}
-                style={{ flex: 1, padding: '9px', border: '1.5px solid', borderColor: mode === 'amount' ? '#4B1D8F' : '#E6DFF0', borderRadius: '8px', background: mode === 'amount' ? '#4B1D8F' : 'white', color: mode === 'amount' ? 'white' : '#5F5870', fontSize: '13px', cursor: 'pointer', fontWeight: 600 }}
+                style={{ flex: 1, padding: '9px', border: '1.5px solid', borderColor: mode === 'amount' ? '#3D142B' : '#E9D9C6', borderRadius: '8px', background: mode === 'amount' ? '#3D142B' : 'white', color: mode === 'amount' ? 'white' : '#6A5562', fontSize: '13px', cursor: 'pointer', fontWeight: 600 }}
               >💵 Flat Amount</button>
             </div>
           </div>
@@ -114,7 +114,7 @@ export default function ManualEntryModal({ open, moverId, moverName, hourlyRate,
           </div>
 
           {estimatedPay !== null && (
-            <p style={{ fontSize: '12px', color: '#5F5870', margin: '-8px 0 16px' }}>
+            <p style={{ fontSize: '12px', color: '#6A5562', margin: '-8px 0 16px' }}>
               {hoursAmount} hrs × ${hourlyRate.toFixed(2)}/hr = <strong>${estimatedPay.toFixed(2)}</strong>
             </p>
           )}
@@ -128,12 +128,12 @@ export default function ManualEntryModal({ open, moverId, moverName, hourlyRate,
 
           <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end' }}>
             <button type="button" onClick={onClose}
-              style={{ padding: '10px 20px', border: '1.5px solid #E6DFF0', borderRadius: '8px', background: 'white', color: '#5F5870', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}
+              style={{ padding: '10px 20px', border: '1.5px solid #E9D9C6', borderRadius: '8px', background: 'white', color: '#6A5562', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}
             >
               Cancel
             </button>
             <button type="submit" disabled={saving}
-              style={{ padding: '10px 24px', background: saving ? '#8A82A0' : '#4B1D8F', color: 'white', border: 'none', borderRadius: '8px', fontSize: '13px', fontWeight: 700, cursor: saving ? 'not-allowed' : 'pointer' }}
+              style={{ padding: '10px 24px', background: saving ? '#9A8590' : '#3D142B', color: 'white', border: 'none', borderRadius: '8px', fontSize: '13px', fontWeight: 700, cursor: saving ? 'not-allowed' : 'pointer' }}
             >
               {saving ? 'Saving…' : 'Add Entry'}
             </button>

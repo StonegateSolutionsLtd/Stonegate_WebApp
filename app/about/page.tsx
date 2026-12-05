@@ -99,7 +99,7 @@ export default function AboutPage() {
             </div>
 
             <div className="relative">
-              <div className="relative rounded-[28px] overflow-hidden aspect-[4/3] shadow-[0_24px_60px_-28px_rgba(30,21,48,0.45)]" style={{ backgroundColor: LINE }}>
+              <div className="relative rounded-[4px] overflow-hidden aspect-[4/3] shadow-[0_24px_60px_-28px_rgba(61,20,43,0.45)]" style={{ backgroundColor: LINE }}>
                 <Image
                   src="/about/photo-3.jpg"
                   alt="The three-person Stonegate crew standing in front of the moving truck"
@@ -111,7 +111,7 @@ export default function AboutPage() {
                   style={{ objectPosition: 'center 60%' }}
                 />
               </div>
-              <div className="absolute -bottom-6 left-4 sm:left-6 lg:-left-6 flex items-center gap-3 rounded-[22px] px-4 py-3 bg-white shadow-[0_12px_32px_-12px_rgba(30,21,48,0.35)]">
+              <div className="absolute -bottom-6 left-4 sm:left-6 lg:-left-6 flex items-center gap-3 rounded-[4px] px-4 py-3 bg-white shadow-[0_12px_32px_-12px_rgba(61,20,43,0.35)]">
                 <span className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: GREEN }}>
                   <ShieldCheck size={20} style={{ color: CREAM }} aria-hidden />
                 </span>
@@ -147,7 +147,7 @@ export default function AboutPage() {
               </div>
             </FadeIn>
             <FadeIn delay={120}>
-              <div className="relative rounded-[28px] overflow-hidden aspect-[4/5] max-w-[460px] mx-auto md:ml-auto" style={{ backgroundColor: LINE }}>
+              <div className="relative rounded-[4px] overflow-hidden aspect-[4/5] max-w-[460px] mx-auto md:ml-auto" style={{ backgroundColor: LINE }}>
                 <Image src="/about/photo-6.png" alt="The Stonegate crew sitting on the roof of their moving truck" fill sizes="(max-width: 768px) 100vw, 460px" className="object-cover" style={{ objectPosition: 'center 48%' }} />
               </div>
             </FadeIn>
@@ -165,10 +165,10 @@ export default function AboutPage() {
               {values.map(({ Icon, title, text, photo }, i) => (
                 <li key={title}>
                   <FadeIn delay={i * 100} className="h-full">
-                    <div className="h-full rounded-[28px] overflow-hidden flex flex-col" style={{ backgroundColor: '#FFFFFF' }}>
+                    <div className="h-full rounded-[4px] overflow-hidden flex flex-col" style={{ backgroundColor: '#FFFFFF' }}>
                       <div className="relative aspect-[4/3]" style={{ backgroundColor: LINE }}>
                         <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" style={{ objectPosition: photo.pos }} />
-                        <span className="absolute left-4 -bottom-6 w-12 h-12 rounded-[22px] flex items-center justify-center" style={{ backgroundColor: GREEN }}>
+                        <span className="absolute left-4 -bottom-6 w-12 h-12 rounded-[4px] flex items-center justify-center" style={{ backgroundColor: GREEN }}>
                           <Icon size={22} style={{ color: CREAM }} aria-hidden />
                         </span>
                       </div>
@@ -203,7 +203,7 @@ export default function AboutPage() {
               <p className="text-[17px] leading-relaxed mb-8" style={{ color: MUTED }}>
                 Everything that affects your price is settled before moving day, so the day itself is just the move.
               </p>
-              <ul className="rounded-[22px] px-5 py-1" style={{ backgroundColor: '#F6F2FC' }}>
+              <ul className="rounded-[4px] px-5 py-1" style={{ backgroundColor: '#FFFFFF' }}>
                 {included.map((item, n) => (
                   <li key={item} className="py-3 text-[16px] font-semibold" style={{ color: INK, borderTop: n ? `1px solid ${LINE}` : undefined }}>{item}</li>
                 ))}
@@ -213,8 +213,8 @@ export default function AboutPage() {
               {steps.map((st, i) => (
                 <li key={st.title}>
                   <FadeIn delay={i * 80}>
-                    <div className="flex gap-5 rounded-[28px] p-6 sm:p-7 " style={{ backgroundColor: '#F6F2FC' }}>
-                      <span className="w-11 h-11 rounded-full flex items-center justify-center shrink-0 text-lg font-extrabold" style={{ backgroundColor: '#EEE7FA', color: GREEN }}>{i + 1}</span>
+                    <div className="flex gap-5 rounded-[4px] p-6 sm:p-7 " style={{ backgroundColor: '#FFFFFF' }}>
+                      <span className="w-11 h-11 rounded-full flex items-center justify-center shrink-0 text-lg font-extrabold" style={{ backgroundColor: '#F1E4D5', color: GREEN }}>{i + 1}</span>
                       <div>
                         <h3 className="text-lg sm:text-xl font-extrabold mb-1.5" style={{ color: INK }}>{st.title}</h3>
                         <p className="text-base leading-relaxed" style={{ color: MUTED }}>{st.text}</p>
@@ -239,7 +239,7 @@ export default function AboutPage() {
             {gallery.map((g, i) => (
               <li key={g.src} className="snap-start shrink-0 w-[72vw] max-w-[300px] lg:w-auto lg:max-w-none">
                 <FadeIn delay={i * 80}>
-                  <figure className="relative aspect-[3/4] rounded-[22px] overflow-hidden group" style={{ backgroundColor: LINE }}>
+                  <figure className="relative aspect-[3/4] rounded-[4px] overflow-hidden group" style={{ backgroundColor: LINE }}>
                     <Image src={g.src} alt={g.alt} fill sizes="(max-width: 1024px) 72vw, 25vw" className="object-cover transition-transform duration-700 group-hover:scale-105" style={{ objectPosition: g.pos, filter: g.brightness ? `brightness(${g.brightness})` : undefined }} />
                     <figcaption className="absolute inset-x-0 bottom-0 p-4 pt-12 text-[15px] font-bold" style={{ color: '#FFFFFF', background: 'linear-gradient(to top, rgba(0,0,0,0.7), transparent)' }}>
                       {g.caption}

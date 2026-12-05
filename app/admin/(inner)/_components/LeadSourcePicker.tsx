@@ -15,7 +15,7 @@ export default function LeadSourcePicker({ value, onChange }: Props) {
         return (
           <button key={s.value} type="button"
             onClick={() => onChange(on ? '' : s.value)}
-            style={{ padding: '8px 10px', border: '1.5px solid', borderColor: on ? '#4B1D8F' : '#E6DFF0', borderRadius: '8px', background: on ? '#4B1D8F' : 'white', color: on ? 'white' : '#5F5870', fontSize: '12.5px', cursor: 'pointer', fontWeight: 600, whiteSpace: 'nowrap' }}
+            style={{ padding: '8px 10px', border: '1.5px solid', borderColor: on ? '#3D142B' : '#E9D9C6', borderRadius: '8px', background: on ? '#3D142B' : 'white', color: on ? 'white' : '#6A5562', fontSize: '12.5px', cursor: 'pointer', fontWeight: 600, whiteSpace: 'nowrap' }}
           >{s.label}</button>
         )
       })}

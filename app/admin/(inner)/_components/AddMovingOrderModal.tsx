@@ -81,12 +81,12 @@ export default function AddMovingOrderModal() {
   }
 
   const inp: React.CSSProperties = {
-    width: '100%', padding: '9px 12px', border: '1.5px solid #E6DFF0',
+    width: '100%', padding: '9px 12px', border: '1.5px solid #E9D9C6',
     borderRadius: '8px', fontSize: '14px', outline: 'none', boxSizing: 'border-box',
     background: 'white',
   }
   const lbl: React.CSSProperties = {
-    display: 'block', fontSize: '12px', fontWeight: 600, color: '#5F5870', marginBottom: '4px',
+    display: 'block', fontSize: '12px', fontWeight: 600, color: '#6A5562', marginBottom: '4px',
   }
   const row: React.CSSProperties = { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }
 
@@ -94,7 +94,7 @@ export default function AddMovingOrderModal() {
     <>
       <button
         onClick={() => setOpen(true)}
-        style={{ background: '#4B1D8F', color: 'white', border: 'none', borderRadius: '8px', padding: '9px 16px', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}
+        style={{ background: '#3D142B', color: 'white', border: 'none', borderRadius: '8px', padding: '9px 16px', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}
       >
         + Add Order
       </button>
@@ -105,7 +105,7 @@ export default function AddMovingOrderModal() {
           onClick={e => e.target === e.currentTarget && setOpen(false)}
         >
           <div style={{ background: 'white', borderRadius: '16px', width: '100%', maxWidth: '680px', overflow: 'hidden', boxShadow: '0 20px 60px rgba(0,0,0,0.2)' }}>
-            <div style={{ background: '#4B1D8F', padding: '16px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ background: '#3D142B', padding: '16px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span style={{ color: 'white', fontWeight: 700, fontSize: '15px' }}>Add Moving Order</span>
               <button onClick={() => setOpen(false)} style={{ background: 'transparent', border: 'none', color: 'rgba(255,255,255,0.7)', fontSize: '20px', cursor: 'pointer', lineHeight: 1 }}>×</button>
             </div>
@@ -113,7 +113,7 @@ export default function AddMovingOrderModal() {
             <form onSubmit={handleSubmit} style={{ padding: '20px' }}>
               {/* Customer */}
               <div style={{ marginBottom: '16px' }}>
-                <div style={{ fontSize: '11px', fontWeight: 700, color: '#8A82A0', letterSpacing: '1px', marginBottom: '10px' }}>CUSTOMER</div>
+                <div style={{ fontSize: '11px', fontWeight: 700, color: '#9A8590', letterSpacing: '1px', marginBottom: '10px' }}>CUSTOMER</div>
                 <div style={row}>
                   <div>
                     <label style={lbl}>Full Name *</label>
@@ -132,7 +132,7 @@ export default function AddMovingOrderModal() {
 
               {/* Pickup */}
               <div style={{ marginBottom: '16px' }}>
-                <div style={{ fontSize: '11px', fontWeight: 700, color: '#8A82A0', letterSpacing: '1px', marginBottom: '10px' }}>PICKUP</div>
+                <div style={{ fontSize: '11px', fontWeight: 700, color: '#9A8590', letterSpacing: '1px', marginBottom: '10px' }}>PICKUP</div>
                 <div>
                   <label style={lbl}>Address *</label>
                   <input style={inp} required value={form.pickupAddress} onChange={e => set('pickupAddress', e.target.value)} placeholder="123 Main St, Vancouver" />
@@ -148,7 +148,7 @@ export default function AddMovingOrderModal() {
                       {[true, false].map(v => (
                         <button key={String(v)} type="button"
                           onClick={() => set('pickupHasElevator', v)}
-                          style={{ flex: 1, padding: '8px', border: '1.5px solid', borderColor: form.pickupHasElevator === v ? '#4B1D8F' : '#E6DFF0', borderRadius: '8px', background: form.pickupHasElevator === v ? '#4B1D8F' : 'white', color: form.pickupHasElevator === v ? 'white' : '#5F5870', fontSize: '13px', cursor: 'pointer', fontWeight: 500 }}
+                          style={{ flex: 1, padding: '8px', border: '1.5px solid', borderColor: form.pickupHasElevator === v ? '#3D142B' : '#E9D9C6', borderRadius: '8px', background: form.pickupHasElevator === v ? '#3D142B' : 'white', color: form.pickupHasElevator === v ? 'white' : '#6A5562', fontSize: '13px', cursor: 'pointer', fontWeight: 500 }}
                         >{v ? 'Yes' : 'No'}</button>
                       ))}
                     </div>
@@ -158,7 +158,7 @@ export default function AddMovingOrderModal() {
 
               {/* Dropoff */}
               <div style={{ marginBottom: '16px' }}>
-                <div style={{ fontSize: '11px', fontWeight: 700, color: '#8A82A0', letterSpacing: '1px', marginBottom: '10px' }}>DROP-OFF</div>
+                <div style={{ fontSize: '11px', fontWeight: 700, color: '#9A8590', letterSpacing: '1px', marginBottom: '10px' }}>DROP-OFF</div>
                 <div>
                   <label style={lbl}>Address *</label>
                   <input style={inp} required value={form.dropoffAddress} onChange={e => set('dropoffAddress', e.target.value)} placeholder="456 Oak Ave, Burnaby" />
@@ -174,7 +174,7 @@ export default function AddMovingOrderModal() {
                       {[true, false].map(v => (
                         <button key={String(v)} type="button"
                           onClick={() => set('dropoffHasElevator', v)}
-                          style={{ flex: 1, padding: '8px', border: '1.5px solid', borderColor: form.dropoffHasElevator === v ? '#4B1D8F' : '#E6DFF0', borderRadius: '8px', background: form.dropoffHasElevator === v ? '#4B1D8F' : 'white', color: form.dropoffHasElevator === v ? 'white' : '#5F5870', fontSize: '13px', cursor: 'pointer', fontWeight: 500 }}
+                          style={{ flex: 1, padding: '8px', border: '1.5px solid', borderColor: form.dropoffHasElevator === v ? '#3D142B' : '#E9D9C6', borderRadius: '8px', background: form.dropoffHasElevator === v ? '#3D142B' : 'white', color: form.dropoffHasElevator === v ? 'white' : '#6A5562', fontSize: '13px', cursor: 'pointer', fontWeight: 500 }}
                         >{v ? 'Yes' : 'No'}</button>
                       ))}
                     </div>
@@ -184,14 +184,14 @@ export default function AddMovingOrderModal() {
 
               {/* Move Details */}
               <div style={{ marginBottom: '16px' }}>
-                <div style={{ fontSize: '11px', fontWeight: 700, color: '#8A82A0', letterSpacing: '1px', marginBottom: '10px' }}>MOVE DETAILS</div>
+                <div style={{ fontSize: '11px', fontWeight: 700, color: '#9A8590', letterSpacing: '1px', marginBottom: '10px' }}>MOVE DETAILS</div>
                 <div>
                   <label style={lbl}>Apartment Size *</label>
                   <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                     {SIZES.map(s => (
                       <button key={s.value} type="button"
                         onClick={() => set('apartmentSize', s.value)}
-                        style={{ padding: '7px 12px', border: '1.5px solid', borderColor: form.apartmentSize === s.value ? '#4B1D8F' : '#E6DFF0', borderRadius: '8px', background: form.apartmentSize === s.value ? '#4B1D8F' : 'white', color: form.apartmentSize === s.value ? 'white' : '#5F5870', fontSize: '12px', cursor: 'pointer', fontWeight: 500 }}
+                        style={{ padding: '7px 12px', border: '1.5px solid', borderColor: form.apartmentSize === s.value ? '#3D142B' : '#E9D9C6', borderRadius: '8px', background: form.apartmentSize === s.value ? '#3D142B' : 'white', color: form.apartmentSize === s.value ? 'white' : '#6A5562', fontSize: '12px', cursor: 'pointer', fontWeight: 500 }}
                       >{s.label}</button>
                     ))}
                   </div>
@@ -217,7 +217,7 @@ export default function AddMovingOrderModal() {
 
               {/* Client Source */}
               <div style={{ marginBottom: '16px' }}>
-                <div style={{ fontSize: '11px', fontWeight: 700, color: '#8A82A0', letterSpacing: '1px', marginBottom: '10px' }}>WHERE DID THE CLIENT COME FROM?</div>
+                <div style={{ fontSize: '11px', fontWeight: 700, color: '#9A8590', letterSpacing: '1px', marginBottom: '10px' }}>WHERE DID THE CLIENT COME FROM?</div>
                 <LeadSourcePicker value={form.leadSource} onChange={v => set('leadSource', v)} />
               </div>
 
@@ -225,12 +225,12 @@ export default function AddMovingOrderModal() {
 
               <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end' }}>
                 <button type="button" onClick={() => setOpen(false)}
-                  style={{ padding: '10px 20px', border: '1.5px solid #E6DFF0', borderRadius: '8px', background: 'white', color: '#5F5870', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}
+                  style={{ padding: '10px 20px', border: '1.5px solid #E9D9C6', borderRadius: '8px', background: 'white', color: '#6A5562', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}
                 >
                   Cancel
                 </button>
                 <button type="submit" disabled={saving}
-                  style={{ padding: '10px 24px', background: saving ? '#8A82A0' : '#4B1D8F', color: 'white', border: 'none', borderRadius: '8px', fontSize: '13px', fontWeight: 700, cursor: saving ? 'not-allowed' : 'pointer' }}
+                  style={{ padding: '10px 24px', background: saving ? '#9A8590' : '#3D142B', color: 'white', border: 'none', borderRadius: '8px', fontSize: '13px', fontWeight: 700, cursor: saving ? 'not-allowed' : 'pointer' }}
                 >
                   {saving ? 'Saving…' : 'Create Order'}
                 </button>

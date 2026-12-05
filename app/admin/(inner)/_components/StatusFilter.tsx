@@ -46,9 +46,9 @@ export default function StatusFilter() {
                 display: 'flex', alignItems: 'center', gap: '6px',
                 padding: '6px 14px',
                 borderRadius: '20px',
-                border: active ? '1.5px solid #4B1D8F' : '1.5px solid #E6DFF0',
-                background: active ? '#4B1D8F' : 'white',
-                color: active ? 'white' : '#5F5870',
+                border: active ? '1.5px solid #3D142B' : '1.5px solid #E9D9C6',
+                background: active ? '#3D142B' : 'white',
+                color: active ? 'white' : '#6A5562',
                 fontSize: '13px', fontWeight: active ? 600 : 400,
                 cursor: 'pointer', whiteSpace: 'nowrap',
               }}

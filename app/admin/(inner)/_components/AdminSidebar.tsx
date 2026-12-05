@@ -26,7 +26,7 @@ export default function AdminSidebar() {
         .adm-sidebar {
           width: 220px;
           min-width: 220px;
-          background: #4B1D8F;
+          background: #3D142B;
           display: flex;
           flex-direction: column;
           position: sticky;
@@ -44,7 +44,7 @@ export default function AdminSidebar() {
           .adm-mobile-bar {
             display: flex;
             align-items: center;
-            background: #4B1D8F;
+            background: #3D142B;
             padding: 10px 12px;
             gap: 6px;
             overflow-x: auto;
@@ -78,7 +78,7 @@ export default function AdminSidebar() {
                   padding: '9px 10px', borderRadius: '10px', marginBottom: '2px',
                   textDecoration: 'none',
                   background: active ? 'rgba(255,255,255,0.14)' : 'transparent',
-                  boxShadow: active ? 'inset 3px 0 0 #F26B21' : 'none',
+                  boxShadow: active ? 'inset 3px 0 0 #3D142B' : 'none',
                   color: active ? 'white' : 'rgba(255,255,255,0.68)',
                   fontSize: '13px', fontWeight: active ? 700 : 500,
                 }}
@@ -117,8 +117,8 @@ export default function AdminSidebar() {
               style={{
                 padding: '5px 10px', borderRadius: '20px',
                 textDecoration: 'none', whiteSpace: 'nowrap',
-                background: active ? '#F26B21' : 'transparent',
-                color: active ? 'white' : 'rgba(255,255,255,0.7)',
+                background: active ? '#3D142B' : 'transparent',
+                color: active ? '#3D142B' : 'rgba(255,255,255,0.7)',
                 fontSize: '12px', fontWeight: active ? 700 : 500,
               }}
             >

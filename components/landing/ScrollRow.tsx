@@ -14,12 +14,12 @@ export default function ScrollRow({ label, children }: { label: string; children
     if (!el) return
     el.scrollBy({ left: dir * Math.max(el.clientWidth * 0.8, 260), behavior: 'smooth' })
   }
-  const btn = 'hidden sm:flex w-11 h-11 rounded-full items-center justify-center transition-colors hover:bg-[#4B1D8F] hover:text-white'
+  const btn = 'hidden sm:flex w-11 h-11 rounded-full items-center justify-center transition-colors hover:bg-[#3D142B] hover:text-white'
   return (
     <div>
       <div className="hidden sm:flex justify-end gap-2 mb-4">
-        <button type="button" onClick={() => step(-1)} aria-label={`Previous ${label.toLowerCase()}`} className={btn} style={{ backgroundColor: '#EEE7FA', color: '#4B1D8F' }}><ArrowLeft size={18} aria-hidden /></button>
-        <button type="button" onClick={() => step(1)} aria-label={`More ${label.toLowerCase()}`} className={btn} style={{ backgroundColor: '#EEE7FA', color: '#4B1D8F' }}><ArrowRight size={18} aria-hidden /></button>
+        <button type="button" onClick={() => step(-1)} aria-label={`Previous ${label.toLowerCase()}`} className={btn} style={{ backgroundColor: '#F1E4D5', color: '#3D142B' }}><ArrowLeft size={18} aria-hidden /></button>
+        <button type="button" onClick={() => step(1)} aria-label={`More ${label.toLowerCase()}`} className={btn} style={{ backgroundColor: '#F1E4D5', color: '#3D142B' }}><ArrowRight size={18} aria-hidden /></button>
       </div>
       <ul
         ref={ref}

@@ -106,38 +106,38 @@ export default function MoverCard({ mover, assignments, payments, carryover, rat
     router.refresh()
   }
 
-  const balanceColor = remaining > 0.004 ? '#9A4B12' : '#4B1D8F'
-  const balanceBg = remaining > 0.004 ? '#FDE4C8' : '#EEE7FA'
+  const balanceColor = remaining > 0.004 ? '#9A4B12' : '#3D142B'
+  const balanceBg = remaining > 0.004 ? '#FDE4C8' : '#F1E4D5'
 
   const todayStr = new Date().toLocaleDateString('en-CA')
   const defaultEntryDate = todayStr >= periodStart && todayStr <= periodEnd ? todayStr : periodStart
 
   return (
-    <div style={{ background: 'white', borderRadius: '12px', boxShadow: '0 2px 12px rgba(0,0,0,0.06)', border: '1px solid #F6F2FC', overflow: 'hidden', opacity: mover.active ? 1 : 0.65 }}>
-      <div style={{ padding: '14px 18px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', borderBottom: '1px solid #F6F2FC' }}>
+    <div style={{ background: 'white', borderRadius: '12px', boxShadow: '0 2px 12px rgba(0,0,0,0.06)', border: '1px solid #FFFFFF', overflow: 'hidden', opacity: mover.active ? 1 : 0.65 }}>
+      <div style={{ padding: '14px 18px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', borderBottom: '1px solid #FFFFFF' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
-          <span style={{ width: '9px', height: '9px', borderRadius: '50%', background: mover.active ? '#3FA34D' : '#8A82A0', flexShrink: 0 }} />
+          <span style={{ width: '9px', height: '9px', borderRadius: '50%', background: mover.active ? '#3FA34D' : '#9A8590', flexShrink: 0 }} />
           <div style={{ minWidth: 0 }}>
-            <div style={{ fontSize: '15px', fontWeight: 700, color: '#1E1530' }}>{mover.name}</div>
-            <div style={{ fontSize: '11.5px', color: '#8A82A0' }}>
+            <div style={{ fontSize: '15px', fontWeight: 700, color: '#3D142B' }}>{mover.name}</div>
+            <div style={{ fontSize: '11.5px', color: '#9A8590' }}>
               {money(weekRate)}/hr this week{mover.phone ? ` · ${mover.phone}` : ''}{!mover.active ? ' · Inactive' : ''}
             </div>
           </div>
         </div>
         <div style={{ display: 'flex', gap: '6px', flexShrink: 0 }}>
-          <button onClick={() => setEditOpen(true)} style={{ padding: '5px 10px', border: '1.5px solid #E6DFF0', borderRadius: '6px', background: 'white', color: '#5F5870', fontSize: '11.5px', fontWeight: 600, cursor: 'pointer' }}>Edit</button>
-          <button onClick={toggleActive} style={{ padding: '5px 10px', border: '1.5px solid #E6DFF0', borderRadius: '6px', background: 'white', color: '#5F5870', fontSize: '11.5px', fontWeight: 600, cursor: 'pointer' }}>{mover.active ? 'Deactivate' : 'Reactivate'}</button>
+          <button onClick={() => setEditOpen(true)} style={{ padding: '5px 10px', border: '1.5px solid #E9D9C6', borderRadius: '6px', background: 'white', color: '#6A5562', fontSize: '11.5px', fontWeight: 600, cursor: 'pointer' }}>Edit</button>
+          <button onClick={toggleActive} style={{ padding: '5px 10px', border: '1.5px solid #E9D9C6', borderRadius: '6px', background: 'white', color: '#6A5562', fontSize: '11.5px', fontWeight: 600, cursor: 'pointer' }}>{mover.active ? 'Deactivate' : 'Reactivate'}</button>
           <button onClick={deleteMover} style={{ padding: '5px 10px', border: '1.5px solid #ef4444', borderRadius: '6px', background: 'white', color: '#ef4444', fontSize: '11.5px', fontWeight: 600, cursor: 'pointer' }}>Delete</button>
         </div>
       </div>
 
       <div style={{ padding: '14px 18px' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-          <div style={{ fontSize: '11px', fontWeight: 700, color: '#8A82A0', letterSpacing: '0.4px' }}>HOURS &amp; ENTRIES THIS WEEK</div>
-          <button onClick={() => setManualOpen(true)} style={{ padding: '4px 10px', border: '1.5px solid #4B1D8F', borderRadius: '6px', background: 'white', color: '#4B1D8F', fontSize: '11.5px', fontWeight: 700, cursor: 'pointer' }}>+ Add Entry</button>
+          <div style={{ fontSize: '11px', fontWeight: 700, color: '#9A8590', letterSpacing: '0.4px' }}>HOURS &amp; ENTRIES THIS WEEK</div>
+          <button onClick={() => setManualOpen(true)} style={{ padding: '4px 10px', border: '1.5px solid #3D142B', borderRadius: '6px', background: 'white', color: '#3D142B', fontSize: '11.5px', fontWeight: 700, cursor: 'pointer' }}>+ Add Entry</button>
         </div>
         {assignments.length === 0 ? (
-          <p style={{ fontSize: '13px', color: '#8A82A0', margin: '0 0 12px' }}>No jobs or hours logged this week.</p>
+          <p style={{ fontSize: '13px', color: '#9A8590', margin: '0 0 12px' }}>No jobs or hours logged this week.</p>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '12px' }}>
             {assignments.map(a => {
@@ -145,48 +145,48 @@ export default function MoverCard({ mover, assignments, payments, carryover, rat
               const isManual = !job
               const isFlat = a.amount_override != null
               return (
-                <div key={a.id} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '8px 10px', background: '#FAF8FD', borderRadius: '8px', flexWrap: 'wrap' }}>
-                  <div style={{ flex: 1, minWidth: '160px', fontSize: '12.5px', color: '#1E1530' }}>
+                <div key={a.id} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '8px 10px', background: '#F9F1EA', borderRadius: '8px', flexWrap: 'wrap' }}>
+                  <div style={{ flex: 1, minWidth: '160px', fontSize: '12.5px', color: '#3D142B' }}>
                     {job ? (
                       <>
                         <strong>{JOB_ICON[job.job_type]} {formatDate(job.event_date)}</strong>
-                        {job.event_time && <span style={{ color: '#5F5870' }}> · {formatTime(job.event_time)}</span>}
-                        <div style={{ fontSize: '11.5px', color: '#8A82A0' }}>{job.is_subcontract ? (job.company_name || 'Subcontract') : (job.pickup_address || job.customer_name || '—')}</div>
+                        {job.event_time && <span style={{ color: '#6A5562' }}> · {formatTime(job.event_time)}</span>}
+                        <div style={{ fontSize: '11.5px', color: '#9A8590' }}>{job.is_subcontract ? (job.company_name || 'Subcontract') : (job.pickup_address || job.customer_name || '—')}</div>
                       </>
                     ) : (
                       <>
                         <strong>{isFlat ? '💵' : '⏱'} {a.work_date ? formatDate(a.work_date) : ''}</strong>
-                        <div style={{ fontSize: '11.5px', color: '#8A82A0' }}>{a.label || (isFlat ? 'Flat amount' : 'Manual hours')}</div>
+                        <div style={{ fontSize: '11.5px', color: '#9A8590' }}>{a.label || (isFlat ? 'Flat amount' : 'Manual hours')}</div>
                       </>
                     )}
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                     {isFlat ? (
                       <>
-                        <label style={{ fontSize: '11px', color: '#5F5870', fontWeight: 600 }}>Amount $</label>
+                        <label style={{ fontSize: '11px', color: '#6A5562', fontWeight: 600 }}>Amount $</label>
                         <input
                           type="number" min="0" step="0.01"
                           value={amountDraft[a.id] ?? (a.amount_override != null ? String(a.amount_override) : '')}
                           onChange={e => setAmountDraft(d => ({ ...d, [a.id]: e.target.value }))}
                           onBlur={e => saveAmount(a.id, e.target.value)}
                           disabled={savingId === a.id}
-                          style={{ width: '72px', padding: '5px 7px', border: '1.5px solid #E6DFF0', borderRadius: '6px', fontSize: '12.5px', outline: 'none' }}
+                          style={{ width: '72px', padding: '5px 7px', border: '1.5px solid #E9D9C6', borderRadius: '6px', fontSize: '12.5px', outline: 'none' }}
                         />
                       </>
                     ) : (
                       <>
-                        <label style={{ fontSize: '11px', color: '#5F5870', fontWeight: 600 }}>Hours</label>
+                        <label style={{ fontSize: '11px', color: '#6A5562', fontWeight: 600 }}>Hours</label>
                         <input
                           type="number" min="0" step="0.25"
                           value={hoursDraft[a.id] ?? (a.hours != null ? String(a.hours) : '')}
                           onChange={e => setHoursDraft(d => ({ ...d, [a.id]: e.target.value }))}
                           onBlur={e => saveHours(a.id, e.target.value)}
                           disabled={savingId === a.id}
-                          style={{ width: '64px', padding: '5px 7px', border: '1.5px solid #E6DFF0', borderRadius: '6px', fontSize: '12.5px', outline: 'none' }}
+                          style={{ width: '64px', padding: '5px 7px', border: '1.5px solid #E9D9C6', borderRadius: '6px', fontSize: '12.5px', outline: 'none' }}
                         />
                       </>
                     )}
-                    <button onClick={() => removeAssignment(a.id, isManual)} title={isManual ? 'Remove entry' : 'Unassign'} style={{ background: 'transparent', border: 'none', color: '#8A82A0', fontSize: '15px', cursor: 'pointer', lineHeight: 1 }}>×</button>
+                    <button onClick={() => removeAssignment(a.id, isManual)} title={isManual ? 'Remove entry' : 'Unassign'} style={{ background: 'transparent', border: 'none', color: '#9A8590', fontSize: '15px', cursor: 'pointer', lineHeight: 1 }}>×</button>
                   </div>
                 </div>
               )
@@ -195,17 +195,17 @@ export default function MoverCard({ mover, assignments, payments, carryover, rat
         )}
 
         {Math.abs(carryoverRemaining) > 0.004 && (
-          <p style={{ fontSize: '12px', color: carryoverRemaining > 0 ? '#9A4B12' : '#4B1D8F', margin: '0 0 8px' }}>
+          <p style={{ fontSize: '12px', color: carryoverRemaining > 0 ? '#9A4B12' : '#3D142B', margin: '0 0 8px' }}>
             {carryoverRemaining > 0
               ? `Carried over from before: ${money(carryoverRemaining)} still unpaid`
               : `Carried over from before: ${money(Math.abs(carryoverRemaining))} credit (overpaid)`}
           </p>
         )}
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center', padding: '10px 12px', background: '#FAF8FD', borderRadius: '8px', marginBottom: '10px' }}>
-          <span style={{ fontSize: '12.5px', color: '#1E1530' }}><strong>{totalHours.toFixed(2)}</strong> hrs</span>
-          <span style={{ fontSize: '12.5px', color: '#1E1530' }}>Owed this week: <strong>{money(owed)}</strong></span>
-          <span style={{ fontSize: '12.5px', color: '#1E1530' }}>Paid this week: <strong>{money(paid)}</strong></span>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center', padding: '10px 12px', background: '#F9F1EA', borderRadius: '8px', marginBottom: '10px' }}>
+          <span style={{ fontSize: '12.5px', color: '#3D142B' }}><strong>{totalHours.toFixed(2)}</strong> hrs</span>
+          <span style={{ fontSize: '12.5px', color: '#3D142B' }}>Owed this week: <strong>{money(owed)}</strong></span>
+          <span style={{ fontSize: '12.5px', color: '#3D142B' }}>Paid this week: <strong>{money(paid)}</strong></span>
           <span style={{ marginLeft: 'auto', padding: '4px 10px', borderRadius: '20px', background: balanceBg, color: balanceColor, fontSize: '12px', fontWeight: 700 }}>
             {remaining > 0.004 ? `${money(remaining)} owed` : remaining < -0.004 ? `${money(Math.abs(remaining))} credit` : 'Paid in full'}
           </span>
@@ -214,13 +214,13 @@ export default function MoverCard({ mover, assignments, payments, carryover, rat
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
             {payments.map(p => (
-              <div key={p.id} style={{ fontSize: '11.5px', color: '#5F5870', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <div key={p.id} style={{ fontSize: '11.5px', color: '#6A5562', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <span>{formatDate(p.paid_date)} — {money(Number(p.amount))}{p.notes ? ` (${p.notes})` : ''}</span>
-                <button onClick={() => deletePayment(p.id)} title="Remove payment" style={{ background: 'transparent', border: 'none', color: '#8A82A0', fontSize: '13px', cursor: 'pointer', lineHeight: 1 }}>×</button>
+                <button onClick={() => deletePayment(p.id)} title="Remove payment" style={{ background: 'transparent', border: 'none', color: '#9A8590', fontSize: '13px', cursor: 'pointer', lineHeight: 1 }}>×</button>
               </div>
             ))}
           </div>
-          <button onClick={() => setPayOpen(true)} style={{ padding: '7px 14px', background: '#4B1D8F', color: 'white', border: 'none', borderRadius: '7px', fontSize: '12px', fontWeight: 700, cursor: 'pointer', whiteSpace: 'nowrap' }}>
+          <button onClick={() => setPayOpen(true)} style={{ padding: '7px 14px', background: '#3D142B', color: 'white', border: 'none', borderRadius: '7px', fontSize: '12px', fontWeight: 700, cursor: 'pointer', whiteSpace: 'nowrap' }}>
             + Record Payment
           </button>
         </div>

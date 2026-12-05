@@ -88,7 +88,7 @@ export default async function GuidePage({ params }: PageProps<'/guides/[slug]'>)
 
       <main className="flex-1" style={{ color: TEXT }}>
         {guide.draft && (
-          <div className="px-5 py-3 text-center text-sm font-bold" style={{ backgroundColor: '#FFE8DA', color: '#7A4F22' }}>
+          <div className="px-5 py-3 text-center text-sm font-bold" style={{ backgroundColor: '#FFFFFF', color: '#7A4F22' }}>
             Draft: not listed or indexed yet.
           </div>
         )}
@@ -104,7 +104,7 @@ export default async function GuidePage({ params }: PageProps<'/guides/[slug]'>)
             <p className="text-[1.1rem] sm:text-[1.25rem] leading-relaxed mb-8" style={{ color: SOFT }}>{guide.description}</p>
             <div className="flex flex-wrap items-center justify-between gap-4 pb-8 border-b" style={{ borderColor: RULE }}>
               <div className="flex items-center gap-3">
-                <span className="relative w-11 h-11 rounded-full overflow-hidden shrink-0" style={{ backgroundColor: '#F6F2FC' }}>
+                <span className="relative w-11 h-11 rounded-full overflow-hidden shrink-0" style={{ backgroundColor: '#FFFFFF' }}>
                   <Image src="/logo.png" alt="" fill sizes="44px" className="object-contain p-1.5" />
                 </span>
                 <div className="text-[13.5px] leading-tight">
@@ -119,7 +119,7 @@ export default async function GuidePage({ params }: PageProps<'/guides/[slug]'>)
           </header>
 
           <figure className="max-w-[1120px] mx-auto px-5 mt-10">
-            <div className="relative aspect-[4/3] sm:aspect-[2/1] overflow-hidden rounded-[28px]" style={{ backgroundColor: RULE }}>
+            <div className="relative aspect-[4/3] sm:aspect-[2/1] overflow-hidden rounded-[4px]" style={{ backgroundColor: RULE }}>
               <Image src={guide.hero.src} alt={guide.hero.alt} fill priority sizes="(max-width: 1160px) 100vw, 1080px" className="object-cover" style={{ objectPosition: guide.hero.pos ?? 'center' }} />
             </div>
             <figcaption className="max-w-[720px] mx-auto mt-3 text-[13px] leading-snug" style={{ color: SOFT }}>
@@ -134,7 +134,7 @@ export default async function GuidePage({ params }: PageProps<'/guides/[slug]'>)
             </p>
             {/* Key takeaways: the short summary skimmers and answer engines lift */}
             {guide.takeaways.length > 0 && (
-            <section aria-label="Key takeaways" className="mb-4 rounded-[22px] px-6 sm:px-7 py-5 sm:py-6" style={{ backgroundColor: '#F6F2FC' }}>
+            <section aria-label="Key takeaways" className="mb-4 rounded-[4px] px-6 sm:px-7 py-5 sm:py-6" style={{ backgroundColor: '#FFFFFF' }}>
               <h2 className={`${label} mb-2`} style={{ color: ACCENT }}>Key takeaways</h2>
               <ul>
                 {guide.takeaways.map((t, n) => (
@@ -148,7 +148,7 @@ export default async function GuidePage({ params }: PageProps<'/guides/[slug]'>)
             {guide.faqs && guide.faqs.length > 0 && (
               <section className="mt-16">
                 <h2 className={`font-display text-[1.65rem] sm:text-[2rem] leading-tight mb-5`}>Questions readers ask</h2>
-                <div className="rounded-[22px] px-5 sm:px-6" style={{ backgroundColor: '#F6F2FC' }}>
+                <div className="rounded-[4px] px-5 sm:px-6" style={{ backgroundColor: '#FFFFFF' }}>
                   {guide.faqs.map((f, n) => (
                     <details key={f.q} className="group py-4" style={n ? { borderTop: `1px solid ${RULE}` } : undefined}>
                       <summary className={`font-display flex items-start justify-between gap-4 cursor-pointer list-none text-[1.1rem] leading-snug`}>
@@ -163,10 +163,10 @@ export default async function GuidePage({ params }: PageProps<'/guides/[slug]'>)
             )}
 
             {/* A call to action that sits with the article rather than shouting over it */}
-            <aside className="mt-14 rounded-[28px] p-7 sm:p-9" style={{ backgroundColor: ACCENT, color: '#FFFFFF' }}>
-              <p className={`${label} mb-3`} style={{ color: '#CDBFEA' }}>Planning a move?</p>
+            <aside className="mt-14 rounded-[4px] p-7 sm:p-9" style={{ backgroundColor: ACCENT, color: '#FFFFFF' }}>
+              <p className={`${label} mb-3`} style={{ color: '#EADBC9' }}>Planning a move?</p>
               <p className={`font-display text-[1.6rem] sm:text-[1.9rem] leading-tight mb-3`}>Get a quote from the team that wrote this guide</p>
-              <p className="text-[15.5px] leading-relaxed mb-6" style={{ color: '#DCCFF2' }}>Tell us what you are moving and when in about 2 minutes, or call and we will plan it with you.</p>
+              <p className="text-[15.5px] leading-relaxed mb-6" style={{ color: '#F0E2D4' }}>Tell us what you are moving and when in about 2 minutes, or call and we will plan it with you.</p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link href={MOVE_BOOK_HREF} className="inline-flex items-center justify-center gap-2 sg-btn min-h-[50px] px-6 text-[15px] font-bold" style={{ backgroundColor: '#FFFFFF', color: ACCENT }}>
                   Request a Moving Quote <ArrowRight size={16} aria-hidden />
@@ -203,7 +203,7 @@ export default async function GuidePage({ params }: PageProps<'/guides/[slug]'>)
           <ul className="grid sm:grid-cols-3 gap-4">
             {guide.related.map(r => (
               <li key={r.href}>
-                <Link href={r.href} className="group flex flex-col h-full rounded-[22px] p-5 transition-[border-color,transform] hover:-translate-y-0.5 hover:border-[#4B1D8F]" style={{ backgroundColor: '#F6F2FC' }}>
+                <Link href={r.href} className="group flex flex-col h-full rounded-[4px] p-5 transition-[border-color,transform] hover:-translate-y-0.5 hover:border-[#3D142B]" style={{ backgroundColor: '#FFFFFF' }}>
                   <span className={`font-display text-[1.2rem] leading-snug`}>{r.label}</span>
                   <span className="mt-1.5 text-[14px] leading-snug" style={{ color: SOFT }}>{r.text}</span>
                   <span className="mt-auto pt-4 inline-flex items-center gap-1 text-[13px] font-bold" style={{ color: ACCENT }}>Read more <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" aria-hidden /></span>

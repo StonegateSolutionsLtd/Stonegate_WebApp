@@ -16,9 +16,9 @@ export default function ReviewsRow({ reviews }: { reviews: Review[] }) {
 
   const arrowStyle: React.CSSProperties = {
     width: '40px', height: '40px', borderRadius: '50%',
-    backgroundColor: '#FFFFFF', border: '1px solid #E6DFF0',
+    backgroundColor: '#FFFFFF', border: '1px solid #E9D9C6',
     alignItems: 'center', justifyContent: 'center',
-    cursor: 'pointer', flexShrink: 0, color: '#4B1D8F',
+    cursor: 'pointer', flexShrink: 0, color: '#3D142B',
   }
 
   return (
@@ -38,24 +38,24 @@ export default function ReviewsRow({ reviews }: { reviews: Review[] }) {
         {reviews.map(review => (
           <div
             key={review.name}
-            className="flex flex-col shrink-0 p-6 rounded-[22px] w-[85vw] sm:w-[300px]"
-            style={{ backgroundColor: '#F6F2FC', maxWidth: '300px', scrollSnapAlign: 'start' }}
+            className="flex flex-col shrink-0 p-6 rounded-[4px] w-[85vw] sm:w-[300px]"
+            style={{ backgroundColor: '#FFFFFF', maxWidth: '300px', scrollSnapAlign: 'start' }}
           >
             <div className="flex items-center gap-3 mb-3">
               <span
                 className="rounded-full flex items-center justify-center shrink-0 text-sm font-bold"
-                style={{ width: '40px', height: '40px', backgroundColor: '#EEE7FA', color: '#4B1D8F' }}
+                style={{ width: '40px', height: '40px', backgroundColor: '#F1E4D5', color: '#3D142B' }}
               >
                 {review.name.split(' ').filter(Boolean).slice(0, 2).map(p => p[0]?.toUpperCase()).join('')}
               </span>
-              <p className="font-bold text-sm" style={{ color: '#1E1530' }}>{review.name}</p>
+              <p className="font-bold text-sm" style={{ color: '#3D142B' }}>{review.name}</p>
             </div>
             <div className="flex items-center gap-1 mb-3">
               {Array.from({ length: 5 }, (_, j) => (
-                <Star key={j} size={14} fill="#F5B301" style={{ color: '#F5B301' }} />
+                <Star key={j} size={14} fill="#C5A477" style={{ color: '#C5A477' }} />
               ))}
             </div>
-            <p className="text-[15px] leading-relaxed" style={{ color: '#5F5870' }}>{review.text}</p>
+            <p className="text-[15px] leading-relaxed" style={{ color: '#6A5562' }}>{review.text}</p>
           </div>
         ))}
       </div>

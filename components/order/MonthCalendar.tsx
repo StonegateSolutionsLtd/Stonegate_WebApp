@@ -35,17 +35,17 @@ export default function MonthCalendar({ value, min, onChange }: { value: string;
   }
 
   return (
-    <div className="rounded-xl border p-4" style={{ borderColor: '#E3DCEC', backgroundColor: '#FFFFFF' }}>
+    <div className="rounded-xl border p-4" style={{ borderColor: '#EADBC9', backgroundColor: '#FFFFFF' }}>
       <div className="flex items-center justify-between mb-3">
         <button type="button" onClick={() => shift(-1)} disabled={atFirstMonth} aria-label="Previous month"
-          className="w-9 h-9 rounded-lg flex items-center justify-center transition-colors hover:bg-[#EEE9F5] disabled:opacity-30 disabled:hover:bg-transparent"
-          style={{ color: '#463E58' }}>
+          className="w-9 h-9 rounded-lg flex items-center justify-center transition-colors hover:bg-[#F1E4D5] disabled:opacity-30 disabled:hover:bg-transparent"
+          style={{ color: '#3D142B' }}>
           <ChevronLeft size={18} />
         </button>
-        <span className="text-sm font-bold" style={{ color: '#1E1530' }}>{MONTHS[view.month]} {view.year}</span>
+        <span className="text-sm font-bold" style={{ color: '#3D142B' }}>{MONTHS[view.month]} {view.year}</span>
         <button type="button" onClick={() => shift(1)} aria-label="Next month"
-          className="w-9 h-9 rounded-lg flex items-center justify-center transition-colors hover:bg-[#EEE9F5]"
-          style={{ color: '#463E58' }}>
+          className="w-9 h-9 rounded-lg flex items-center justify-center transition-colors hover:bg-[#F1E4D5]"
+          style={{ color: '#3D142B' }}>
           <ChevronRight size={18} />
         </button>
       </div>
@@ -67,13 +67,13 @@ export default function MonthCalendar({ value, min, onChange }: { value: string;
               aria-label={parseKey(key).toDateString()}
               className={cn(
                 'h-10 rounded-lg text-sm font-semibold transition-colors',
-                !past && !selected && 'hover:bg-[#EEE7FA]',
+                !past && !selected && 'hover:bg-[#F1E4D5]',
                 past && 'cursor-not-allowed',
               )}
               style={{
-                backgroundColor: selected ? '#3D1878' : undefined,
-                color: selected ? '#FFFFFF' : past ? '#D6CDE6' : '#1E1530',
-                boxShadow: key === min && !selected ? 'inset 0 0 0 1.5px #CDBFEA' : undefined,
+                backgroundColor: selected ? '#3D142B' : undefined,
+                color: selected ? '#FFFFFF' : past ? '#D6CDE6' : '#3D142B',
+                boxShadow: key === min && !selected ? 'inset 0 0 0 1.5px #EADBC9' : undefined,
               }}
             >
               {parseKey(key).getDate()}

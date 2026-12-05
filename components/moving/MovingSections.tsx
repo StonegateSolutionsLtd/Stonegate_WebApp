@@ -9,15 +9,15 @@ import { MOVE_BOOK_HREF } from '@/lib/seo/site'
 import { MOVING_REVIEWS, type ServicePhoto } from '@/lib/moving-services'
 import BookingStart from './BookingStart'
 import GoogleStars from '@/components/GoogleStars'
-import { PURPLE, CARD, ORANGE, ON_PURPLE, h2Size, btnOrange, btnOutline, Kicker, Intro, Stars, HouseMark } from '@/components/brand'
+import { PURPLE, CARD, ORANGE, ON_PURPLE, h2Size, btnOrange, btnOutline, Kicker, Intro, Stars } from '@/components/brand'
 import { CONTACT_EMAIL } from '@/lib/contact'
 
-export const GREEN = '#4B1D8F'
-export const INK = '#1E1530'
-export const MUTED = '#5F5870'
-export const CREAM = '#FFFFFF'
-export const CLAY = '#F26B21'
-export const LINE = '#E6DFF0'
+export const GREEN = '#3D142B'
+export const INK = '#241E23'
+export const MUTED = '#6A5562'
+export const CREAM = '#F9F1EA'
+export const CLAY = '#C5A477'
+export const LINE = '#E9D9C6'
 
 /** Small label over a headline: an orange dot, then the words in sentence case (no all-caps) */
 export const eyebrow = 'block text-[15px] font-semibold mb-2'
@@ -69,8 +69,8 @@ function TrustLine({ className = '' }: { className?: string }) {
         { Icon: Sofa, label: 'Furniture Protection' },
         { Icon: ReceiptText, label: 'Upfront Rates' },
       ] as const).map(({ Icon, label }) => (
-        <li key={label} className="flex items-center gap-1 sm:gap-1.5 text-[12.5px] min-[400px]:text-[13px] sm:text-[14px] font-semibold whitespace-nowrap" style={{ color: INK }}>
-          <Icon size={15} style={{ color: PURPLE }} aria-hidden /> {label}
+        <li key={label} className="flex items-center gap-1 sm:gap-1.5 text-[12.5px] min-[400px]:text-[13px] sm:text-[14px] font-semibold whitespace-nowrap" style={{ color: 'rgba(255,255,255,0.88)' }}>
+          <Icon size={15} style={{ color: '#C5A477' }} aria-hidden /> {label}
         </li>
       ))}
     </ul>
@@ -100,52 +100,50 @@ export function MovingHero({ heading, divider = 'METRO VANCOUVER', dividerInH1 =
   desktopPhoto?: ServicePhoto
 }) {
   return (
-    <section style={{ backgroundColor: CREAM }}>
-      {/* The photo and the quote card are one piece: the card overlaps the photo's lower edge.
-          Phones: headline, then that piece, then the intro. Desktop: headline and intro on the left, the piece on the right. */}
-      <div className={`${sectionWrap} pt-5 sm:pt-8 lg:pt-8 pb-5 sm:pb-8 lg:pb-2 grid lg:grid-cols-[0.95fr_1.05fr] lg:items-center gap-x-12 xl:gap-x-16`}>
-        <div className="lg:col-start-1 lg:row-start-1 text-center lg:text-left">
-          <GoogleStars onLight label="4.9 on Google" className="mb-3 sm:mb-4 mx-auto lg:mx-0" />
-          <h1 className="leading-[1.06] text-[clamp(2.1rem,5.4vw,3.7rem)] lg:text-[clamp(2.5rem,3.7vw,3.5rem)]" style={{ color: INK }}>
-            {heading[0]} {dividerInH1 && <>{tidy(divider)} </>}<span style={{ color: PURPLE }}>{heading[1]}</span>
+    <section className="relative" style={{ backgroundColor: '#3D142B' }}>
+      {/* One composition, no fade: the photo stays clear and the words sit on a solid burgundy block laid over it
+          (the left of the photo on desktop; rising into its bottom edge on phones) */}
+      <div className="relative h-[300px] sm:h-[420px] lg:h-[min(620px,calc(100svh-68px))] lg:min-h-[520px]">
+        {desktopPhoto ? (
+          <HeroPicture photo={photo} desktop={desktopPhoto} />
+        ) : (
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            fill
+            priority
+            quality={88}
+            sizes="100vw"
+            className="object-cover"
+            style={{ objectPosition: photo.pos ?? 'center', filter: photo.brightness ? `brightness(${photo.brightness})` : undefined }}
+          />
+        )}
+        <div className="absolute inset-y-0 left-0 hidden lg:flex w-[min(50%,680px)] items-center" style={{ backgroundColor: '#3D142B' }}>
+          <div className="w-full pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] pr-12">
+            <GoogleStars label="4.9 on Google" className="mb-5" />
+            <h1 className="font-extrabold leading-[0.96] tracking-[-0.035em] text-[clamp(3.2rem,4.4vw,4.6rem)]" style={{ color: '#FFFFFF' }}>
+              {heading[0]} {dividerInH1 && <>{tidy(divider)} </>}<span>{heading[1]}</span>
+            </h1>
+            <p className="mt-6 text-[18px] leading-relaxed max-w-[500px]" style={{ color: 'rgba(255,255,255,0.86)' }}>{intro}</p>
+            <div className="mt-8 max-w-[540px]"><BookingStart /></div>
+            <TrustLine className="mt-5" />
+          </div>
+        </div>
+      </div>
+      <div className="lg:hidden relative -mt-5 sm:-mt-6">
+        <div className="relative px-5 sm:px-6 pt-3" style={{ backgroundColor: '#3D142B' }}>
+            <svg aria-hidden viewBox="0 0 390 40" preserveAspectRatio="none" className="absolute left-0 -top-[39px] w-full h-[40px] block"><path d="M0 40V4C60 -2 120 4 180 14S300 18 390 36V40Z" fill="#3D142B" /></svg>
+          <GoogleStars label="4.9 on Google" className="mb-1.5" />
+          <h1 className="font-extrabold leading-[0.96] tracking-[-0.035em] text-[clamp(1.9rem,7.2vw,2.7rem)]" style={{ color: '#FFFFFF' }}>
+            {heading[0]} {dividerInH1 && <>{tidy(divider)} </>}<span>{heading[1]}</span>
           </h1>
-          <p className="sm:hidden mt-2.5 text-[16px] leading-relaxed" style={{ color: MUTED }}>{phoneLead ?? firstSentence(intro)}</p>
-          <div className="hidden lg:block">
-            <p className="mt-5 text-[19px] leading-relaxed max-w-[540px]" style={{ color: MUTED }}>{intro}</p>
-            <TrustLine className="mt-7" />
-          </div>
         </div>
-
-        <div className="mt-5 lg:mt-0 lg:col-start-2 lg:row-start-1">
-          <div className="relative h-[210px] sm:h-[360px] lg:h-[440px] rounded-[28px] lg:rounded-[32px] overflow-hidden" style={{ backgroundColor: LINE }}>
-            {desktopPhoto ? (
-              <HeroPicture photo={photo} desktop={desktopPhoto} />
-            ) : (
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                fill
-                priority
-                quality={88}
-                sizes="(min-width: 1024px) 600px, 100vw"
-                className="object-cover"
-                style={{ objectPosition: photo.pos ?? 'center', filter: photo.brightness ? `brightness(${photo.brightness})` : undefined }}
-              />
-            )}
-          </div>
-        </div>
-
-        {/* Phones and tablets: the card overlaps the photo's lower edge.
-            Desktop: one low, wide bar centred on the page under the headline and photo. */}
-        <div className="relative z-10 -mt-10 sm:-mt-14 mx-1.5 sm:mx-8 rounded-[24px] px-3 sm:px-6 pt-4 pb-4 sm:pt-5 sm:pb-5 md:px-7 md:py-4 lg:col-span-2 lg:row-start-2 lg:mt-8 lg:mx-auto lg:w-full lg:max-w-[940px] shadow-[0_14px_30px_-20px_rgba(30,21,48,0.35)]" style={{ backgroundColor: PURPLE }}>
-          <BookingStart id="booking-start" desktopRow />
-        </div>
-
-        {/* Phones and tablets: the intro and trust line after the photo and form */}
-        <div className="lg:hidden text-center">
-          <TrustLine className="mt-3.5 justify-center" />
-          <p className="hidden sm:block mt-5 mx-auto text-[19px] leading-relaxed max-w-[600px]" style={{ color: MUTED }}>{intro}</p>
-        </div>
+      </div>
+      <div className={`lg:hidden ${sectionWrap} pt-2 pb-4`}>
+        <p className="sm:hidden text-[14px] leading-snug" style={{ color: 'rgba(255,255,255,0.82)' }}>{phoneLead ?? firstSentence(intro)}</p>
+        <p className="hidden sm:block text-[17px] leading-relaxed max-w-[600px]" style={{ color: 'rgba(255,255,255,0.82)' }}>{intro}</p>
+        <div id="booking-start" className="mt-3"><BookingStart /></div>
+        <TrustLine className="mt-3" />
       </div>
     </section>
   )
@@ -157,13 +155,14 @@ export function MovingPriceBlock({ note, quotePoints }: { note: string; quotePoi
     <section style={{ backgroundColor: CREAM }}>
       <div className={`${sectionWrap} py-8 lg:py-12`}>
         <FadeIn>
-          <div className="rounded-[32px] p-6 sm:p-10 lg:p-12 grid lg:grid-cols-[1fr_1.15fr] gap-8 lg:gap-12 items-center" style={{ backgroundColor: PURPLE, color: '#FFFFFF' }}>
+          <div className="relative overflow-hidden rounded-[4px] sg-leaf p-6 sm:p-10 lg:p-12 grid lg:grid-cols-[1fr_1.15fr] gap-8 lg:gap-12 items-center sg-plum" style={{ backgroundColor: PURPLE, color: '#FFFFFF' }}>
+            <Image src="/holiday/gift.png" alt="" aria-hidden width={600} height={610} sizes="120px" className="pointer-events-none absolute -right-3 -bottom-4 w-[78px] sm:w-[104px] h-auto opacity-95" />
             <div>
               <Kicker light>{quotePoints ? 'Quoted for your move' : 'Clear hourly pricing'}</Kicker>
               <h2 className={h2Size}>Know the Price Before You Book</h2>
               <p className="mt-3 text-[16px] leading-relaxed mb-7" style={{ color: ON_PURPLE }}>{note}</p>
               <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
-                <Link href={MOVE_BOOK_HREF} className={`${btnOrange} whitespace-nowrap`} style={{ backgroundColor: ORANGE, color: '#FFFFFF' }}>
+                <Link href={MOVE_BOOK_HREF} className={`sg-gold ${btnOrange} whitespace-nowrap`} style={{ backgroundColor: ORANGE, color: '#241E23' }}>
                   Request a Free Estimate <ArrowRight size={18} aria-hidden />
                 </Link>
                 <Link href="/pricing/moving" className="inline-flex items-center justify-center sg-btn min-h-[52px] px-6 font-bold whitespace-nowrap border-2 border-[rgba(255,255,255,0.6)] hover:bg-white/10" style={{ color: '#FFFFFF' }}>
@@ -172,7 +171,7 @@ export function MovingPriceBlock({ note, quotePoints }: { note: string; quotePoi
               </div>
             </div>
             {quotePoints ? (
-              <ul className="rounded-[24px] px-6 sm:px-8 py-2" style={{ backgroundColor: '#FFFFFF' }}>
+              <ul className="rounded-[4px] px-6 sm:px-8 py-2" style={{ backgroundColor: '#FFFFFF' }}>
                 {quotePoints.map((p, n) => (
                   <li key={p} className="py-4 text-[17px] font-bold leading-snug" style={{ color: INK, borderTop: n ? `1px solid ${LINE}` : undefined }}>
                     {p}
@@ -182,7 +181,7 @@ export function MovingPriceBlock({ note, quotePoints }: { note: string; quotePoi
             ) : (
             <ul className="grid grid-cols-2 gap-3 sm:gap-4">
               {TIERS.map((t, i) => (
-                <li key={t.crew} className="rounded-[22px] p-4 sm:p-6 text-center" style={{ backgroundColor: i === 0 ? '#FFFFFF' : CARD, color: INK }}>
+                <li key={t.crew} className="rounded-[4px] p-4 sm:p-6 text-center" style={{ backgroundColor: i === 0 ? '#FFFFFF' : CARD, color: INK }}>
                   <p className="text-[14px] sm:text-[16px] font-bold">{t.crew}</p>
                   <p className="font-display mt-2 leading-none text-[clamp(2.2rem,5vw,3.3rem)]" style={{ color: PURPLE }}>{t.price}<span className="text-[0.38em] font-semibold" style={{ color: MUTED }}> /hr</span></p>
                   <p className="mt-1 text-[13px] font-semibold" style={{ color: MUTED }}>+ GST</p>
@@ -207,7 +206,7 @@ export function MovingReviews() {
         </FadeIn>
         <ReviewsRow reviews={MOVING_REVIEWS} />
         <div className="text-center">
-          <a href="https://maps.app.goo.gl/ooQYs564eGP7JZbC6" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 sg-btn min-h-[52px] px-7 font-bold hover:bg-[#EEE7FA]" style={{ backgroundColor: CARD, color: PURPLE }}>
+          <a href="https://maps.app.goo.gl/ooQYs564eGP7JZbC6" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 sg-btn min-h-[52px] px-7 font-bold hover:bg-[#F1E4D5]" style={{ backgroundColor: CARD, color: PURPLE }}>
             <span className="flex items-center justify-center w-6 h-6 rounded-full bg-white"><GoogleLogo size={14} /></span> Read More Reviews on Google →
           </a>
         </div>
@@ -222,7 +221,7 @@ export function CityPills({ links }: { links: { href: string; label: string }[] 
     <ul className="flex flex-wrap gap-2.5">
       {links.map(l => (
         <li key={l.href}>
-          <Link href={l.href} className="inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-[15px] font-bold transition-colors hover:bg-[#EEE7FA]" style={{ backgroundColor: CARD, color: INK }}>
+          <Link href={l.href} className="inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-[15px] font-bold transition-colors hover:bg-[#F1E4D5]" style={{ backgroundColor: CARD, color: INK }}>
             <MapPin size={14} style={{ color: PURPLE }} aria-hidden /> {l.label}
           </Link>
         </li>
@@ -250,7 +249,7 @@ export function MovingFaq({ heading, faqs, mascot = false }: { heading: string; 
         </div>
         <div className="flex flex-col gap-3">
           {faqs.map(f => (
-            <details key={f.q} className="group rounded-[20px] px-5 sm:px-6 py-4 sm:py-5 transition-colors open:bg-[#EEE7FA]" style={{ backgroundColor: CARD }}>
+            <details key={f.q} className="group rounded-[4px] px-5 sm:px-6 py-4 sm:py-5 transition-colors open:bg-[#F1E4D5]" style={{ backgroundColor: CARD }}>
               <summary className="flex items-start justify-between gap-4 cursor-pointer list-none text-[17px] font-bold leading-snug" style={{ color: INK }}>
                 {f.q}
                 <span className="shrink-0 w-8 h-8 -my-1 rounded-full flex items-center justify-center bg-white transition-transform group-open:rotate-45" aria-hidden>
@@ -276,15 +275,15 @@ export function MovingClose({ heading, text, art = 'house' }: { heading: string;
   return (
     <section style={{ backgroundColor: CREAM }}>
       <div className={`${sectionWrap} pt-6 pb-16 lg:pb-24`}>
-        <div className={`relative overflow-hidden rounded-[32px] px-7 sm:px-12 grid md:grid-cols-[1.6fr_1fr] gap-8 ${art === 'house' ? 'py-10 sm:py-14 items-center' : 'pt-10 sm:pt-14 items-end'}`} style={{ backgroundColor: PURPLE, color: '#FFFFFF' }}>
+        <div className={`relative overflow-hidden rounded-[4px] sg-leaf px-7 sm:px-12 grid md:grid-cols-[1.6fr_1fr] gap-8 ${art === 'house' ? 'py-10 sm:py-14 items-center' : 'pt-10 sm:pt-14 items-end'} sg-plum`} style={{ backgroundColor: INK, color: '#FFFFFF' }}>
           <div className={art === 'mascot' ? 'md:pb-14' : ''}>
             <p className="text-[13px] font-extrabold uppercase tracking-[0.22em]" style={{ color: 'rgba(255,255,255,0.75)' }}>Stonegate Moving Solutions</p>
             <h2 className="mt-3 leading-[1.04] text-[clamp(2.1rem,4.2vw,3.4rem)]">
-              {words.slice(0, cut).join(' ')} <span style={{ color: ORANGE }}>{words.slice(cut).join(' ')}</span>
+              {words.slice(0, cut).join(' ')} <span style={{ color: '#E7C9A2' }}>{words.slice(cut).join(' ')}</span>
             </h2>
             <p className="mt-4 text-[17px] sm:text-[18px] leading-relaxed max-w-[46ch]" style={{ color: ON_PURPLE }}>{text}</p>
             <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-3">
-              <Link href={MOVE_BOOK_HREF} className={`${btnOrange} whitespace-nowrap`} style={{ backgroundColor: ORANGE, color: '#FFFFFF' }}>
+              <Link href={MOVE_BOOK_HREF} className={`sg-gold ${btnOrange} whitespace-nowrap`} style={{ backgroundColor: ORANGE, color: '#241E23' }}>
                 Check Moving Availability <ArrowRight size={18} aria-hidden />
               </Link>
               <PhoneLink className="inline-flex items-center justify-center gap-2 sg-btn min-h-[52px] px-6 font-bold whitespace-nowrap border-2 border-[rgba(255,255,255,0.6)] hover:bg-white/10" style={{ color: '#FFFFFF', fontVariantNumeric: 'lining-nums tabular-nums' }}>
@@ -296,10 +295,10 @@ export function MovingClose({ heading, text, art = 'house' }: { heading: string;
             </p>
           </div>
           {art === 'house' ? (
-            <HouseMark className="w-full max-w-[340px] justify-self-center md:justify-self-end" />
+            <Image src="/holiday/wreath.png" alt="A holiday wreath with a velvet bow" width={700} height={781} sizes="300px" className="w-full max-w-[260px] h-auto justify-self-center md:justify-self-end" />
           ) : (
             <div className="relative justify-self-center md:justify-self-end w-[220px] sm:w-[280px] lg:w-[340px] aspect-square -mb-px">
-              <Image src={MASCOT} alt="Stonegate mascot giving a thumbs up and holding a moving box" fill sizes="(max-width: 768px) 220px, 340px" className="object-contain object-bottom" />
+              <Image src="/holiday/mascot-arms.png" alt="The Stonegate mover in a Santa hat, arms crossed" fill sizes="(max-width: 768px) 220px, 340px" className="object-contain object-bottom" />
             </div>
           )}
         </div>

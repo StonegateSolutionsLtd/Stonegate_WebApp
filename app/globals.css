@@ -57,7 +57,7 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
+  --background: #F9F1EA;
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
@@ -182,12 +182,12 @@
   text-transform: uppercase;
   letter-spacing: 0.04em;
   font-weight: 800;
-  box-shadow: 2px 2px 0 var(--btn-shadow, #1E1530);
+  box-shadow: 2px 2px 0 var(--btn-shadow, #241E23);
   transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease, color 0.15s ease;
 }
-.sg-btn:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--btn-shadow, #1E1530); }
-.sg-btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--btn-shadow, #1E1530); }
-.sg-btn:focus-visible { outline: 3px solid #F26B21; outline-offset: 3px; }
+.sg-btn:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--btn-shadow, #241E23); }
+.sg-btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--btn-shadow, #241E23); }
+.sg-btn:focus-visible { outline: 3px solid #3D142B; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   .sg-btn, .sg-btn:hover:not(:disabled), .sg-btn:active:not(:disabled) { transition: none; transform: none; }
 }
@@ -201,4 +201,27 @@
   font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   font-weight: 700;
   letter-spacing: -0.02em;
+}
+
+/*
+ * Brand finishes: a sky blue gradient for the header and quote cards (with a thin scarlet rim),
+ * and scarlet red buttons with white text. Background images sit on top of each element's solid colour.
+ */
+.sg-plum { background-color: #3D142B; background-image: none; }
+.sg-gold-rim { box-shadow: none; }
+.sg-gold { background-color: #C5A477; background-image: none; color: #241E23; }
+.sg-gold:hover:not(:disabled) { filter: brightness(1.05); }
+
+/* The sky: the hero sits on the sky photo (clouds in the bottom-left corner only), the header in its top blue; white headline, red buttons */
+.sg-sky { background-color: #F9F1EA; }
+.sg-sky-bar { background-color: #3D142B; background-image: none; }
+.sg-egypt { background-color: #3D142B; background-image: none; }
+
+/*
+ * Shapes: leaf corners (large on one diagonal, tight on the other) instead of plain rounded squares,
+ *.
+ */
+.sg-leaf { border-radius: 0 !important; }
+.sg-leaf-r { border-radius: 0 !important; }
+@media (max-width: 639px) {
 }

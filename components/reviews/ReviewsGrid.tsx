@@ -5,10 +5,10 @@ import { Star } from 'lucide-react'
 import GoogleLogo from '@/components/GoogleLogo'
 import { GOOGLE_MOVING_REVIEWS, REVIEW_TOPICS, type ReviewTopic } from '@/lib/reviews'
 
-const GREEN = '#4B1D8F'
-const INK = '#1E1530'
-const MUTED = '#5F5870'
-const LINE = '#E6DFF0'
+const GREEN = '#3D142B'
+const INK = '#3D142B'
+const MUTED = '#6A5562'
+const LINE = '#E9D9C6'
 
 const initials = (name: string) => name.split(' ').filter(Boolean).slice(0, 2).map(p => p[0]?.toUpperCase()).join('')
 
@@ -40,16 +40,16 @@ export default function ReviewsGrid() {
 
       <ul className="columns-1 md:columns-2 lg:columns-3 gap-5">
         {shown.map(r => (
-          <li key={r.name} className="break-inside-avoid mb-5 rounded-[28px] p-6 " style={{ backgroundColor: '#F6F2FC' }}>
+          <li key={r.name} className="break-inside-avoid mb-5 rounded-[4px] p-6 " style={{ backgroundColor: '#FFFFFF' }}>
             <div className="flex items-center justify-between mb-3">
               <span className="flex items-center gap-0.5" aria-label="5 out of 5 stars">
-                {Array.from({ length: 5 }, (_, j) => <Star key={j} size={16} fill="#FBBC04" style={{ color: '#FBBC04' }} aria-hidden />)}
+                {Array.from({ length: 5 }, (_, j) => <Star key={j} size={16} fill="#C5A477" style={{ color: '#C5A477' }} aria-hidden />)}
               </span>
               <GoogleLogo size={16} />
             </div>
             <p className="text-[16px] leading-relaxed mb-5" style={{ color: INK }}>{r.text}</p>
             <div className="flex items-center gap-3">
-              <span className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 text-[13px] font-bold" style={{ backgroundColor: '#EEE7FA', color: GREEN }}>
+              <span className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 text-[13px] font-bold" style={{ backgroundColor: '#F1E4D5', color: GREEN }}>
                 {initials(r.name)}
               </span>
               <span className="leading-tight">
