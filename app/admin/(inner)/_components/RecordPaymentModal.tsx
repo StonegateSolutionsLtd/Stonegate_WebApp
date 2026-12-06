@@ -58,12 +58,12 @@ export default function RecordPaymentModal({ open, moverId, moverName, periodSta
   }
 
   const inp: React.CSSProperties = {
-    width: '100%', padding: '9px 12px', border: '1.5px solid #E6DFF0',
+    width: '100%', padding: '9px 12px', border: '1.5px solid #EBE2D6',
     borderRadius: '8px', fontSize: '14px', outline: 'none', boxSizing: 'border-box',
     background: 'white',
   }
   const lbl: React.CSSProperties = {
-    display: 'block', fontSize: '12px', fontWeight: 600, color: '#5F5870', marginBottom: '4px',
+    display: 'block', fontSize: '12px', fontWeight: 600, color: '#655560', marginBottom: '4px',
   }
 
   return (
@@ -72,7 +72,7 @@ export default function RecordPaymentModal({ open, moverId, moverName, periodSta
       onClick={e => e.target === e.currentTarget && onClose()}
     >
       <div style={{ background: 'white', borderRadius: '16px', width: '100%', maxWidth: '420px', overflow: 'hidden', boxShadow: '0 20px 60px rgba(0,0,0,0.2)' }}>
-        <div style={{ background: '#4B1D8F', padding: '16px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ background: '#431858', padding: '16px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span style={{ color: 'white', fontWeight: 700, fontSize: '15px' }}>Record Payment · {moverName}</span>
           <button onClick={onClose} style={{ background: 'transparent', border: 'none', color: 'rgba(255,255,255,0.7)', fontSize: '20px', cursor: 'pointer', lineHeight: 1 }}>×</button>
         </div>
@@ -97,12 +97,12 @@ export default function RecordPaymentModal({ open, moverId, moverName, periodSta
 
           <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end' }}>
             <button type="button" onClick={onClose}
-              style={{ padding: '10px 20px', border: '1.5px solid #E6DFF0', borderRadius: '8px', background: 'white', color: '#5F5870', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}
+              style={{ padding: '10px 20px', border: '1.5px solid #EBE2D6', borderRadius: '8px', background: 'white', color: '#655560', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}
             >
               Cancel
             </button>
             <button type="submit" disabled={saving}
-              style={{ padding: '10px 24px', background: saving ? '#8A82A0' : '#4B1D8F', color: 'white', border: 'none', borderRadius: '8px', fontSize: '13px', fontWeight: 700, cursor: saving ? 'not-allowed' : 'pointer' }}
+              style={{ padding: '10px 24px', background: saving ? '#958690' : '#431858', color: 'white', border: 'none', borderRadius: '8px', fontSize: '13px', fontWeight: 700, cursor: saving ? 'not-allowed' : 'pointer' }}
             >
               {saving ? 'Saving…' : 'Record Payment'}
             </button>

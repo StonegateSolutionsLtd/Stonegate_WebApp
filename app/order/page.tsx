@@ -18,10 +18,10 @@ export const metadata = {
   alternates: { canonical: 'https://www.stonegatemoving.com/order' },
 }
 
-const GREEN = '#4B1D8F'
-const INK = '#1E1530'
-const MUTED = '#5F5870'
-const LINE = '#E6DFF0'
+const GREEN = '#431858'
+const INK = '#2A1023'
+const MUTED = '#655560'
+const LINE = '#EBE2D6'
 const GOOGLE_PROFILE = BUSINESS_PROFILES[0]
 
 const HELP = [
@@ -33,7 +33,7 @@ const HELP = [
 /** Free estimate: the mascot panel holds still on the left while the form, reviews and contact details scroll on the right */
 export default function OrderPage() {
   return (
-    <div className="flex flex-col min-h-screen" style={{ backgroundColor: '#F6F2FC' }}>
+    <div className="flex flex-col min-h-screen" style={{ backgroundColor: '#F7EFDD' }}>
       <Navbar />
 
       <main className="flex-1 lg:grid lg:grid-cols-[minmax(0,30fr)_minmax(0,70fr)] xl:grid-cols-[minmax(0,28fr)_minmax(0,72fr)] 2xl:grid-cols-[minmax(0,26fr)_minmax(0,74fr)]">
@@ -44,7 +44,7 @@ export default function OrderPage() {
             <div className="absolute inset-0" style={{ background: 'radial-gradient(circle at 70% 85%, rgba(201,138,69,0.35), rgba(201,138,69,0) 55%)' }} />
             <div className="absolute left-5 top-5 sm:left-8 sm:top-7 lg:left-10 lg:top-12 z-10 max-w-[55%] lg:max-w-none">
               <p className="text-[23px] sm:text-[32px] lg:text-4xl xl:text-[40px] 2xl:text-5xl font-black uppercase leading-[0.95] tracking-tight" style={{ color: '#FFFFFF' }}>
-                Moving<br />made<br /><span style={{ color: '#F26B21' }}>effortless</span>
+                Moving<br />made<br /><span style={{ color: '#2A1023' }}>effortless</span>
               </p>
               <GoogleStars size="sm" className="mt-3 lg:mt-6" />
             </div>
@@ -82,7 +82,7 @@ export default function OrderPage() {
                 <span className="flex-1 min-w-0">
                   <span className="block text-lg font-extrabold leading-tight" style={{ color: INK }}>Excellent on Google</span>
                   <span className="flex items-center gap-1.5 mt-1 text-sm font-bold" style={{ color: INK }}>
-                    4.9
+                    4.8
                     <span className="flex gap-0.5" aria-label="out of 5 stars">
                       {Array.from({ length: 5 }, (_, i) => (
                         <svg key={i} width="15" height="15" viewBox="0 0 24 24" aria-hidden><path fill="#E8A317" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" /></svg>
@@ -90,7 +90,7 @@ export default function OrderPage() {
                     </span>
                   </span>
                 </span>
-                <span className="hidden sm:inline-flex sg-btn px-4 py-2 text-sm font-bold group-hover:bg-[#36146B]" style={{ backgroundColor: GREEN, color: '#FFFFFF' }}>
+                <span className="hidden sm:inline-flex sg-btn px-4 py-2 text-sm font-bold group-hover:bg-[#270D36]" style={{ backgroundColor: GREEN, color: '#FFFFFF' }}>
                   Read reviews
                 </span>
               </a>
@@ -106,13 +106,13 @@ export default function OrderPage() {
                   <PhoneNumber />
                 </PhoneLink>
                 <a href={`mailto:${CONTACT_EMAIL}`} className="flex items-center gap-3 text-base font-semibold hover:underline" style={{ color: INK }}>
-                  <span className="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: '#EEE7FA' }}>
+                  <span className="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: '#EDE0C6' }}>
                     <Mail size={18} style={{ color: GREEN }} aria-hidden />
                   </span>
                   {CONTACT_EMAIL}
                 </a>
                 <p className="flex items-center gap-3 text-base font-semibold" style={{ color: INK }}>
-                  <span className="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: '#EEE7FA' }}>
+                  <span className="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: '#EDE0C6' }}>
                     <MapPin size={18} style={{ color: GREEN }} aria-hidden />
                   </span>
                   <span>Based in Burnaby, BC<span className="block text-sm font-normal" style={{ color: MUTED }}>Moving all of Metro Vancouver</span></span>
@@ -121,7 +121,7 @@ export default function OrderPage() {
 
               {/* Questions */}
               <div className="rounded-2xl p-6 sm:p-7 flex gap-4" style={{ backgroundColor: GREEN }}>
-                <MessageCircleQuestion size={34} strokeWidth={1.6} className="shrink-0" style={{ color: '#FFE8DA' }} aria-hidden />
+                <MessageCircleQuestion size={34} strokeWidth={1.6} className="shrink-0" style={{ color: '#DCCBB5' }} aria-hidden />
                 <div>
                   <h2 className="text-lg font-extrabold" style={{ color: '#FFFFFF' }}>Questions about your move?</h2>
                   <p className="mt-1.5 text-[15px] leading-relaxed" style={{ color: '#CFE0CB' }}>
@@ -130,7 +130,7 @@ export default function OrderPage() {
                   <ul className="mt-3 flex flex-col gap-2">
                     {HELP.map(item => (
                       <li key={item} className="flex items-start gap-2 text-[15px]" style={{ color: '#FFFFFF' }}>
-                        <Check size={17} strokeWidth={3} className="shrink-0 mt-0.5" style={{ color: '#F26B21' }} aria-hidden /> {item}
+                        <Check size={17} strokeWidth={3} className="shrink-0 mt-0.5" style={{ color: '#2A1023' }} aria-hidden /> {item}
                       </li>
                     ))}
                   </ul>

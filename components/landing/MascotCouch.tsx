@@ -32,10 +32,10 @@ export default function MascotCouch({ className }: { className?: string }) {
   return (
     <div ref={ref} className={`flex items-end overflow-hidden ${className ?? 'relative justify-center h-[100px] sm:h-[114px] lg:h-[126px]'}`}>
       <div ref={trainRef} className={`couch-train relative ${play ? 'is-playing' : ''}`}>
-        {/* A 12-frame walk cycle: a wide strip of frames inside a one-frame window, stepped through while he moves */}
-        <div className="couch-walker relative w-[150px] sm:w-[170px] lg:w-[190px] aspect-[346/216] overflow-hidden" aria-hidden>
-          {/* eslint-disable-next-line @next/next/no-img-element -- a sprite strip, positioned frame by frame */}
-          <img src="/moving/mascot-walk.webp" alt="" width={4152} height={216} decoding="async" className="couch-frames absolute top-0 left-0 h-full w-[1200%] max-w-none" />
+        {/* The mover pushing a sofa on a hand truck (one still image that glides in) */}
+        <div className="relative w-[116px] sm:w-[131px] lg:w-[158px] aspect-[1305/977]" aria-hidden>
+          {/* eslint-disable-next-line @next/next/no-img-element -- a small decorative cut-out */}
+          <img src="/moving/mascot-sofa.webp" alt="" width={600} height={449} decoding="async" className="absolute inset-0 w-full h-full" />
         </div>
       </div>
     </div>

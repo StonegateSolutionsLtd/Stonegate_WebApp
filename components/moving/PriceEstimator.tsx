@@ -6,11 +6,11 @@ import { ArrowRight, Clock, Users, Phone } from 'lucide-react'
 import { ORDER_START_KEY, APARTMENT_SIZE_LABELS, type ApartmentSize, type OrderStart } from '@/lib/types'
 import { PhoneLink, PhoneNumber } from '@/components/PhoneNumber'
 
-const GREEN = '#4B1D8F'
-const INK = '#1E1530'
-const MUTED = '#5F5870'
+const GREEN = '#431858'
+const INK = '#2A1023'
+const MUTED = '#655560'
 const CREAM = '#FFFFFF'
-const CLAY = '#F26B21'
+const CLAY = '#D4B37F'
 
 const MIN_HOURS = 3
 
@@ -47,7 +47,7 @@ export default function PriceEstimator() {
   }
 
   return (
-    <div className="rounded-[28px] p-5 sm:p-8 lg:p-10 grid lg:grid-cols-[1fr_1.1fr] gap-8 lg:gap-12" style={{ backgroundColor: '#FFFFFF', boxShadow: '0 18px 48px -24px rgba(30,21,48,0.25)' }}>
+    <div className="rounded-[28px] p-5 sm:p-8 lg:p-10 grid lg:grid-cols-[1fr_1.1fr] gap-8 lg:gap-12" style={{ backgroundColor: '#FFFFFF', boxShadow: '0 18px 48px -24px rgba(42,16,35,0.25)' }}>
       <div>
         <p className="font-bold text-lg mb-4" style={{ color: INK }}>How big is your home?</p>
         <div role="radiogroup" aria-label="Home size" className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-3 gap-2.5">
@@ -63,7 +63,7 @@ export default function PriceEstimator() {
                 className="rounded-[22px] min-h-[60px] px-3 text-[15px] font-bold transition-[transform,background-color,color] duration-150 active:scale-[0.97]"
                 style={on
                   ? { backgroundColor: GREEN, color: CREAM }
-                  : { backgroundColor: '#F6F2FC', color: INK }}
+                  : { backgroundColor: '#F7EFDD', color: INK }}
               >
                 {APARTMENT_SIZE_LABELS[k]}
               </button>
@@ -78,10 +78,10 @@ export default function PriceEstimator() {
       {/* Keyed so the result fades in fresh on every choice */}
       <div key={size} className="rounded-[22px] p-6 sm:p-7 animate-in fade-in slide-in-from-bottom-2 duration-300" style={{ backgroundColor: GREEN }} aria-live="polite">
         <div className="flex flex-wrap gap-x-6 gap-y-2 mb-5">
-          <span className="flex items-center gap-2 text-sm font-semibold" style={{ color: '#CDBFEA' }}>
+          <span className="flex items-center gap-2 text-sm font-semibold" style={{ color: '#DCCBB5' }}>
             <Users size={16} aria-hidden /> {CREW_LABEL[crew]} · ${rate}/hr
           </span>
-          <span className="flex items-center gap-2 text-sm font-semibold" style={{ color: '#CDBFEA' }}>
+          <span className="flex items-center gap-2 text-sm font-semibold" style={{ color: '#DCCBB5' }}>
             <Clock size={16} aria-hidden /> {hours ? (hours[0] === hours[1] ? `About ${hours[0]} hours` : `${hours[0]}-${hours[1]} hours`) : 'About 6 hours to a full day'}
           </span>
         </div>
@@ -90,16 +90,16 @@ export default function PriceEstimator() {
             <span className="text-[2.6rem] min-[400px]:text-5xl sm:text-6xl font-extrabold tracking-tight whitespace-nowrap">
               {money(rate * Math.max(MIN_HOURS, hours[0]))}{hours[1] > hours[0] && <>-{money(rate * hours[1])}</>}
             </span>
-            <span className="text-base font-semibold mb-1.5" style={{ color: '#CDBFEA' }}>+ fixed travel fee + GST</span>
+            <span className="text-base font-semibold mb-1.5" style={{ color: '#DCCBB5' }}>+ fixed travel fee + GST</span>
           </p>
         ) : (
           <p className="flex flex-wrap items-end gap-x-2 leading-none" style={{ color: CREAM }}>
-            <span className="text-base font-semibold mb-2" style={{ color: '#CDBFEA' }}>From</span>
+            <span className="text-base font-semibold mb-2" style={{ color: '#DCCBB5' }}>From</span>
             <span className="text-[2.6rem] min-[400px]:text-5xl sm:text-6xl font-extrabold tracking-tight whitespace-nowrap">{money(rate * BIG_HOME_MIN_HOURS)}</span>
-            <span className="text-base font-semibold mb-1.5" style={{ color: '#CDBFEA' }}>+ fixed travel fee + GST</span>
+            <span className="text-base font-semibold mb-1.5" style={{ color: '#DCCBB5' }}>+ fixed travel fee + GST</span>
           </p>
         )}
-        <p className="mt-4 text-[15px] leading-relaxed" style={{ color: '#DCCFF2' }}>
+        <p className="mt-4 text-[15px] leading-relaxed" style={{ color: '#E2D6C6' }}>
           {hours
             ? `On average, ${APARTMENT_SIZE_LABELS[size].toLowerCase()} moves take ${hours[0] === hours[1] ? `about ${hours[0]} hours` : `${hours[0]} to ${hours[1]} hours`}. Stairs, elevators and how close the truck can park decide where yours lands.`
             : 'Bigger homes take from about 6 hours to a full day, depending on stairs, access and how much is moving. Call us with your list for a closer estimate.'}

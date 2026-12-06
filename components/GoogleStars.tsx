@@ -35,7 +35,7 @@ export default function GoogleStars({ className, size = 'md', onLight = false, l
       <span className="flex items-center gap-px">
         {Array.from({ length: 5 }, (_, i) => <StarIcon key={i} size={star} />)}
       </span>
-      {label && <span className="ml-1 text-[15px] font-bold" style={{ color: onLight ? '#1E1530' : '#FFFFFF' }}>{label}</span>}
+      {label && <span className="ml-1 text-[15px] font-bold" style={{ color: onLight ? '#2A1023' : '#FFFFFF' }}>{label}</span>}
     </a>
   )
 }

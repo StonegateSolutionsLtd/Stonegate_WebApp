@@ -12,9 +12,9 @@ import { JsonLd, Breadcrumbs } from '@/components/seo/SeoBlocks'
 import { PhoneLink, PhoneNumber } from '@/components/PhoneNumber'
 import {
   MovingHero, MovingPriceBlock, MovingReviews, MovingFaq, MovingClose, CityPills,
-  GREEN, INK, MUTED, CREAM, LINE, eyebrow, sectionWrap,
+  GREEN, INK, MUTED, CREAM, BAND, LINE, eyebrow, sectionWrap,
 } from '@/components/moving/MovingSections'
-import { CARD, ORANGE, h2Size, h2Small, btnPrimary, btnOutline, Intro } from '@/components/brand'
+import { CARD, PURPLE, h2Size, h2Small, btnPrimary, btnOutline, Intro } from '@/components/brand'
 import { TEMPLATE_CITIES, CITY_BY_SLUG, cityJobPhoto, cityHeroPhoto, cityHref, travelFee, travelFeeRange } from '@/lib/seo/cities'
 import { TRAVEL_RATE_PER_HOUR } from '@/lib/travel-fee-info'
 import { movingServiceCards } from '@/lib/moving-services'
@@ -114,7 +114,7 @@ export default async function CityPage({ params }: PageProps<'/locations/[city]'
                 <h2 className={`${h2Size} mb-5`} style={{ color: INK }}>
                   {city.movingHeading ?? `Movers in ${city.name}`}
                 </h2>
-                <p className="text-base sm:text-lg leading-relaxed mb-5 [&_a]:font-bold [&_a]:text-[#4B1D8F] [&_a]:underline [&_a]:underline-offset-4" style={{ color: MUTED }}><LinkedText text={city.moving} /></p>
+                <p className="text-base sm:text-lg leading-relaxed mb-5 [&_a]:font-bold [&_a]:text-[#431858] [&_a]:underline [&_a]:underline-offset-4" style={{ color: MUTED }}><LinkedText text={city.moving} /></p>
                 {city.ourMoves && (
                   <p className="text-[15px] leading-relaxed mb-8 rounded-[20px] p-5" style={{ backgroundColor: CARD, color: INK }}>
                     <span><strong>From our job calendar:</strong> {city.ourMoves}</span>
@@ -124,7 +124,7 @@ export default async function CityPage({ params }: PageProps<'/locations/[city]'
                 <ul className="grid sm:grid-cols-2 gap-2.5 mb-8">
                   {services.map(s => (
                     <li key={s.href}>
-                      <Link href={s.href} className="h-full flex items-center justify-between gap-3 rounded-[16px] px-4 py-3 font-bold text-[15px] leading-snug transition-colors hover:bg-[#EEE7FA]" style={{ backgroundColor: CARD, color: INK }}>
+                      <Link href={s.href} className="h-full flex items-center justify-between gap-3 rounded-[16px] px-4 py-3 font-bold text-[15px] leading-snug transition-colors hover:bg-[#EDE0C6]" style={{ backgroundColor: CARD, color: INK }}>
                         {s.name} in {city.name}
                         <ArrowRight size={15} className="shrink-0" style={{ color: GREEN }} aria-hidden />
                       </Link>
@@ -229,9 +229,9 @@ export default async function CityPage({ params }: PageProps<'/locations/[city]'
               </ul>
             </FadeIn>
             <FadeIn delay={120}>
-              <div className="rounded-[28px] p-7 sm:p-8" style={{ backgroundColor: ORANGE, color: CREAM }}>
+              <div className="rounded-[28px] p-7 sm:p-8" style={{ backgroundColor: PURPLE, color: CREAM }}>
                 <span className="w-11 h-11 rounded-full flex items-center justify-center mb-5" style={{ backgroundColor: CREAM }}>
-                  <Lightbulb size={20} style={{ color: ORANGE }} aria-hidden />
+                  <Lightbulb size={20} style={{ color: PURPLE }} aria-hidden />
                 </span>
                 <p className="mb-2 text-[14px] font-bold" style={{ color: CREAM }}>Local tip</p>
                 <h3 className="font-display text-[22px] leading-snug mb-3">{city.localTip.title}</h3>
@@ -248,7 +248,7 @@ export default async function CityPage({ params }: PageProps<'/locations/[city]'
         <MovingFaq heading={`${city.name} Moving FAQ`} faqs={faqs} />
 
         {/* Moving services */}
-        <section className="pb-8 lg:pb-12" style={{ backgroundColor: CREAM }}>
+        <section className="pb-8 lg:pb-12" style={{ backgroundColor: BAND }}>
           <div className={`${sectionWrap} pt-8 lg:pt-12`}>
             <FadeIn><Intro kicker="Moving services" title={`How We Can Help in ${city.name}`} className="!mb-5" /></FadeIn>
           </div>

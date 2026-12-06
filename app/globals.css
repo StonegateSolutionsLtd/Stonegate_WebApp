@@ -182,23 +182,25 @@
   text-transform: uppercase;
   letter-spacing: 0.04em;
   font-weight: 800;
-  box-shadow: 2px 2px 0 var(--btn-shadow, #1E1530);
+  box-shadow: 2px 2px 0 var(--btn-shadow, #2A1023);
   transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease, color 0.15s ease;
 }
-.sg-btn:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--btn-shadow, #1E1530); }
-.sg-btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--btn-shadow, #1E1530); }
-.sg-btn:focus-visible { outline: 3px solid #F26B21; outline-offset: 3px; }
+.sg-btn:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--btn-shadow, #2A1023); }
+.sg-btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--btn-shadow, #2A1023); }
+.sg-btn:focus-visible { outline: 3px solid #2A1023; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   .sg-btn, .sg-btn:hover:not(:disabled), .sg-btn:active:not(:disabled) { transition: none; transform: none; }
 }
 
 /*
- * Brand headlines (public site): every h1/h2 is set in the homepage's bold geometric sans, tight and in sentence weight,
+ * Brand headlines (public site): every h1/h2 is set in Bodoni Moda (a high-contrast serif) at semibold, slightly tight,
  * so pages share one voice without sharing one layout. Unlayered so it wins over older per-heading weight utilities.
  * The admin uses it too, so it looks like part of the same brand.
  */
 :is(h1, h2), .font-display {
   font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
+/* Section headings sit smaller than the hero, so they get a little more weight to keep Bodoni's hairlines readable */
+h2 { font-weight: 700; letter-spacing: -0.005em; }

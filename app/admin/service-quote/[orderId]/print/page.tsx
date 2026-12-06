@@ -67,12 +67,12 @@ export default async function ServicePrintPage({ params }: { params: Promise<{ o
     if (additionalCharges > 0) lineItems.push({ label: 'Additional Charges', amount: additionalCharges })
   }
 
-  const G = '#4B1D8F'
+  const G = '#431858'
 
   const printCss = `
     @import url('https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&family=Dancing+Script:wght@700&display=swap');
     body { background: #f0f0f0; font-family: 'Raleway', 'Segoe UI', Arial, sans-serif; }
-    .toolbar { background: #4B1D8F; padding: 10px 20px; display: flex; justify-content: flex-end; position: sticky; top: 0; z-index: 10; }
+    .toolbar { background: #431858; padding: 10px 20px; display: flex; justify-content: flex-end; position: sticky; top: 0; z-index: 10; }
     .page { background: white; width: 210mm; min-height: 297mm; margin: 0 auto; padding: 12mm 14mm; }
     @media print {
       body { background: white; }
@@ -188,7 +188,7 @@ export default async function ServicePrintPage({ params }: { params: Promise<{ o
                 <td style={{ padding: '10px 12px', textAlign: 'right', fontSize: '15px', fontWeight: 800, color: G }}>${price.toFixed(2)}</td>
               </tr>
               {!isDetailed && (
-                <tr style={{ background: '#F6F2FC' }}>
+                <tr style={{ background: '#F7EFDD' }}>
                   <td colSpan={3} style={{ padding: '8px 12px', fontSize: '11px', fontWeight: 700, color: G }}>
                     All applicable taxes included (GST)
                   </td>

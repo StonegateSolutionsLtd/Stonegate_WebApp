@@ -12,12 +12,14 @@ import GoogleStars from '@/components/GoogleStars'
 import { PURPLE, CARD, ORANGE, ON_PURPLE, h2Size, btnOrange, btnOutline, Kicker, Intro, Stars, HouseMark } from '@/components/brand'
 import { CONTACT_EMAIL } from '@/lib/contact'
 
-export const GREEN = '#4B1D8F'
-export const INK = '#1E1530'
-export const MUTED = '#5F5870'
+export const GREEN = '#431858'
+export const INK = '#2A1023'
+export const MUTED = '#655560'
 export const CREAM = '#FFFFFF'
-export const CLAY = '#F26B21'
-export const LINE = '#E6DFF0'
+/** Alternate sections sit on a full-width warm ivory band so each block reads as its own section; cards on a band are white */
+export const BAND = '#F7EFDD'
+export const CLAY = '#D4B37F'
+export const LINE = '#EBE2D6'
 
 /** Small label over a headline: an orange dot, then the words in sentence case (no all-caps) */
 export const eyebrow = 'block text-[15px] font-semibold mb-2'
@@ -105,7 +107,7 @@ export function MovingHero({ heading, divider = 'METRO VANCOUVER', dividerInH1 =
           Phones: headline, then that piece, then the intro. Desktop: headline and intro on the left, the piece on the right. */}
       <div className={`${sectionWrap} pt-5 sm:pt-8 lg:pt-8 pb-5 sm:pb-8 lg:pb-2 grid lg:grid-cols-[0.95fr_1.05fr] lg:items-center gap-x-12 xl:gap-x-16`}>
         <div className="lg:col-start-1 lg:row-start-1 text-center lg:text-left">
-          <GoogleStars onLight label="4.9 on Google" className="mb-3 sm:mb-4 mx-auto lg:mx-0" />
+          <GoogleStars onLight label="4.8 on Google" className="mb-3 sm:mb-4 mx-auto lg:mx-0" />
           <h1 className="leading-[1.06] text-[clamp(2.1rem,5.4vw,3.7rem)] lg:text-[clamp(2.5rem,3.7vw,3.5rem)]" style={{ color: INK }}>
             {heading[0]} {dividerInH1 && <>{tidy(divider)} </>}<span style={{ color: PURPLE }}>{heading[1]}</span>
           </h1>
@@ -117,7 +119,7 @@ export function MovingHero({ heading, divider = 'METRO VANCOUVER', dividerInH1 =
         </div>
 
         <div className="mt-5 lg:mt-0 lg:col-start-2 lg:row-start-1">
-          <div className="relative h-[210px] sm:h-[360px] lg:h-[440px] rounded-[28px] lg:rounded-[32px] overflow-hidden" style={{ backgroundColor: LINE }}>
+          <div className="relative -mx-3 sm:-mx-4 lg:mx-0 h-[210px] sm:h-[360px] lg:h-[440px] rounded-[28px] lg:rounded-[32px] overflow-hidden" style={{ backgroundColor: LINE }}>
             {desktopPhoto ? (
               <HeroPicture photo={photo} desktop={desktopPhoto} />
             ) : (
@@ -137,7 +139,7 @@ export function MovingHero({ heading, divider = 'METRO VANCOUVER', dividerInH1 =
 
         {/* Phones and tablets: the card overlaps the photo's lower edge.
             Desktop: one low, wide bar centred on the page under the headline and photo. */}
-        <div className="relative z-10 -mt-10 sm:-mt-14 mx-1.5 sm:mx-8 rounded-[24px] px-3 sm:px-6 pt-4 pb-4 sm:pt-5 sm:pb-5 md:px-7 md:py-4 lg:col-span-2 lg:row-start-2 lg:mt-8 lg:mx-auto lg:w-full lg:max-w-[940px] shadow-[0_14px_30px_-20px_rgba(30,21,48,0.35)]" style={{ backgroundColor: PURPLE }}>
+        <div className="relative z-10 -mt-10 sm:-mt-14 mx-1 sm:mx-4 rounded-[24px] px-3 sm:px-6 pt-4 pb-4 sm:pt-5 sm:pb-5 md:px-6 md:py-4 lg:col-span-2 lg:row-start-2 lg:mt-8 lg:mx-auto lg:w-full lg:max-w-[940px] shadow-[0_14px_30px_-20px_rgba(42,16,35,0.35)]" style={{ backgroundColor: PURPLE }}>
           <BookingStart id="booking-start" desktopRow />
         </div>
 
@@ -163,7 +165,7 @@ export function MovingPriceBlock({ note, quotePoints }: { note: string; quotePoi
               <h2 className={h2Size}>Know the Price Before You Book</h2>
               <p className="mt-3 text-[16px] leading-relaxed mb-7" style={{ color: ON_PURPLE }}>{note}</p>
               <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
-                <Link href={MOVE_BOOK_HREF} className={`${btnOrange} whitespace-nowrap`} style={{ backgroundColor: ORANGE, color: '#FFFFFF' }}>
+                <Link href={MOVE_BOOK_HREF} className={`${btnOrange} whitespace-nowrap`} style={{ backgroundColor: ORANGE, color: PURPLE }}>
                   Request a Free Estimate <ArrowRight size={18} aria-hidden />
                 </Link>
                 <Link href="/pricing/moving" className="inline-flex items-center justify-center sg-btn min-h-[52px] px-6 font-bold whitespace-nowrap border-2 border-[rgba(255,255,255,0.6)] hover:bg-white/10" style={{ color: '#FFFFFF' }}>
@@ -200,14 +202,14 @@ export function MovingPriceBlock({ note, quotePoints }: { note: string; quotePoi
 
 export function MovingReviews() {
   return (
-    <section style={{ backgroundColor: CREAM }}>
+    <section style={{ backgroundColor: BAND }}>
       <div className={`${sectionWrap} py-10 lg:py-14`}>
         <FadeIn>
-          <Intro kicker="Reviews" title="What Our Customers Say" text={<span className="inline-flex items-center gap-2 font-semibold" style={{ color: INK }}><Stars size={17} /> <GoogleLogo size={16} /> 4.9 from Google reviews</span>} />
+          <Intro kicker="Reviews" title="What Our Customers Say" text={<span className="inline-flex items-center gap-2 font-semibold" style={{ color: INK }}><Stars size={17} /> <GoogleLogo size={16} /> 4.8 from Google reviews</span>} />
         </FadeIn>
         <ReviewsRow reviews={MOVING_REVIEWS} />
         <div className="text-center">
-          <a href="https://maps.app.goo.gl/ooQYs564eGP7JZbC6" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 sg-btn min-h-[52px] px-7 font-bold hover:bg-[#EEE7FA]" style={{ backgroundColor: CARD, color: PURPLE }}>
+          <a href="https://maps.app.goo.gl/ooQYs564eGP7JZbC6" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 sg-btn min-h-[52px] px-7 font-bold hover:bg-[#EDE0C6]" style={{ backgroundColor: '#FFFFFF', color: PURPLE }}>
             <span className="flex items-center justify-center w-6 h-6 rounded-full bg-white"><GoogleLogo size={14} /></span> Read More Reviews on Google →
           </a>
         </div>
@@ -222,7 +224,7 @@ export function CityPills({ links }: { links: { href: string; label: string }[] 
     <ul className="flex flex-wrap gap-2.5">
       {links.map(l => (
         <li key={l.href}>
-          <Link href={l.href} className="inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-[15px] font-bold transition-colors hover:bg-[#EEE7FA]" style={{ backgroundColor: CARD, color: INK }}>
+          <Link href={l.href} className="inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-[15px] font-bold transition-colors hover:bg-[#EDE0C6]" style={{ backgroundColor: CARD, color: INK }}>
             <MapPin size={14} style={{ color: PURPLE }} aria-hidden /> {l.label}
           </Link>
         </li>
@@ -250,7 +252,7 @@ export function MovingFaq({ heading, faqs, mascot = false }: { heading: string; 
         </div>
         <div className="flex flex-col gap-3">
           {faqs.map(f => (
-            <details key={f.q} className="group rounded-[20px] px-5 sm:px-6 py-4 sm:py-5 transition-colors open:bg-[#EEE7FA]" style={{ backgroundColor: CARD }}>
+            <details key={f.q} className="group rounded-[20px] px-5 sm:px-6 py-4 sm:py-5 transition-colors open:bg-[#EDE0C6]" style={{ backgroundColor: CARD }}>
               <summary className="flex items-start justify-between gap-4 cursor-pointer list-none text-[17px] font-bold leading-snug" style={{ color: INK }}>
                 {f.q}
                 <span className="shrink-0 w-8 h-8 -my-1 rounded-full flex items-center justify-center bg-white transition-transform group-open:rotate-45" aria-hidden>
@@ -267,7 +269,7 @@ export function MovingFaq({ heading, faqs, mascot = false }: { heading: string; 
 }
 
 /**
- * Close: the homepage's closing panel. A small label, the headline with its last words in orange, book or call,
+ * Close: the homepage's closing panel. A small label, the headline with its last words in gold, book or call,
  * hours and email, and the house from the truck (or the mascot, `art="mascot"`).
  */
 export function MovingClose({ heading, text, art = 'house' }: { heading: string; text: string; art?: 'house' | 'mascot' }) {
@@ -284,7 +286,7 @@ export function MovingClose({ heading, text, art = 'house' }: { heading: string;
             </h2>
             <p className="mt-4 text-[17px] sm:text-[18px] leading-relaxed max-w-[46ch]" style={{ color: ON_PURPLE }}>{text}</p>
             <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-3">
-              <Link href={MOVE_BOOK_HREF} className={`${btnOrange} whitespace-nowrap`} style={{ backgroundColor: ORANGE, color: '#FFFFFF' }}>
+              <Link href={MOVE_BOOK_HREF} className={`${btnOrange} whitespace-nowrap`} style={{ backgroundColor: ORANGE, color: PURPLE }}>
                 Check Moving Availability <ArrowRight size={18} aria-hidden />
               </Link>
               <PhoneLink className="inline-flex items-center justify-center gap-2 sg-btn min-h-[52px] px-6 font-bold whitespace-nowrap border-2 border-[rgba(255,255,255,0.6)] hover:bg-white/10" style={{ color: '#FFFFFF', fontVariantNumeric: 'lining-nums tabular-nums' }}>

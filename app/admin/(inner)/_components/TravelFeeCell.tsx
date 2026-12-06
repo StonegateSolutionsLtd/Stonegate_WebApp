@@ -14,10 +14,10 @@ export default function TravelFeeCell({ orderId, estimate }: { orderId: string; 
   if (estimate) {
     return (
       <div title={`To pickup ${duration(estimate.out.minutes)} + back ${duration(estimate.back.minutes)} at $${estimate.rate}/hr`}>
-        <span style={{ background: '#EEE7FA', color: '#4B1D8F', padding: '3px 10px', borderRadius: '20px', fontSize: '12px', fontWeight: 700, whiteSpace: 'nowrap' }}>
+        <span style={{ background: '#EDE0C6', color: '#431858', padding: '3px 10px', borderRadius: '20px', fontSize: '12px', fontWeight: 700, whiteSpace: 'nowrap' }}>
           ${estimate.fee}
         </span>
-        <div style={{ fontSize: '11.5px', color: '#8A82A0', marginTop: '4px', whiteSpace: 'nowrap' }}>{duration(estimate.totalMinutes)} drive</div>
+        <div style={{ fontSize: '11.5px', color: '#958690', marginTop: '4px', whiteSpace: 'nowrap' }}>{duration(estimate.totalMinutes)} drive</div>
       </div>
     )
   }
@@ -37,7 +37,7 @@ export default function TravelFeeCell({ orderId, estimate }: { orderId: string; 
       onClick={calculate}
       disabled={busy}
       title={failed ? 'An address could not be found. Open Details to check it.' : 'Work out the drive from Spruce Rd and back'}
-      style={{ background: 'white', color: failed ? '#B42318' : '#4B1D8F', border: `1.5px solid ${failed ? '#F3C1C1' : '#E6DFF0'}`, borderRadius: '20px', padding: '3px 10px', fontSize: '12px', fontWeight: 600, cursor: busy ? 'wait' : 'pointer', whiteSpace: 'nowrap' }}
+      style={{ background: 'white', color: failed ? '#B42318' : '#431858', border: `1.5px solid ${failed ? '#F3C1C1' : '#EBE2D6'}`, borderRadius: '20px', padding: '3px 10px', fontSize: '12px', fontWeight: 600, cursor: busy ? 'wait' : 'pointer', whiteSpace: 'nowrap' }}
     >
       {busy ? 'Calculating…' : failed ? 'Not found' : 'Calculate'}
     </button>

@@ -61,13 +61,13 @@ export default async function PrintQuotePage({ params }: { params: Promise<{ ord
     if (additionalCharges > 0) lineItems.push({ label: 'Additional Charges', amount: additionalCharges })
   }
 
-  const G = '#4B1D8F'
+  const G = '#431858'
 
   const printCss = `
     @import url('https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&family=Dancing+Script:wght@700&display=swap');
     body { background: #f0f0f0; font-family: 'Raleway', 'Segoe UI', Arial, sans-serif; }
-    .toolbar { background: #4B1D8F; padding: 10px 20px; display: flex; justify-content: flex-end; position: sticky; top: 0; z-index: 10; }
-    .toolbar button { background: white; color: #4B1D8F; border: none; padding: 8px 18px; border-radius: 6px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .toolbar { background: #431858; padding: 10px 20px; display: flex; justify-content: flex-end; position: sticky; top: 0; z-index: 10; }
+    .toolbar button { background: white; color: #431858; border: none; padding: 8px 18px; border-radius: 6px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
     .page { background: white; width: 210mm; min-height: 297mm; margin: 0 auto; padding: 12mm 14mm; }
     @media print {
       body { background: white; }
@@ -137,7 +137,7 @@ export default async function PrintQuotePage({ params }: { params: Promise<{ ord
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '6px' }}>
-                  <PinIcon color="#4B1D8F" />
+                  <PinIcon color="#431858" />
                   <span style={{ fontSize: '10px', fontWeight: 700, color: G, letterSpacing: '0.5px' }}>FROM</span>
                 </div>
                 <div style={{ fontSize: '11px', color: '#333', marginBottom: '4px', lineHeight: 1.4 }}>{order.pickup_address}</div>
@@ -147,7 +147,7 @@ export default async function PrintQuotePage({ params }: { params: Promise<{ ord
               </div>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '6px' }}>
-                  <PinIcon color="#4B1D8F" />
+                  <PinIcon color="#431858" />
                   <span style={{ fontSize: '10px', fontWeight: 700, color: G, letterSpacing: '0.5px' }}>TO</span>
                 </div>
                 <div style={{ fontSize: '11px', color: '#333', marginBottom: '4px', lineHeight: 1.4 }}>{order.dropoff_address}</div>
@@ -284,7 +284,7 @@ export default async function PrintQuotePage({ params }: { params: Promise<{ ord
                 <td colSpan={5} style={{ padding: '10px 12px', fontSize: '13px', fontWeight: 800 }}>ESTIMATED TOTAL (CAD)</td>
                 <td style={{ padding: '10px 12px', textAlign: 'right', fontSize: '15px', fontWeight: 800, color: G }}>${price.toFixed(2)}</td>
               </tr>
-              <tr style={{ background: '#F6F2FC' }}>
+              <tr style={{ background: '#F7EFDD' }}>
                 <td colSpan={6} style={{ padding: '8px 12px', fontSize: '11px', fontWeight: 700, color: G }}>
                   All applicable taxes included (GST)
                 </td>
@@ -401,7 +401,7 @@ function ClipboardIcon() {
 
 function DollarIcon() {
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4B1D8F" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#431858" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <circle cx="12" cy="12" r="10" /><path d="M12 6v12M9 9a3 3 0 016 0c0 1.66-1.34 3-3 3s-3 1.34-3 3a3 3 0 006 0" />
     </svg>
   )
@@ -441,7 +441,7 @@ function FuelIcon() {
 
 function CardIcon() {
   return (
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4B1D8F" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#431858" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <rect x="1" y="4" width="22" height="16" rx="2" /><line x1="1" y1="10" x2="23" y2="10" />
     </svg>
   )
@@ -449,7 +449,7 @@ function CardIcon() {
 
 function CheckCircleOutlineIcon() {
   return (
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4B1D8F" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#431858" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M22 11.08V12a10 10 0 11-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" />
     </svg>
   )

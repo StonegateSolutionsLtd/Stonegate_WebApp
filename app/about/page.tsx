@@ -65,7 +65,7 @@ const gallery = [
 
 export default function AboutPage() {
   const facts = [
-    { big: '4.9', small: 'Google rating', google: true },
+    { big: '4.8', small: 'Google rating', google: true },
     { big: 'Burnaby', small: 'where we are based' },
     { big: String(CITIES.length), small: 'cities we serve' },
   ]
@@ -99,7 +99,7 @@ export default function AboutPage() {
             </div>
 
             <div className="relative">
-              <div className="relative rounded-[28px] overflow-hidden aspect-[4/3] shadow-[0_24px_60px_-28px_rgba(30,21,48,0.45)]" style={{ backgroundColor: LINE }}>
+              <div className="relative rounded-[28px] overflow-hidden aspect-[4/3] shadow-[0_24px_60px_-28px_rgba(42,16,35,0.45)]" style={{ backgroundColor: LINE }}>
                 <Image
                   src="/about/photo-3.jpg"
                   alt="The three-person Stonegate crew standing in front of the moving truck"
@@ -111,7 +111,7 @@ export default function AboutPage() {
                   style={{ objectPosition: 'center 60%' }}
                 />
               </div>
-              <div className="absolute -bottom-6 left-4 sm:left-6 lg:-left-6 flex items-center gap-3 rounded-[22px] px-4 py-3 bg-white shadow-[0_12px_32px_-12px_rgba(30,21,48,0.35)]">
+              <div className="absolute -bottom-6 left-4 sm:left-6 lg:-left-6 flex items-center gap-3 rounded-[22px] px-4 py-3 bg-white shadow-[0_12px_32px_-12px_rgba(42,16,35,0.35)]">
                 <span className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: GREEN }}>
                   <ShieldCheck size={20} style={{ color: CREAM }} aria-hidden />
                 </span>
@@ -203,7 +203,7 @@ export default function AboutPage() {
               <p className="text-[17px] leading-relaxed mb-8" style={{ color: MUTED }}>
                 Everything that affects your price is settled before moving day, so the day itself is just the move.
               </p>
-              <ul className="rounded-[22px] px-5 py-1" style={{ backgroundColor: '#F6F2FC' }}>
+              <ul className="rounded-[22px] px-5 py-1" style={{ backgroundColor: '#F7EFDD' }}>
                 {included.map((item, n) => (
                   <li key={item} className="py-3 text-[16px] font-semibold" style={{ color: INK, borderTop: n ? `1px solid ${LINE}` : undefined }}>{item}</li>
                 ))}
@@ -213,8 +213,8 @@ export default function AboutPage() {
               {steps.map((st, i) => (
                 <li key={st.title}>
                   <FadeIn delay={i * 80}>
-                    <div className="flex gap-5 rounded-[28px] p-6 sm:p-7 " style={{ backgroundColor: '#F6F2FC' }}>
-                      <span className="w-11 h-11 rounded-full flex items-center justify-center shrink-0 text-lg font-extrabold" style={{ backgroundColor: '#EEE7FA', color: GREEN }}>{i + 1}</span>
+                    <div className="flex gap-5 rounded-[28px] p-6 sm:p-7 " style={{ backgroundColor: '#F7EFDD' }}>
+                      <span className="w-11 h-11 rounded-full flex items-center justify-center shrink-0 text-lg font-extrabold" style={{ backgroundColor: '#EDE0C6', color: GREEN }}>{i + 1}</span>
                       <div>
                         <h3 className="text-lg sm:text-xl font-extrabold mb-1.5" style={{ color: INK }}>{st.title}</h3>
                         <p className="text-base leading-relaxed" style={{ color: MUTED }}>{st.text}</p>

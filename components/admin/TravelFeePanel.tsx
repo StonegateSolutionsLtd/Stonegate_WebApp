@@ -39,11 +39,11 @@ export default function TravelFeePanel({ orderId, initial, initialStart, jobHour
     setBusy(false)
   }
 
-  const label: React.CSSProperties = { fontSize: '11px', fontWeight: 700, color: '#8A82A0', letterSpacing: '1px' }
-  const line: React.CSSProperties = { display: 'flex', justifyContent: 'space-between', gap: '12px', fontSize: '13px', color: '#1E1530', marginBottom: '6px' }
-  const muted: React.CSSProperties = { color: '#8A82A0', fontSize: '12px' }
+  const label: React.CSSProperties = { fontSize: '11px', fontWeight: 700, color: '#958690', letterSpacing: '1px' }
+  const line: React.CSSProperties = { display: 'flex', justifyContent: 'space-between', gap: '12px', fontSize: '13px', color: '#2A1023', marginBottom: '6px' }
+  const muted: React.CSSProperties = { color: '#958690', fontSize: '12px' }
   return (
-    <div style={{ marginTop: '20px', padding: '16px', background: '#F6F2FC', border: '1px solid #E6DFF0', borderRadius: '10px' }}>
+    <div style={{ marginTop: '20px', padding: '16px', background: '#F7EFDD', border: '1px solid #EBE2D6', borderRadius: '10px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '12px', gap: '8px', flexWrap: 'wrap' }}>
         <div style={label}>TRAVEL FEE</div>
         <div style={muted}>From {DEPOT.label}</div>
@@ -59,7 +59,7 @@ export default function TravelFeePanel({ orderId, initial, initialStart, jobHour
             <span>Back from drop-off <span style={muted}>· leaves {clock(travel.back.departAt)} · {travel.back.km} km</span></span>
             <strong>{duration(travel.back.minutes)}</strong>
           </div>
-          <div style={{ ...line, borderTop: '1px solid #E6DFF0', paddingTop: '8px', marginTop: '4px', fontSize: '14px', fontWeight: 700, color: '#4B1D8F' }}>
+          <div style={{ ...line, borderTop: '1px solid #EBE2D6', paddingTop: '8px', marginTop: '4px', fontSize: '14px', fontWeight: 700, color: '#431858' }}>
             <span>{duration(travel.totalMinutes)} × ${travel.rate}/hr</span>
             <span>${travel.fee.toFixed(0)}</span>
           </div>
@@ -74,14 +74,14 @@ export default function TravelFeePanel({ orderId, initial, initialStart, jobHour
       )}
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '12px', flexWrap: 'wrap' }}>
-        <label style={{ fontSize: '12px', color: '#5F5870', display: 'flex', alignItems: 'center', gap: '6px' }}>
+        <label style={{ fontSize: '12px', color: '#655560', display: 'flex', alignItems: 'center', gap: '6px' }}>
           Start
           <input type="time" value={start} onChange={e => onStart(e.target.value)}
-            style={{ padding: '6px 8px', border: '1.5px solid #E6DFF0', borderRadius: '8px', fontSize: '13px' }} />
+            style={{ padding: '6px 8px', border: '1.5px solid #EBE2D6', borderRadius: '8px', fontSize: '13px' }} />
         </label>
-        <span style={{ fontSize: '12px', color: '#5F5870' }}>· {jobHours} h of work</span>
+        <span style={{ fontSize: '12px', color: '#655560' }}>· {jobHours} h of work</span>
         <button type="button" onClick={onRecalc} disabled={busy}
-          style={{ marginLeft: 'auto', padding: '7px 12px', background: '#4B1D8F', color: 'white', border: 'none', borderRadius: '8px', fontSize: '12px', fontWeight: 700, cursor: busy ? 'wait' : 'pointer' }}>
+          style={{ marginLeft: 'auto', padding: '7px 12px', background: '#431858', color: 'white', border: 'none', borderRadius: '8px', fontSize: '12px', fontWeight: 700, cursor: busy ? 'wait' : 'pointer' }}>
           {busy ? 'Calculating…' : 'Recalculate'}
         </button>
       </div>

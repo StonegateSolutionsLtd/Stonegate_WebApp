@@ -59,15 +59,15 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
   return (
     <div style={{ padding: '24px 20px', maxWidth: '1200px', margin: '0 auto' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', marginBottom: '10px' }}>
-        <h1 style={{ color: '#4B1D8F', fontSize: '20px', fontWeight: 700, margin: 0 }}>Calendar</h1>
+        <h1 style={{ color: '#431858', fontSize: '20px', fontWeight: 700, margin: 0 }}>Calendar</h1>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
           <CalendarMonthNav year={year} monthIndex={monthIndex} label={monthLabel} />
           <AddCalendarJobButton defaultDate={todayStr} />
         </div>
       </div>
 
-      <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', marginBottom: '16px', fontSize: '12px', color: '#5F5870' }}>
-        <span style={{ display: 'flex', alignItems: 'center', gap: '5px' }}><span style={{ width: '10px', height: '10px', borderRadius: '3px', background: '#EEE7FA', display: 'inline-block' }} /> Moving</span>
+      <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', marginBottom: '16px', fontSize: '12px', color: '#655560' }}>
+        <span style={{ display: 'flex', alignItems: 'center', gap: '5px' }}><span style={{ width: '10px', height: '10px', borderRadius: '3px', background: '#EDE0C6', display: 'inline-block' }} /> Moving</span>
         <span style={{ display: 'flex', alignItems: 'center', gap: '5px' }}><span style={{ width: '10px', height: '10px', borderRadius: '3px', background: '#FDE4C8', display: 'inline-block' }} /> Junk Removal</span>
         <span style={{ display: 'flex', alignItems: 'center', gap: '5px' }}><span style={{ width: '10px', height: '10px', borderRadius: '3px', border: '3px solid #0F766E', display: 'inline-block' }} /> Subcontracting job</span>
         <span>Click a day to add a job · click a job to edit it</span>

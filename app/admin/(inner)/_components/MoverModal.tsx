@@ -111,12 +111,12 @@ export default function MoverModal({ open, mover, rateHistory = [], weekStart, o
   }
 
   const inp: React.CSSProperties = {
-    width: '100%', padding: '9px 12px', border: '1.5px solid #E6DFF0',
+    width: '100%', padding: '9px 12px', border: '1.5px solid #EBE2D6',
     borderRadius: '8px', fontSize: '14px', outline: 'none', boxSizing: 'border-box',
     background: 'white',
   }
   const lbl: React.CSSProperties = {
-    display: 'block', fontSize: '12px', fontWeight: 600, color: '#5F5870', marginBottom: '4px',
+    display: 'block', fontSize: '12px', fontWeight: 600, color: '#655560', marginBottom: '4px',
   }
   const row: React.CSSProperties = { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }
 
@@ -126,7 +126,7 @@ export default function MoverModal({ open, mover, rateHistory = [], weekStart, o
       onClick={e => e.target === e.currentTarget && onClose()}
     >
       <div style={{ background: 'white', borderRadius: '16px', width: '100%', maxWidth: '480px', overflow: 'hidden', boxShadow: '0 20px 60px rgba(0,0,0,0.2)' }}>
-        <div style={{ background: '#4B1D8F', padding: '16px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ background: '#431858', padding: '16px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span style={{ color: 'white', fontWeight: 700, fontSize: '15px' }}>{mover ? 'Edit Mover' : 'Add Mover'}</span>
           <button onClick={onClose} style={{ background: 'transparent', border: 'none', color: 'rgba(255,255,255,0.7)', fontSize: '20px', cursor: 'pointer', lineHeight: 1 }}>×</button>
         </div>
@@ -149,10 +149,10 @@ export default function MoverModal({ open, mover, rateHistory = [], weekStart, o
           </div>
 
           {rateChanged && (
-            <div style={{ marginBottom: '16px', padding: '12px', background: '#F6F2FC', border: '1px solid #E6DFF0', borderRadius: '8px' }}>
+            <div style={{ marginBottom: '16px', padding: '12px', background: '#F7EFDD', border: '1px solid #EBE2D6', borderRadius: '8px' }}>
               <label style={lbl}>New rate applies from the week of</label>
               <input style={inp} type="date" value={rateFrom} onChange={e => e.target.value && setRateFrom(mondayOf(e.target.value))} />
-              <p style={{ fontSize: '12px', color: '#5F5870', margin: '6px 0 0' }}>
+              <p style={{ fontSize: '12px', color: '#655560', margin: '6px 0 0' }}>
                 ${Number(form.hourlyRate).toFixed(2)}/hr from Monday, {weekLabel(rateFrom)}. Hours worked before that week keep the rate they were paid at.
               </p>
             </div>
@@ -161,20 +161,20 @@ export default function MoverModal({ open, mover, rateHistory = [], weekStart, o
           {mover && history.length > 0 && (
             <div style={{ marginBottom: '16px' }}>
               <label style={lbl}>Rate history</label>
-              <div style={{ border: '1px solid #EEE7FA', borderRadius: '8px', overflow: 'hidden' }}>
+              <div style={{ border: '1px solid #EDE0C6', borderRadius: '8px', overflow: 'hidden' }}>
                 {[...history].reverse().map(h => (
-                  <div key={h.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '7px 10px', fontSize: '12.5px', borderBottom: '1px solid #F6F2FC' }}>
-                    <span style={{ color: '#5F5870' }}>{h.effective_from === FIRST_RATE_DATE ? 'From the start' : `From week of ${weekLabel(h.effective_from)}`}</span>
+                  <div key={h.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '7px 10px', fontSize: '12.5px', borderBottom: '1px solid #F7EFDD' }}>
+                    <span style={{ color: '#655560' }}>{h.effective_from === FIRST_RATE_DATE ? 'From the start' : `From week of ${weekLabel(h.effective_from)}`}</span>
                     <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <strong style={{ color: '#1E1530' }}>${h.hourly_rate.toFixed(2)}/hr</strong>
+                      <strong style={{ color: '#2A1023' }}>${h.hourly_rate.toFixed(2)}/hr</strong>
                       {history.length > 1 && (
-                        <button type="button" onClick={() => removeRate(h)} title="Remove this rate" style={{ background: 'transparent', border: 'none', color: '#8A82A0', fontSize: '15px', cursor: 'pointer', lineHeight: 1 }}>×</button>
+                        <button type="button" onClick={() => removeRate(h)} title="Remove this rate" style={{ background: 'transparent', border: 'none', color: '#958690', fontSize: '15px', cursor: 'pointer', lineHeight: 1 }}>×</button>
                       )}
                     </span>
                   </div>
                 ))}
               </div>
-              <p style={{ fontSize: '11.5px', color: '#8A82A0', margin: '6px 0 0' }}>To fix an earlier week, view that week and change the rate there.</p>
+              <p style={{ fontSize: '11.5px', color: '#958690', margin: '6px 0 0' }}>To fix an earlier week, view that week and change the rate there.</p>
             </div>
           )}
 
@@ -184,7 +184,7 @@ export default function MoverModal({ open, mover, rateHistory = [], weekStart, o
               {[true, false].map(v => (
                 <button key={String(v)} type="button"
                   onClick={() => set('active', v)}
-                  style={{ flex: 1, padding: '8px', border: '1.5px solid', borderColor: form.active === v ? '#4B1D8F' : '#E6DFF0', borderRadius: '8px', background: form.active === v ? '#4B1D8F' : 'white', color: form.active === v ? 'white' : '#5F5870', fontSize: '13px', cursor: 'pointer', fontWeight: 500 }}
+                  style={{ flex: 1, padding: '8px', border: '1.5px solid', borderColor: form.active === v ? '#431858' : '#EBE2D6', borderRadius: '8px', background: form.active === v ? '#431858' : 'white', color: form.active === v ? 'white' : '#655560', fontSize: '13px', cursor: 'pointer', fontWeight: 500 }}
                 >{v ? 'Active' : 'Inactive'}</button>
               ))}
             </div>
@@ -199,12 +199,12 @@ export default function MoverModal({ open, mover, rateHistory = [], weekStart, o
 
           <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end' }}>
             <button type="button" onClick={onClose}
-              style={{ padding: '10px 20px', border: '1.5px solid #E6DFF0', borderRadius: '8px', background: 'white', color: '#5F5870', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}
+              style={{ padding: '10px 20px', border: '1.5px solid #EBE2D6', borderRadius: '8px', background: 'white', color: '#655560', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}
             >
               Cancel
             </button>
             <button type="submit" disabled={saving}
-              style={{ padding: '10px 24px', background: saving ? '#8A82A0' : '#4B1D8F', color: 'white', border: 'none', borderRadius: '8px', fontSize: '13px', fontWeight: 700, cursor: saving ? 'not-allowed' : 'pointer' }}
+              style={{ padding: '10px 24px', background: saving ? '#958690' : '#431858', color: 'white', border: 'none', borderRadius: '8px', fontSize: '13px', fontWeight: 700, cursor: saving ? 'not-allowed' : 'pointer' }}
             >
               {saving ? 'Saving…' : mover ? 'Save Changes' : 'Add Mover'}
             </button>

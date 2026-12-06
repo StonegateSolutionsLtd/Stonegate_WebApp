@@ -4,16 +4,16 @@
  * Pages share these pieces, not their layouts.
  */
 
-export const PURPLE = '#4B1D8F'
-export const PURPLE_DEEP = '#36146B'
-export const LAVENDER = '#EEE7FA'
-export const CARD = '#F6F2FC'
+export const PURPLE = '#431858'
+export const PURPLE_DEEP = '#270D36'
+export const LAVENDER = '#EDE0C6'
+export const CARD = '#F7EFDD'
 export const WHITE = '#FFFFFF'
-export const INK = '#1E1530'
-export const MUTED = '#5F5870'
-export const ORANGE = '#F26B21'
-export const ORANGE_DEEP = '#DD5A12'
-export const LINE = '#E6DFF0'
+export const INK = '#2A1023'
+export const MUTED = '#655560'
+export const ORANGE = '#D4B37F'
+export const ORANGE_DEEP = '#C5A26A'
+export const LINE = '#EBE2D6'
 /** Soft text on purple panels */
 export const ON_PURPLE = 'rgba(255,255,255,0.82)'
 
@@ -23,9 +23,9 @@ export const h2Size = 'text-[clamp(1.6rem,2.8vw,2.4rem)] leading-[1.1]'
 export const h2Small = 'text-[clamp(1.4rem,2.3vw,2rem)] leading-[1.12]'
 /** Buttons: .sg-btn (globals.css) gives the shape; these give size */
 export const btn = 'inline-flex items-center justify-center gap-2 whitespace-nowrap sg-btn min-h-[52px] px-7 text-[15px] sm:text-[16px] font-bold'
-export const btnPrimary = `${btn} hover:bg-[#36146B]`
-export const btnOutline = `${btn} border-2 border-[#4B1D8F] hover:bg-[#EEE7FA]`
-export const btnOrange = `${btn} hover:bg-[#DD5A12]`
+export const btnPrimary = `${btn} hover:bg-[#270D36]`
+export const btnOutline = `${btn} border-2 border-[#431858] hover:bg-[#EDE0C6]`
+export const btnOrange = `${btn} hover:bg-[#C5A26A]`
 
 /** A small plain label over a headline (no dots, no all-caps) */
 export function Kicker({ children, light = false, className = '' }: { children: React.ReactNode; light?: boolean; className?: string }) {
