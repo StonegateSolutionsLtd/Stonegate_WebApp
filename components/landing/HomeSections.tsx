@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import MascotCouch from '@/components/landing/MascotCouch'
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import GoogleLogo from '@/components/GoogleLogo'
@@ -63,7 +64,7 @@ function Crew() {
           <div className="relative order-2 md:order-1 mx-3 mb-12 md:m-0 rounded-[16px] md:rounded-none overflow-hidden aspect-[5/4] md:aspect-auto md:min-h-[360px]">
             <Image src="/junk/crew-4628-by-truck.jpg" alt="A Stonegate mover standing in front of the truck" fill sizes="(max-width: 768px) 100vw, 480px" className="object-cover object-[58%_30%] max-md:object-[62%_45%]" />
           </div>
-          <div className="order-1 md:order-2 px-6 sm:px-10 lg:px-12 pt-10 pb-7 md:pt-10 md:pb-16 self-center">
+          <div className="order-1 md:order-2 px-6 sm:px-10 lg:px-12 pt-10 pb-7 md:pt-10 md:pb-16 lg:pb-[136px] self-center">
             <h2 className={`${display} leading-[1.1]`} style={{ fontSize: 'clamp(1.6rem, 2.8vw, 2.4rem)' }}>
               We handle the heavy lifting.
             </h2>
@@ -75,8 +76,10 @@ function Crew() {
               <Link href="/about" className={`${pill} border-2 hover:bg-white`} style={{ borderColor: PURPLE, color: PURPLE }}>Meet the crew</Link>
             </div>
           </div>
+          {/* Desktop: the mascot stands on the sand wave in the card's lower-right corner (on phones he sits under the quote card instead) */}
+          <div className="hidden lg:block absolute right-6 xl:right-10 bottom-1 z-10"><MascotCouch className="relative h-[126px] justify-end" /></div>
           {/* A soft sand wave along the bottom of the card (under the text column on desktop) */}
-          <svg aria-hidden className="pointer-events-none absolute bottom-0 left-0 right-0 md:left-[42.5%] h-[44px] md:h-[56px] w-full md:w-auto" viewBox="0 0 400 56" preserveAspectRatio="none">
+          <svg aria-hidden className="pointer-events-none absolute bottom-0 left-0 md:left-auto right-0 h-[44px] md:h-[56px] w-full md:w-[57.5%]" viewBox="0 0 400 56" preserveAspectRatio="none">
             <defs>
               <linearGradient id="crew-wave" x1="0" x2="1" y1="0" y2="0">
                 <stop offset="0" stopColor="#E3CFAB" />
