@@ -95,15 +95,15 @@ export default function VerifyPage() {
   return (
     <PageCanvas backHref="/order" backLabel="← Edit order">
       <div className="max-w-xl mx-auto pt-4 text-center">
-        <h1 className="text-4xl font-black tracking-tight" style={{ color: '#1E1530' }}>
+        <h1 className="text-4xl font-black tracking-tight" style={{ color: '#2A1023' }}>
           Check your email
         </h1>
-        <p className="mt-3 text-base" style={{ color: '#8A82A0' }}>
+        <p className="mt-3 text-base" style={{ color: '#958690' }}>
           We sent a 6-digit code to{' '}
-          <span className="font-semibold" style={{ color: '#1E1530' }}>{email}</span>
+          <span className="font-semibold" style={{ color: '#2A1023' }}>{email}</span>
         </p>
 
-        <div className="mt-10 rounded-2xl p-10" style={{ backgroundColor: '#FFFFFF', boxShadow: '0 2px 32px rgba(0,0,0,0.08)', border: '1px solid #E6DFF0' }}>
+        <div className="mt-10 rounded-2xl p-10" style={{ backgroundColor: '#FFFFFF', boxShadow: '0 2px 32px rgba(0,0,0,0.08)', border: '1px solid #EBE2D6' }}>
           <div className="flex justify-center gap-3 mb-6" onPaste={handlePaste}>
             {digits.map((digit, i) => (
               <input
@@ -118,19 +118,19 @@ export default function VerifyPage() {
                 className="w-12 h-14 text-center text-2xl font-bold rounded-xl outline-none transition-all"
                 style={{
                   backgroundColor: '#FFFFFF',
-                  border: `2px solid ${digit ? '#3D1878' : '#DDD5EA'}`,
-                  color: '#1E1530',
+                  border: `2px solid ${digit ? '#351247' : '#E5DACB'}`,
+                  color: '#2A1023',
                 }}
               />
             ))}
           </div>
 
           {error && <p className="text-sm text-red-500 text-center mb-4">{error}</p>}
-          {resent && <p className="text-sm text-center mb-4" style={{ color: '#3D1878' }}>A new code has been sent.</p>}
+          {resent && <p className="text-sm text-center mb-4" style={{ color: '#351247' }}>A new code has been sent.</p>}
 
           <Button
             className="w-full font-bold rounded-xl py-6 border-0"
-            style={{ backgroundColor: '#3D1878', color: '#FFFFFF' }}
+            style={{ backgroundColor: '#351247', color: '#FFFFFF' }}
             onClick={handleVerify}
             disabled={verifying}
           >
@@ -142,7 +142,7 @@ export default function VerifyPage() {
               onClick={handleResend}
               disabled={resending}
               className="text-sm transition-colors"
-              style={{ color: '#8A82A0' }}
+              style={{ color: '#958690' }}
             >
               {resending ? 'Sending...' : "Didn't receive it? Resend code"}
             </button>

@@ -16,14 +16,14 @@ const STATUS_COLORS: Record<string, { bg: string; fg: string }> = {
 }
 
 const card: React.CSSProperties = { background: 'white', borderRadius: '12px', padding: '20px 22px', boxShadow: '0 2px 12px rgba(0,0,0,0.06)' }
-const heading: React.CSSProperties = { fontSize: '11px', fontWeight: 700, color: '#8A82A0', letterSpacing: '1px', margin: '0 0 12px' }
+const heading: React.CSSProperties = { fontSize: '11px', fontWeight: 700, color: '#958690', letterSpacing: '1px', margin: '0 0 12px' }
 const mapLink = (address: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div style={{ display: 'flex', gap: '12px', padding: '6px 0', fontSize: '13.5px', borderBottom: '1px solid #F6F2FC' }}>
-      <span style={{ color: '#8A82A0', width: '110px', flexShrink: 0 }}>{label}</span>
-      <span style={{ color: '#1E1530', fontWeight: 500, minWidth: 0, overflowWrap: 'anywhere' }}>{children}</span>
+    <div style={{ display: 'flex', gap: '12px', padding: '6px 0', fontSize: '13.5px', borderBottom: '1px solid #F7EFDD' }}>
+      <span style={{ color: '#958690', width: '110px', flexShrink: 0 }}>{label}</span>
+      <span style={{ color: '#2A1023', fontWeight: 500, minWidth: 0, overflowWrap: 'anywhere' }}>{children}</span>
     </div>
   )
 }
@@ -37,7 +37,7 @@ export default async function OrderDetailsPage({ params }: { params: Promise<{ o
 
   const year = new Date(order.created_at).getFullYear()
   const orderNum = `SG-${year}-${String(order.order_number ?? '-').padStart(4, '0')}`
-  const status = STATUS_COLORS[order.status] ?? { bg: '#F6F2FC', fg: '#5F5870' }
+  const status = STATUS_COLORS[order.status] ?? { bg: '#F7EFDD', fg: '#655560' }
   const durationMin = durationFor('moving', order.duration_minutes)
   const jobHours = order.estimated_hours ?? (order.duration_minutes ? order.duration_minutes / 60 : DEFAULT_JOB_HOURS)
   const leadSource = LEAD_SOURCES.find(s => s.value === order.lead_source)?.label
@@ -50,20 +50,20 @@ export default async function OrderDetailsPage({ params }: { params: Promise<{ o
         @media (max-width: 768px) { .od-grid { grid-template-columns: 1fr; } }
       `}</style>
 
-      <Link href="/admin/dashboard" style={{ color: '#5F5870', fontSize: '13px', textDecoration: 'none' }}>← Moving Orders</Link>
+      <Link href="/admin/dashboard" style={{ color: '#655560', fontSize: '13px', textDecoration: 'none' }}>← Moving Orders</Link>
 
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', margin: '10px 0 18px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-          <h1 style={{ color: '#4B1D8F', fontSize: '20px', fontWeight: 700, margin: 0 }}>{orderNum}</h1>
+          <h1 style={{ color: '#431858', fontSize: '20px', fontWeight: 700, margin: 0 }}>{orderNum}</h1>
           <span style={{ background: status.bg, color: status.fg, padding: '3px 10px', borderRadius: '20px', fontSize: '12px', fontWeight: 700, textTransform: 'capitalize' }}>{order.status}</span>
         </div>
         <div style={{ display: 'flex', gap: '8px' }}>
           {hasQuote && (
-            <Link href={`/admin/quote/${order.id}/print`} target="_blank" style={{ background: 'white', color: '#4B1D8F', padding: '8px 14px', borderRadius: '8px', fontSize: '13px', fontWeight: 600, textDecoration: 'none', border: '1.5px solid #4B1D8F' }}>
+            <Link href={`/admin/quote/${order.id}/print`} target="_blank" style={{ background: 'white', color: '#431858', padding: '8px 14px', borderRadius: '8px', fontSize: '13px', fontWeight: 600, textDecoration: 'none', border: '1.5px solid #431858' }}>
               View PDF
             </Link>
           )}
-          <Link href={`/admin/quote/${order.id}`} style={{ background: '#4B1D8F', color: 'white', padding: '8px 14px', borderRadius: '8px', fontSize: '13px', fontWeight: 600, textDecoration: 'none' }}>
+          <Link href={`/admin/quote/${order.id}`} style={{ background: '#431858', color: 'white', padding: '8px 14px', borderRadius: '8px', fontSize: '13px', fontWeight: 600, textDecoration: 'none' }}>
             {hasQuote ? 'Edit Quote' : 'Generate Quote'}
           </Link>
         </div>
@@ -74,8 +74,8 @@ export default async function OrderDetailsPage({ params }: { params: Promise<{ o
           <section style={card}>
             <h2 style={heading}>CUSTOMER</h2>
             <Row label="Name">{order.customer_name}</Row>
-            <Row label="Email"><a href={`mailto:${order.customer_email}`} style={{ color: '#4B1D8F' }}>{order.customer_email}</a></Row>
-            <Row label="Phone"><a href={`tel:${order.phone}`} style={{ color: '#4B1D8F' }}>{order.phone}</a></Row>
+            <Row label="Email"><a href={`mailto:${order.customer_email}`} style={{ color: '#431858' }}>{order.customer_email}</a></Row>
+            <Row label="Phone"><a href={`tel:${order.phone}`} style={{ color: '#431858' }}>{order.phone}</a></Row>
             {leadSource && <Row label="Found us via">{leadSource}</Row>}
             <Row label="Submitted">{new Date(order.created_at).toLocaleString('en-CA', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/Vancouver' })}</Row>
           </section>
@@ -85,12 +85,12 @@ export default async function OrderDetailsPage({ params }: { params: Promise<{ o
             <Row label="Move">{moveSummary(order.move_type, order.move_size, order.apartment_size)}</Row>
             <Row label="Date">{moveDateLabel(order.date_flexibility, order.moving_date, order.moving_time)}</Row>
             <Row label="Job length">{durationMin / 60} h (calendar)</Row>
-            <Row label="From"><a href={mapLink(order.pickup_address)} target="_blank" rel="noreferrer" style={{ color: '#4B1D8F' }}>{order.pickup_address}</a></Row>
+            <Row label="From"><a href={mapLink(order.pickup_address)} target="_blank" rel="noreferrer" style={{ color: '#431858' }}>{order.pickup_address}</a></Row>
             {!order.move_type && <Row label="Pickup floor">{`${order.pickup_floor}${order.pickup_has_elevator ? ', elevator' : ', no elevator'}`}</Row>}
-            <Row label="To"><a href={mapLink(order.dropoff_address)} target="_blank" rel="noreferrer" style={{ color: '#4B1D8F' }}>{order.dropoff_address}</a></Row>
+            <Row label="To"><a href={mapLink(order.dropoff_address)} target="_blank" rel="noreferrer" style={{ color: '#431858' }}>{order.dropoff_address}</a></Row>
             {!order.move_type && <Row label="Drop-off floor">{`${order.dropoff_floor}${order.dropoff_has_elevator ? ', elevator' : ', no elevator'}`}</Row>}
             {order.special_notes && (
-              <div style={{ marginTop: '12px', padding: '10px 12px', background: '#FAF8FD', borderRadius: '8px', fontSize: '13px', color: '#5F5870', whiteSpace: 'pre-wrap' }}>
+              <div style={{ marginTop: '12px', padding: '10px 12px', background: '#F7EFDD', borderRadius: '8px', fontSize: '13px', color: '#655560', whiteSpace: 'pre-wrap' }}>
                 <strong>Notes:</strong> {order.special_notes}
               </div>
             )}
@@ -109,7 +109,7 @@ export default async function OrderDetailsPage({ params }: { params: Promise<{ o
                 {order.quote_type === 'detailed' && <Row label="Type">Detailed quote</Row>}
               </>
             ) : (
-              <p style={{ fontSize: '13px', color: '#8A82A0', margin: 0 }}>No quote yet.</p>
+              <p style={{ fontSize: '13px', color: '#958690', margin: 0 }}>No quote yet.</p>
             )}
           </section>
 

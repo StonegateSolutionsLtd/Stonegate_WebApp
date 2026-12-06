@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Montserrat, Raleway } from "next/font/google";
+import { Bodoni_Moda, Raleway } from "next/font/google";
 import Script from "next/script";
 import { PhoneNumberProvider } from "@/components/PhoneNumber";
 import { GOOGLE_TAG_ID, PHONE_CONVERSION_SEND_TO, PHONE_CONVERSION_NUMBER } from "@/lib/googleAds";
@@ -14,8 +14,8 @@ const raleway = Raleway({
   weight: ["400", "500", "600", "700", "800"],
 });
 
-/** Headlines across the public site (h1/h2, and .font-display): the bold geometric sans of the homepage */
-const montserrat = Montserrat({
+/** Headlines across the public site (h1/h2, and .font-display): Bodoni Moda, a high-contrast fashion-magazine serif */
+const bodoni = Bodoni_Moda({
   subsets: ["latin"],
   variable: "--font-display",
   weight: ["600", "700", "800"],
@@ -54,7 +54,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${raleway.variable} ${montserrat.variable} h-full antialiased`}>
+    <html lang="en" className={`${raleway.variable} ${bodoni.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col font-[family-name:var(--font-raleway)]">
         <JsonLd graph={[businessLd, websiteLd]} />
         <PhoneNumberProvider>{children}</PhoneNumberProvider>

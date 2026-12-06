@@ -45,8 +45,8 @@ export default function DurationSelect({ orderId, current, apiPath }: Props) {
         title="How long this job blocks the schedule"
         style={{
           display: 'flex', alignItems: 'center', gap: '5px',
-          background: 'white', color: '#5F5870',
-          border: '1.5px solid #E6DFF0', borderRadius: '20px',
+          background: 'white', color: '#655560',
+          border: '1.5px solid #EBE2D6', borderRadius: '20px',
           padding: '3px 9px 3px 11px',
           fontSize: '12px', fontWeight: 600,
           cursor: saving ? 'not-allowed' : 'pointer',
@@ -55,7 +55,7 @@ export default function DurationSelect({ orderId, current, apiPath }: Props) {
       >
         ⏱ {formatDuration(duration)}
         <svg width="10" height="6" viewBox="0 0 10 6" fill="none">
-          <path d="M1 1l4 4 4-4" stroke="#5F5870" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M1 1l4 4 4-4" stroke="#655560" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
 
@@ -64,7 +64,7 @@ export default function DurationSelect({ orderId, current, apiPath }: Props) {
           position: 'absolute', top: 'calc(100% + 4px)', left: 0, zIndex: 50,
           background: 'white', borderRadius: '10px',
           boxShadow: '0 4px 20px rgba(0,0,0,0.12)',
-          border: '1px solid #E6DFF0', overflow: 'hidden', minWidth: '120px',
+          border: '1px solid #EBE2D6', overflow: 'hidden', minWidth: '120px',
           maxHeight: '220px', overflowY: 'auto',
         }}>
           {DURATION_OPTIONS_MIN.map(mins => (
@@ -73,9 +73,9 @@ export default function DurationSelect({ orderId, current, apiPath }: Props) {
               onClick={() => handleSelect(mins)}
               style={{
                 display: 'block', width: '100%', padding: '8px 12px',
-                background: mins === duration ? '#FAF8FD' : 'white',
+                background: mins === duration ? '#F7EFDD' : 'white',
                 border: 'none', cursor: 'pointer', textAlign: 'left',
-                fontSize: '13px', fontWeight: mins === duration ? 600 : 400, color: '#1E1530',
+                fontSize: '13px', fontWeight: mins === duration ? 600 : 400, color: '#2A1023',
               }}
             >
               {formatDuration(mins)}

@@ -22,18 +22,18 @@ export default function CalendarMonthNav({ year, monthIndex, label }: { year: nu
 
   const btn: React.CSSProperties = {
     width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center',
-    border: '1.5px solid #E6DFF0', borderRadius: '8px', background: 'white', color: '#4B1D8F',
+    border: '1.5px solid #EBE2D6', borderRadius: '8px', background: 'white', color: '#431858',
     fontSize: '15px', fontWeight: 700, cursor: 'pointer',
   }
 
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
       <button style={btn} onClick={() => go(shiftMonth(year, monthIndex, -1))} aria-label="Previous month">‹</button>
-      <span style={{ fontSize: '15px', fontWeight: 700, color: '#1E1530', minWidth: '150px', textAlign: 'center' }}>{label}</span>
+      <span style={{ fontSize: '15px', fontWeight: 700, color: '#2A1023', minWidth: '150px', textAlign: 'center' }}>{label}</span>
       <button style={btn} onClick={() => go(shiftMonth(year, monthIndex, 1))} aria-label="Next month">›</button>
       <button
         onClick={() => go(currentMonthValue)}
-        style={{ padding: '0 12px', height: '32px', border: '1.5px solid #E6DFF0', borderRadius: '8px', background: 'white', color: '#5F5870', fontSize: '12px', fontWeight: 600, cursor: 'pointer', marginLeft: '4px' }}
+        style={{ padding: '0 12px', height: '32px', border: '1.5px solid #EBE2D6', borderRadius: '8px', background: 'white', color: '#655560', fontSize: '12px', fontWeight: 600, cursor: 'pointer', marginLeft: '4px' }}
       >
         Today
       </button>

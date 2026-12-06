@@ -11,7 +11,7 @@ export default function AddCalendarJobButton({ defaultDate }: { defaultDate: str
     <>
       <button
         onClick={() => setOpen(true)}
-        style={{ background: '#4B1D8F', color: 'white', border: 'none', borderRadius: '8px', padding: '9px 16px', fontSize: '13px', fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap' }}
+        style={{ background: '#431858', color: 'white', border: 'none', borderRadius: '8px', padding: '9px 16px', fontSize: '13px', fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap' }}
       >
         + Add to Calendar
       </button>

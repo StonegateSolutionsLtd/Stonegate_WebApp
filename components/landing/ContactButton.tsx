@@ -28,7 +28,7 @@ export default function ContactButton({ label = 'Contact Us', className, style }
           <div className="absolute inset-0" style={{ backgroundColor: 'rgba(26, 23, 20, 0.55)' }} />
           <div
             className="relative rounded-2xl p-8 w-full max-w-sm shadow-xl"
-            style={{ backgroundColor: '#FFFFFF', border: '1px solid #E6DFF0' }}
+            style={{ backgroundColor: '#FFFFFF', border: '1px solid #EBE2D6' }}
             onClick={e => e.stopPropagation()}
           >
             <button
@@ -36,12 +36,12 @@ export default function ContactButton({ label = 'Contact Us', className, style }
               className="absolute top-4 right-4 cursor-pointer transition-opacity hover:opacity-60"
               style={{ background: 'none', border: 'none', padding: '4px' }}
             >
-              <X size={18} style={{ color: '#5F5870' }} />
+              <X size={18} style={{ color: '#655560' }} />
             </button>
-            <p className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: '#4B1D8F' }}>
+            <p className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: '#431858' }}>
               Get in touch
             </p>
-            <h2 className="text-2xl font-extrabold mb-8" style={{ color: '#1E1530' }}>
+            <h2 className="text-2xl font-extrabold mb-8" style={{ color: '#2A1023' }}>
               We&apos;re here to help
             </h2>
             <div className="flex flex-col gap-5">
@@ -49,24 +49,24 @@ export default function ContactButton({ label = 'Contact Us', className, style }
                 <a key={phone} href={`tel:${phone.replace(/\D/g, '')}`} className="flex items-center gap-3 group">
                   <span
                     className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0"
-                    style={{ backgroundColor: '#EEE7FA' }}
+                    style={{ backgroundColor: '#EDE0C6' }}
                   >
-                    <Phone size={15} style={{ color: '#4B1D8F' }} />
+                    <Phone size={15} style={{ color: '#431858' }} />
                   </span>
-                  <span className="font-semibold transition-opacity group-hover:opacity-60" style={{ color: '#1E1530' }}>
+                  <span className="font-semibold transition-opacity group-hover:opacity-60" style={{ color: '#2A1023' }}>
                     {phone}
                   </span>
                 </a>
               ))}
-              <div style={{ borderTop: '1px solid #E6DFF0', paddingTop: '16px', marginTop: '4px' }}>
+              <div style={{ borderTop: '1px solid #EBE2D6', paddingTop: '16px', marginTop: '4px' }}>
                 <a href={`mailto:${CONTACT_EMAIL}`} className="flex items-center gap-3 group">
                   <span
                     className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0"
-                    style={{ backgroundColor: '#EEE7FA' }}
+                    style={{ backgroundColor: '#EDE0C6' }}
                   >
-                    <Mail size={15} style={{ color: '#4B1D8F' }} />
+                    <Mail size={15} style={{ color: '#431858' }} />
                   </span>
-                  <span className="font-semibold transition-opacity group-hover:opacity-60" style={{ color: '#1E1530' }}>
+                  <span className="font-semibold transition-opacity group-hover:opacity-60" style={{ color: '#2A1023' }}>
                     {CONTACT_EMAIL}
                   </span>
                 </a>

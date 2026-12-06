@@ -43,7 +43,7 @@ export default function LocationsPage() {
                   <FadeIn delay={(i % 3) * 60} className="h-full">
                     <Link
                       href={cityHref(city)}
-                      className="group h-full flex items-start gap-4 rounded-[22px] p-5 sm:p-6 transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-[#EEE7FA]"
+                      className="group h-full flex items-start gap-4 rounded-[22px] p-5 sm:p-6 transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-[#EDE0C6]"
                       style={{ backgroundColor: CARD }}
                     >
                       <span className="shrink-0 w-11 h-11 rounded-full flex items-center justify-center bg-white">

@@ -5,11 +5,11 @@ import type { GuideBlock, GuideCredit } from '@/lib/guides'
 
 /** Editorial palette: warm off-white page, near-black text, green for small accents */
 export const PAPER = '#FFFFFF'
-export const TEXT = '#1E1530'
+export const TEXT = '#2A1023'
 export const SOFT = '#5E554D'
 export const FAINT = '#8A8077'
-export const RULE = '#E3DCEC'
-export const ACCENT = '#4B1D8F'
+export const RULE = '#E8DED1'
+export const ACCENT = '#431858'
 export const TINT = '#F3EEFB'
 
 /** Serif for reading; labels, captions, tables and UI stay in the site's sans */
@@ -19,7 +19,7 @@ export const bodyText = `${serif} text-[19px] sm:text-[20px] leading-[1.72]`
 
 const CALLOUT = {
   crew: { name: 'How Stonegate works', Icon: Truck, bg: TINT, fg: ACCENT },
-  tip: { name: 'Worth knowing', Icon: Lightbulb, bg: '#F6F2FC', fg: '#9A6631' },
+  tip: { name: 'Worth knowing', Icon: Lightbulb, bg: '#F7EFDD', fg: '#9A6631' },
   note: { name: 'Note', Icon: Info, bg: '#F3F0F8', fg: SOFT },
 }
 
@@ -53,14 +53,14 @@ export default function GuideBody({ blocks }: { blocks: GuideBlock[] }) {
           case 'list': {
             const Tag = b.ordered ? 'ol' : 'ul'
             return (
-              <Tag key={i} className={`${bodyText} flex flex-col gap-2.5 pl-6 ${b.ordered ? 'list-decimal' : 'list-disc'} marker:text-[#4B1D8F]`}>
+              <Tag key={i} className={`${bodyText} flex flex-col gap-2.5 pl-6 ${b.ordered ? 'list-decimal' : 'list-disc'} marker:text-[#431858]`}>
                 {b.items.map(item => <li key={item} className="pl-1.5"><LinkedText text={item} variant="article" /></li>)}
               </Tag>
             )
           }
           case 'checklist':
             return (
-              <ul key={i} className="flex flex-col rounded-[22px] px-5 sm:px-6 py-2" style={{ backgroundColor: '#F6F2FC' }}>
+              <ul key={i} className="flex flex-col rounded-[22px] px-5 sm:px-6 py-2" style={{ backgroundColor: '#F7EFDD' }}>
                 {b.items.map((item, n) => (
                   <li key={item} className={`flex gap-3.5 py-3.5 ${serif} text-[18px] leading-[1.6]`} style={n ? { borderTop: `1px solid ${RULE}` } : undefined}>
                     <span aria-hidden className="font-display shrink-0 w-6 text-[17px] leading-[1.6]" style={{ color: ACCENT }}>{n + 1}</span>
@@ -74,7 +74,7 @@ export default function GuideBody({ blocks }: { blocks: GuideBlock[] }) {
               <figure key={i} className="my-2">
                 <div className="overflow-x-auto rounded-[22px]" style={{ backgroundColor: '#FFFFFF', border: `1px solid ${RULE}` }}>
                   <table className="w-full min-w-[540px] text-left text-[14.5px] leading-snug">
-                    <thead style={{ backgroundColor: '#F6F2FC' }}>
+                    <thead style={{ backgroundColor: '#F7EFDD' }}>
                       <tr>{b.head.map(h => <th key={h} scope="col" className={`${label} px-4 py-3`} style={{ color: SOFT }}>{h}</th>)}</tr>
                     </thead>
                     <tbody>

@@ -15,7 +15,7 @@ const GOOGLE_PROFILE = BUSINESS_PROFILES[0]
 
 export const metadata: Metadata = {
   title: { absolute: 'Stonegate Moving Solutions Reviews | Google Reviews of Our Movers' },
-  description: 'Google reviews of Stonegate Moving Solutions, the Burnaby moving company rated 4.9 on Google by customers across Vancouver and Metro Vancouver.',
+  description: 'Google reviews of Stonegate Moving Solutions, the Burnaby moving company rated 4.8 on Google by customers across Vancouver and Metro Vancouver.',
   alternates: { canonical: 'https://www.stonegatemoving.com/reviews' },
 }
 
@@ -24,7 +24,7 @@ export default function ReviewsPage() {
     <div className="flex flex-col min-h-screen" style={{ backgroundColor: CREAM }}>
       {/* Each Google review, word for word, attached to the business defined in the root layout.
           Self-hosted reviews do not earn star snippets in Google, but search and AI crawlers read them. No aggregate rating:
-          the 4.9 average covers every Google review, not just the ones listed here. */}
+          the 4.8 average covers every Google review, not just the ones listed here. */}
       <JsonLd graph={[
         {
           '@type': 'WebPage',
@@ -76,12 +76,12 @@ export default function ReviewsPage() {
               href={GOOGLE_PROFILE}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex-1 min-w-0 flex flex-col rounded-[28px] p-5 sm:p-7 bg-white transition-shadow hover:shadow-[0_16px_40px_-20px_rgba(30,21,48,0.35)]"
-              style={{ backgroundColor: '#F6F2FC' }}
+              className="group flex-1 min-w-0 flex flex-col rounded-[28px] p-5 sm:p-7 bg-white transition-shadow hover:shadow-[0_16px_40px_-20px_rgba(42,16,35,0.35)]"
+              style={{ backgroundColor: '#F7EFDD' }}
             >
               <span className="flex items-center gap-3 mb-2">
                 <GoogleLogo size={28} />
-                <span className="text-5xl font-extrabold tracking-tight" style={{ color: INK }}>4.9</span>
+                <span className="text-5xl font-extrabold tracking-tight" style={{ color: INK }}>4.8</span>
               </span>
               <span className="flex items-center gap-0.5 mb-3" aria-label="5 out of 5 stars">
                 {Array.from({ length: 5 }, (_, j) => <Star key={j} size={18} fill="#FBBC04" style={{ color: '#FBBC04' }} aria-hidden />)}
@@ -113,7 +113,7 @@ export default function ReviewsPage() {
               <p className="text-[17px]" style={{ color: MUTED }}>Tell others how it went. Every review helps a small local crew.</p>
             </div>
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
-              <a href={GOOGLE_PROFILE} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 sg-btn min-h-[52px] px-6 font-bold whitespace-nowrap hover:bg-[#36146B]" style={{ backgroundColor: GREEN, color: CREAM }}>
+              <a href={GOOGLE_PROFILE} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 sg-btn min-h-[52px] px-6 font-bold whitespace-nowrap hover:bg-[#270D36]" style={{ backgroundColor: GREEN, color: CREAM }}>
                 <span className="flex items-center justify-center w-6 h-6 rounded-full bg-white"><GoogleLogo size={14} /></span> Leave a Google review
               </a>
               <Link href={MOVE_BOOK_HREF} className="inline-flex items-center gap-1.5 font-bold whitespace-nowrap hover:underline underline-offset-4" style={{ color: GREEN }}>
