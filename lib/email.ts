@@ -1,5 +1,8 @@
 ﻿import { Resend } from 'resend'
-import { moveDateLabel, moveSizeLabel, moveTypeLabel, type OrderFormData } from './types'
+import { moveDateLabel, moveDateShort, moveSizeLabel, moveSummary, moveTypeLabel, orderNumberLabel, type OrderFormData } from './types'
+import { CONTACT_EMAIL, CONTACT_PHONES } from './contact'
+import { SITE_URL } from './seo/site'
+import { FOLLOW_UP_EVERY_DAYS, FOLLOW_UP_INBOX } from './reminders'
 
 
 const EMAIL_FOOTER = `
@@ -149,5 +152,147 @@ export async function sendCustomerOrderConfirmation({ orderId, order }: OrderEma
     subject: 'Free estimate request received - Stonegate Moving Solutions',
     html,
 
+  })
+}
+
+// ---- Confirmed moves and reminders -------------------------------------------
+
+/** The `orders` columns the move and follow-up emails show */
+export interface MoveEmailOrder {
+  id: string
+  order_number: number | null
+  created_at: string
+  customer_name: string
+  customer_email: string
+  phone: string
+  move_type: string | null
+  move_size: string | null
+  apartment_size: string | null
+  date_flexibility: string | null
+  moving_date: string | null
+  moving_time: string | null
+  pickup_address: string
+  dropoff_address: string
+  estimated_price: number | string | null
+  follow_up_date?: string | null
+}
+
+function moveTable(order: MoveEmailOrder, title: string) {
+  return `
+      <table style="width: 100%; border-collapse: collapse; margin-top: 24px;">
+        ${section(title, true)}
+        ${row('Date', moveDateLabel(order.date_flexibility, order.moving_date, order.moving_time), true)}
+        ${row('Move', esc(moveSummary(order.move_type, order.move_size, order.apartment_size)))}
+        ${row('Pickup', esc(order.pickup_address))}
+        ${row('Drop-off', esc(order.dropoff_address))}
+      </table>`
+}
+
+function customerContactLine() {
+  return `<p style="color: #374151; margin-top: 24px;">
+        If anything changes or you have a question, call us at <strong>${CONTACT_PHONES[0]}</strong> or reply to this email.
+      </p>`
+}
+
+function reference(order: MoveEmailOrder) {
+  return `<p style="margin-top: 24px; padding: 12px 16px; background: #f3f4f6; border-radius: 6px; font-size: 13px; color: #6b7280;">
+        Booking reference: <strong>${orderNumberLabel(order.created_at, order.order_number)}</strong>
+      </p>`
+}
+
+/** To the customer, when the admin sets their order to Confirmed */
+export async function sendMoveConfirmation(order: MoveEmailOrder) {
+  const resend = new Resend(process.env.RESEND_API_KEY)
+  const html = `
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px;">
+      <h2 style="color: #1a1a1a; border-bottom: 2px solid #e5e7eb; padding-bottom: 12px;">
+        Your move is confirmed
+      </h2>
+      <p style="color: #374151; margin-top: 16px;">Hi ${esc(order.customer_name)},</p>
+      <p style="color: #374151;">Thank you for booking with Stonegate Moving Solutions. Your move is confirmed for the date below.</p>
+      ${moveTable(order, 'Your Move')}
+      ${customerContactLine()}
+      ${reference(order)}
+      ${EMAIL_FOOTER}
+    </div>
+  `
+  return resend.emails.send({
+    from: process.env.RESEND_FROM_EMAIL!,
+    to: order.customer_email,
+    replyTo: CONTACT_EMAIL,
+    subject: 'Your move is confirmed - Stonegate Moving Solutions',
+    html,
+  })
+}
+
+/** To the customer, at 9 AM the day before a confirmed move */
+export async function sendMoveReminder(order: MoveEmailOrder) {
+  const resend = new Resend(process.env.RESEND_API_KEY)
+  const html = `
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px;">
+      <h2 style="color: #1a1a1a; border-bottom: 2px solid #e5e7eb; padding-bottom: 12px;">
+        Your move is tomorrow
+      </h2>
+      <p style="color: #374151; margin-top: 16px;">Hi ${esc(order.customer_name)},</p>
+      <p style="color: #374151;">This is a reminder that your move with Stonegate Moving Solutions is tomorrow.</p>
+      ${moveTable(order, 'Your Move')}
+      ${customerContactLine()}
+      ${reference(order)}
+      ${EMAIL_FOOTER}
+    </div>
+  `
+  return resend.emails.send({
+    from: process.env.RESEND_FROM_EMAIL!,
+    to: order.customer_email,
+    replyTo: CONTACT_EMAIL,
+    subject: 'Reminder: your move is tomorrow - Stonegate Moving Solutions',
+    html,
+  })
+}
+
+function followUpCard(order: MoveEmailOrder, note: string) {
+  const link = `${SITE_URL}/admin/orders/${order.id}`
+  const price = order.estimated_price != null ? `$${Number(order.estimated_price).toFixed(2)}` : 'No quote yet'
+  return `
+      <div style="border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px 16px; margin-top: 12px;">
+        <div style="font-size: 16px; font-weight: 700; color: #111827;">${esc(order.customer_name)}
+          <span style="font-weight: 400; color: #6b7280; font-size: 13px;">&nbsp;${orderNumberLabel(order.created_at, order.order_number)}</span></div>
+        <div style="margin-top: 6px; font-size: 14px;">
+          <a href="tel:${esc(order.phone)}" style="color: #431858;">${esc(order.phone)}</a>
+          &nbsp;&nbsp;<a href="mailto:${esc(order.customer_email)}" style="color: #431858;">${esc(order.customer_email)}</a>
+        </div>
+        <div style="margin-top: 6px; font-size: 13px; color: #374151;">
+          ${esc(moveSummary(order.move_type, order.move_size, order.apartment_size))}, ${esc(moveDateShort(order.date_flexibility, order.moving_date))}. Quote: ${price}
+        </div>
+        <div style="margin-top: 6px; font-size: 13px; color: #6b7280;">${note}</div>
+        <a href="${link}" style="display: inline-block; margin-top: 10px; font-size: 13px; color: #431858; font-weight: 600;">Open in admin</a>
+      </div>`
+}
+
+/** To orders@: the leads to follow up today and the clients who moved recently */
+export async function sendFollowUpDigest({ leads, moved }: { leads: MoveEmailOrder[]; moved: MoveEmailOrder[] }) {
+  const resend = new Resend(process.env.RESEND_API_KEY)
+  const parts: string[] = []
+  if (leads.length) parts.push(`${leads.length} lead${leads.length === 1 ? '' : 's'} to follow up`)
+  if (moved.length) parts.push(`${moved.length} client${moved.length === 1 ? '' : 's'} to check in with after the move`)
+
+  const html = `
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px;">
+      <h2 style="color: #1a1a1a; border-bottom: 2px solid #e5e7eb; padding-bottom: 12px;">Follow-ups for today</h2>
+      ${leads.length ? `
+      <h3 style="color: #374151; font-size: 14px; text-transform: uppercase; margin: 20px 0 0;">Leads to follow up</h3>
+      <p style="color: #6b7280; font-size: 13px; margin: 4px 0 0;">These repeat every ${FOLLOW_UP_EVERY_DAYS} days until the order is confirmed, completed or cancelled.</p>
+      ${leads.map(o => followUpCard(o, `Follow-up since ${o.follow_up_date ?? 'today'}`)).join('')}` : ''}
+      ${moved.length ? `
+      <h3 style="color: #374151; font-size: 14px; text-transform: uppercase; margin: 28px 0 0;">Follow up after the move</h3>
+      ${moved.map(o => followUpCard(o, `Moved on ${o.moving_date}. Check in with the client.`)).join('')}` : ''}
+      ${EMAIL_FOOTER}
+    </div>
+  `
+  return resend.emails.send({
+    from: process.env.RESEND_FROM_EMAIL!,
+    to: FOLLOW_UP_INBOX,
+    subject: `Follow-ups: ${parts.join(', ')}`,
+    html,
   })
 }

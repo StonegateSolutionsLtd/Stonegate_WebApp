@@ -99,6 +99,11 @@ export function moveDateShort(flex: string | null | undefined, date: string | nu
   return `${flex === 'today' ? 'Today, ' : flex === 'this_week' ? 'Week of ' : ''}${date}`
 }
 
+/** "SG-2026-0012": the order number shown in the admin and on quotes */
+export function orderNumberLabel(createdAt: string, orderNumber: number | null | undefined): string {
+  return `SG-${new Date(createdAt).getFullYear()}-${String(orderNumber ?? '-').padStart(4, '0')}`
+}
+
 function longDate(dateStr: string) {
   return new Date(`${dateStr}T12:00:00`).toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })
 }

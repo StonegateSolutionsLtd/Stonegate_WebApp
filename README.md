@@ -349,6 +349,7 @@ The only write endpoint. Full sequence:
 | `RESEND_FROM_EMAIL` | `lib/email.ts` | No |
 | `OWNER_EMAIL` | `lib/email.ts` | No |
 | `NEXT_PUBLIC_APP_URL` | Register form redirect | Yes |
+| `CRON_SECRET` | `app/api/cron/reminders` (checks the scheduler's `Authorization: Bearer` header) | No |
 
 `NEXT_PUBLIC_` prefix means Next.js embeds the value into the browser JavaScript bundle. Variables without that prefix exist only on the server.
 
@@ -396,6 +397,38 @@ npm run dev
 3. API routes are bundled as serverless function packages
 4. `proxy.ts` is compiled as a Vercel Edge Function (runs at the network edge, closest to the user)
 5. On first request to an API route, Vercel spins up the serverless function, handles the request, keeps it warm for subsequent requests
+
+### Reminder emails
+
+`/api/cron/reminders` sends the follow-up digest to orders@stonegatemoving.com, the day-after-move reminder for completed orders,
+and each customer's reminder the day before a confirmed move (rules in `lib/reminders.ts`). All of them go out at 9 AM Vancouver time.
+Supabase pg_cron calls it at 16:05 and 17:05 UTC: pg_cron runs on UTC, and those two times cover 9 AM in both PDT and PST
+(the run that lands at 8 AM or 10 AM finds nothing new to send).
+
+1. Run `supabase/migrations/019_add_follow_ups_and_reminders.sql` in the Supabase SQL Editor.
+2. Make a long random secret (`openssl rand -hex 32`) and add it in Vercel as `CRON_SECRET` (Production), then redeploy.
+3. In the Supabase SQL Editor, store the secret in Vault and schedule the call (replace `<secret>`):
+
+```sql
+create extension if not exists pg_cron;
+create extension if not exists pg_net;
+select vault.create_secret('<secret>', 'reminders_cron_secret');
+
+select cron.schedule('stonegate-reminders', '5 16,17 * * *', $$
+  select net.http_post(
+    url := 'https://www.stonegatemoving.com/api/cron/reminders',
+    headers := jsonb_build_object(
+      'Content-Type', 'application/json',
+      'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'reminders_cron_secret')
+    ),
+    body := '{}'::jsonb,
+    timeout_milliseconds := 60000
+  );
+$$);
+```
+
+Check it: `curl -H "Authorization: Bearer <secret>" "https://www.stonegatemoving.com/api/cron/reminders?dry=1"` lists what is due without sending.
+Runs are logged in `cron.job_run_details` and the responses in `net._http_response`. To stop it: `select cron.unschedule('stonegate-reminders');`
 
 ---
 

@@ -5,6 +5,8 @@ import { LEAD_SOURCES, moveDateLabel, moveSummary } from '@/lib/types'
 import { durationFor } from '@/lib/scheduling'
 import { DEFAULT_JOB_HOURS } from '@/lib/travel-fee-info'
 import TravelFeePanel from '@/components/admin/TravelFeePanel'
+import FollowUpButton from '../../_components/FollowUpButton'
+import { localDate, moveReminderAt, nextFollowUpDate, TIME_ZONE } from '@/lib/reminders'
 
 export const dynamic = 'force-dynamic'
 
@@ -42,6 +44,11 @@ export default async function OrderDetailsPage({ params }: { params: Promise<{ o
   const jobHours = order.estimated_hours ?? (order.duration_minutes ? order.duration_minutes / 60 : DEFAULT_JOB_HOURS)
   const leadSource = LEAD_SOURCES.find(s => s.value === order.lead_source)?.label
   const hasQuote = order.estimated_price != null
+  const now = new Date()
+  const today = localDate(now)
+  const when = (iso: string) => new Date(iso).toLocaleString('en-CA', { timeZone: TIME_ZONE, dateStyle: 'medium', timeStyle: 'short' })
+  const nextFollowUp = nextFollowUpDate(order, now)
+  const reminderAt = moveReminderAt(order)
 
   return (
     <div style={{ padding: '24px 20px', maxWidth: '1100px', margin: '0 auto' }}>
@@ -110,6 +117,27 @@ export default async function OrderDetailsPage({ params }: { params: Promise<{ o
               </>
             ) : (
               <p style={{ fontSize: '13px', color: '#958690', margin: 0 }}>No quote yet.</p>
+            )}
+          </section>
+
+          <section style={card}>
+            <h2 style={heading}>FOLLOW-UP &amp; EMAILS</h2>
+            {order.status === 'pending' && (
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '4px 0 10px' }}>
+                <FollowUpButton orderId={order.id} current={order.follow_up_date ?? null} today={today} />
+                {nextFollowUp && <span style={{ fontSize: '12.5px', color: '#958690' }}>Next reminder to orders@: {nextFollowUp}</span>}
+              </div>
+            )}
+            {order.follow_up_last_sent_at && <Row label="Last follow-up">{when(order.follow_up_last_sent_at)}</Row>}
+            <Row label="Confirmation">{order.confirmation_sent_at ? `Emailed ${when(order.confirmation_sent_at)}` : 'Not sent (sent when the order is confirmed)'}</Row>
+            <Row label="Move reminder">
+              {order.move_reminder_sent_at ? `Emailed ${when(order.move_reminder_sent_at)}`
+                : !reminderAt ? 'No fixed move date'
+                : order.status === 'confirmed' ? `Scheduled ${when(reminderAt.toISOString())}`
+                : 'Sent once the order is confirmed'}
+            </Row>
+            {order.status === 'completed' && (
+              <Row label="After move">{order.post_move_follow_up_sent_at ? `Reminder sent ${when(order.post_move_follow_up_sent_at)}` : 'Reminder the day after the move'}</Row>
             )}
           </section>
 
