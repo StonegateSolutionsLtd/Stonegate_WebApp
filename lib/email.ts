@@ -190,7 +190,8 @@ function moveTable(order: MoveEmailOrder, title: string) {
 
 function customerContactLine() {
   return `<p style="color: #374151; margin-top: 24px;">
-        If anything changes or you have a question, call us at <strong>${CONTACT_PHONES[0]}</strong> or reply to this email.
+        If anything changes or you have a question, call or text us at <strong>${CONTACT_PHONES[0]}</strong>,
+        or email <a href="mailto:${CONTACT_EMAIL}" style="color: #431858;">${CONTACT_EMAIL}</a>.
       </p>`
 }
 
