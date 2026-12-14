@@ -8,8 +8,10 @@ import AddToCalendarButton from '../_components/AddToCalendarButton'
 import StatusFilter from '../_components/StatusFilter'
 import DurationSelect from '../_components/DurationSelect'
 import TravelFeeCell from '../_components/TravelFeeCell'
+import FollowUpButton from '../_components/FollowUpButton'
 import { moveDateShort, moveSummary } from '@/lib/types'
 import { durationFor } from '@/lib/scheduling'
+import { localDate } from '@/lib/reminders'
 
 export const dynamic = 'force-dynamic'
 
@@ -23,6 +25,7 @@ export default async function MovingOrdersPage({ searchParams }: { searchParams:
     supabase.from('calendar_jobs').select('order_id').not('order_id', 'is', null),
   ])
   const onCalendar = new Set((calendarLinks ?? []).map(c => c.order_id))
+  const today = localDate(new Date())
 
   return (
     <div className="mo-wrap" style={{ padding: '24px 20px', maxWidth: '1340px', margin: '0 auto' }}>
@@ -80,7 +83,10 @@ export default async function MovingOrdersPage({ searchParams }: { searchParams:
                     <DurationSelect orderId={order.id} current={durationFor('moving', order.duration_minutes)} apiPath="/api/admin/orders" />
                   </td>
                   <td style={{ padding: '14px 12px' }}>
-                    <StatusSelect orderId={order.id} current={order.status} apiPath="/api/admin/orders" />
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'flex-start' }}>
+                      <StatusSelect orderId={order.id} current={order.status} apiPath="/api/admin/orders" emailsOnConfirm={!order.confirmation_sent_at} />
+                      {order.status === 'pending' && <FollowUpButton orderId={order.id} current={order.follow_up_date ?? null} today={today} />}
+                    </div>
                   </td>
                   <td style={{ padding: '14px 12px' }}>
                     <TravelFeeCell orderId={order.id} estimate={order.travel_estimate ?? null} />
@@ -153,7 +159,8 @@ export default async function MovingOrdersPage({ searchParams }: { searchParams:
                 <span style={{ fontSize: '13px', fontWeight: 700, color: '#431858' }}>{orderNum}</span>
                 <div style={{ display: 'flex', gap: '6px', alignItems: 'center', flexWrap: 'wrap' }}>
                   <DurationSelect orderId={order.id} current={durationFor('moving', order.duration_minutes)} apiPath="/api/admin/orders" />
-                  <StatusSelect orderId={order.id} current={order.status} apiPath="/api/admin/orders" />
+                  <StatusSelect orderId={order.id} current={order.status} apiPath="/api/admin/orders" emailsOnConfirm={!order.confirmation_sent_at} />
+                  {order.status === 'pending' && <FollowUpButton orderId={order.id} current={order.follow_up_date ?? null} today={today} />}
                 </div>
               </div>
               <div style={{ marginBottom: '12px' }}>

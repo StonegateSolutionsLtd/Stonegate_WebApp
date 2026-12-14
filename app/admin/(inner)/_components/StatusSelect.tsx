@@ -16,9 +16,11 @@ interface Props {
   orderId: string
   current: string
   apiPath: string
+  /** Moving orders: choosing Confirmed emails the customer (only the first time) */
+  emailsOnConfirm?: boolean
 }
 
-export default function StatusSelect({ orderId, current, apiPath }: Props) {
+export default function StatusSelect({ orderId, current, apiPath, emailsOnConfirm = false }: Props) {
   const initial = STATUSES.includes(current as Status) ? (current as Status) : 'pending'
   const [status, setStatus] = useState<Status>(initial)
   const [open, setOpen] = useState(false)
@@ -91,7 +93,12 @@ export default function StatusSelect({ orderId, current, apiPath }: Props) {
               }}
             >
               <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: COLORS[s].color, flexShrink: 0 }} />
-              {s.charAt(0).toUpperCase() + s.slice(1)}
+              <span>
+                {s.charAt(0).toUpperCase() + s.slice(1)}
+                {s === 'confirmed' && emailsOnConfirm && s !== status && (
+                  <span style={{ display: 'block', fontSize: '11px', fontWeight: 400, color: '#958690' }}>Emails the customer</span>
+                )}
+              </span>
             </button>
           ))}
         </div>
