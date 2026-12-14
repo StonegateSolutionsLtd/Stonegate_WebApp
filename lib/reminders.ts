@@ -1,6 +1,7 @@
 /**
- * When follow-up reminders (to orders@) and move emails (to the customer) are due.
- * All dates and hours are Vancouver local time; /api/cron/reminders checks these rules every 10 minutes.
+ * When follow-up reminders (to orders@) and move reminders (to the customer) are due.
+ * All dates and hours are Vancouver local time. Every reminder goes out at 9 AM, so /api/cron/reminders
+ * only has to run once each morning (pg_cron calls it at 16:05 and 17:05 UTC, which covers 9 AM in both PST and PDT).
  */
 
 export const TIME_ZONE = 'America/Vancouver'
@@ -8,8 +9,8 @@ export const TIME_ZONE = 'America/Vancouver'
 export const FOLLOW_UP_EVERY_DAYS = 2
 /** Reminders to orders@ go out from this local hour on */
 export const OWNER_REMINDER_HOUR = 9
-/** A confirmed move with no start time gets its reminder at this hour the day before */
-export const NO_TIME_REMINDER_HOUR = 9
+/** The customer's move reminder goes out at this local hour the day before the move */
+export const MOVE_REMINDER_HOUR = 9
 /** A completed move whose day-after reminder was missed (e.g. marked completed late) still gets it within this many days */
 export const POST_MOVE_CATCH_UP_DAYS = 7
 /** Where follow-up reminders go */
@@ -102,30 +103,27 @@ export function postMoveFollowUpDue(order: ReminderOrder, now = new Date()): boo
 
 // ---- Move reminder (to the customer) ---------------------------------------
 
-/** When the move starts, or null when the order has no fixed day (estimate requests for "today", "this week" or "not sure") */
-export function moveStart(order: Pick<ReminderOrder, 'moving_date' | 'moving_time' | 'date_flexibility'>): { at: Date; hasTime: boolean } | null {
+/** The move day, or null when the order has no fixed day (estimate requests for "today", "this week" or "not sure") */
+export function moveDay(order: Pick<ReminderOrder, 'moving_date' | 'date_flexibility'>): string | null {
   if (!order.moving_date) return null
   if (order.date_flexibility && order.date_flexibility !== 'date') return null
-  return order.moving_time
-    ? { at: zonedTime(order.moving_date, order.moving_time), hasTime: true }
-    : { at: zonedTime(order.moving_date), hasTime: false }
+  return order.moving_date
 }
 
-/** When the customer's reminder goes out: 24 hours before the start, or the morning before when there is no start time */
+/** When the customer's reminder goes out: 9 AM the day before the move, whatever time the move starts */
 export function moveReminderAt(order: ReminderOrder): Date | null {
-  const start = moveStart(order)
-  if (!start || !order.moving_date) return null
-  if (start.hasTime) return new Date(start.at.getTime() - 24 * 60 * 60 * 1000)
-  return zonedTime(addDays(order.moving_date, -1), `${NO_TIME_REMINDER_HOUR}:00`)
+  const day = moveDay(order)
+  return day ? zonedTime(addDays(day, -1), `${MOVE_REMINDER_HOUR}:00`) : null
 }
 
 export function moveReminderDue(order: ReminderOrder, now = new Date()): boolean {
   if (order.status !== 'confirmed' || order.move_reminder_sent_at || !order.customer_email) return false
-  const start = moveStart(order)
+  const day = moveDay(order)
   const at = moveReminderAt(order)
-  if (!start || !at) return false
-  if (now < at || now >= start.at) return false
-  // Confirmed less than a day before the move: the confirmation email already went out inside the reminder window
+  if (!day || !at) return false
+  // Due from 9 AM the day before until the move day begins
+  if (now < at || now >= zonedTime(day)) return false
+  // Confirmed after 9 AM the day before: the confirmation email has only just gone out
   if (order.confirmation_sent_at && new Date(order.confirmation_sent_at) >= at) return false
   return true
 }

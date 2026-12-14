@@ -130,7 +130,7 @@ export default async function OrderDetailsPage({ params }: { params: Promise<{ o
             )}
             {order.follow_up_last_sent_at && <Row label="Last follow-up">{when(order.follow_up_last_sent_at)}</Row>}
             <Row label="Confirmation">{order.confirmation_sent_at ? `Emailed ${when(order.confirmation_sent_at)}` : 'Not sent (sent when the order is confirmed)'}</Row>
-            <Row label="24h reminder">
+            <Row label="Move reminder">
               {order.move_reminder_sent_at ? `Emailed ${when(order.move_reminder_sent_at)}`
                 : !reminderAt ? 'No fixed move date'
                 : order.status === 'confirmed' ? `Scheduled ${when(reminderAt.toISOString())}`

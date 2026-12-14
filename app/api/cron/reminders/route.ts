@@ -5,7 +5,8 @@ import { sendFollowUpDigest, sendMoveReminder, type MoveEmailOrder } from '@/lib
 import { addDays, followUpDue, localDate, moveReminderDue, POST_MOVE_CATCH_UP_DAYS, postMoveFollowUpDue, type ReminderOrder } from '@/lib/reminders'
 
 /**
- * Sends whatever reminders are due. Supabase pg_cron calls this every 10 minutes with
+ * Sends whatever reminders are due; all of them go out at 9 AM Vancouver time. Supabase pg_cron calls this
+ * at 16:05 and 17:05 UTC (9 AM in both PDT and PST; the run outside 9 AM finds nothing new) with
  * `Authorization: Bearer <CRON_SECRET>` (setup in README.md, "Reminder emails").
  * Each email is claimed in the database before it is sent, so overlapping runs never send one twice;
  * a failed send gives the claim back and the next run retries. `?dry=1` lists what is due without sending.

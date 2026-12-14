@@ -225,7 +225,7 @@ export async function sendMoveConfirmation(order: MoveEmailOrder) {
   })
 }
 
-/** To the customer, 24 hours before a confirmed move */
+/** To the customer, at 9 AM the day before a confirmed move */
 export async function sendMoveReminder(order: MoveEmailOrder) {
   const resend = new Resend(process.env.RESEND_API_KEY)
   const html = `

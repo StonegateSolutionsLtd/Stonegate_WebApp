@@ -139,7 +139,7 @@ export default async function FollowUpsPage() {
       </div>
 
       <h2 style={sectionTitle}>Upcoming confirmed moves ({upcoming.length})</h2>
-      <p style={sectionNote}>The customer is emailed when the move is confirmed, and again 24 hours before it starts.</p>
+      <p style={sectionNote}>The customer is emailed when the move is confirmed, and again at 9:00 AM the day before the move.</p>
       <div style={card}>
         {upcoming.length === 0 && <Empty>No confirmed moves coming up.</Empty>}
         {upcoming.map(order => {
@@ -149,12 +149,12 @@ export default async function FollowUpsPage() {
               <Customer order={order} />
               <Field name="MOVE">{moveDateLabel(order.date_flexibility, order.moving_date, order.moving_time)}</Field>
               <Field name="CONFIRMATION EMAIL">{order.confirmation_sent_at ? `Sent ${when(order.confirmation_sent_at)}` : 'Not sent'}</Field>
-              <Field name="24H REMINDER">
+              <Field name="MOVE REMINDER">
                 {order.move_reminder_sent_at ? `Sent ${when(order.move_reminder_sent_at)}`
                   : !reminderAt ? 'No fixed date'
-                  : order.confirmation_sent_at && new Date(order.confirmation_sent_at) >= reminderAt ? 'Skipped (confirmed within 24h)'
+                  : order.confirmation_sent_at && new Date(order.confirmation_sent_at) >= reminderAt ? 'Skipped (confirmed the day before)'
                   : reminderAt <= now ? 'Sending shortly'
-                  : `${when(reminderAt.toISOString())}${order.moving_time ? '' : ' (no start time)'}`}
+                  : when(reminderAt.toISOString())}
               </Field>
               <div className="fu-actions">
                 <StatusSelect orderId={order.id} current={order.status} apiPath="/api/admin/orders" />

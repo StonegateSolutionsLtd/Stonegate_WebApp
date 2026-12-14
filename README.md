@@ -401,7 +401,9 @@ npm run dev
 ### Reminder emails
 
 `/api/cron/reminders` sends the follow-up digest to orders@stonegatemoving.com, the day-after-move reminder for completed orders,
-and each customer's reminder 24 hours before a confirmed move (rules in `lib/reminders.ts`). Supabase pg_cron calls it every 10 minutes.
+and each customer's reminder the day before a confirmed move (rules in `lib/reminders.ts`). All of them go out at 9 AM Vancouver time.
+Supabase pg_cron calls it at 16:05 and 17:05 UTC: pg_cron runs on UTC, and those two times cover 9 AM in both PDT and PST
+(the run that lands at 8 AM or 10 AM finds nothing new to send).
 
 1. Run `supabase/migrations/019_add_follow_ups_and_reminders.sql` in the Supabase SQL Editor.
 2. Make a long random secret (`openssl rand -hex 32`) and add it in Vercel as `CRON_SECRET` (Production), then redeploy.
@@ -412,7 +414,7 @@ create extension if not exists pg_cron;
 create extension if not exists pg_net;
 select vault.create_secret('<secret>', 'reminders_cron_secret');
 
-select cron.schedule('stonegate-reminders', '*/10 * * * *', $$
+select cron.schedule('stonegate-reminders', '5 16,17 * * *', $$
   select net.http_post(
     url := 'https://www.stonegatemoving.com/api/cron/reminders',
     headers := jsonb_build_object(
