@@ -6,6 +6,8 @@ import { durationFor } from '@/lib/scheduling'
 import { DEFAULT_JOB_HOURS } from '@/lib/travel-fee-info'
 import TravelFeePanel from '@/components/admin/TravelFeePanel'
 import FollowUpButton from '../../_components/FollowUpButton'
+import EditOrderModal from '../../_components/EditOrderModal'
+import ResendConfirmationButton from '../../_components/ResendConfirmationButton'
 import { localDate, moveReminderAt, nextFollowUpDate, TIME_ZONE } from '@/lib/reminders'
 
 export const dynamic = 'force-dynamic'
@@ -49,6 +51,9 @@ export default async function OrderDetailsPage({ params }: { params: Promise<{ o
   const when = (iso: string) => new Date(iso).toLocaleString('en-CA', { timeZone: TIME_ZONE, dateStyle: 'medium', timeStyle: 'short' })
   const nextFollowUp = nextFollowUpDate(order, now)
   const reminderAt = moveReminderAt(order)
+  // The customer's confirmation shows details that were changed afterwards
+  const confirmationOutdated = !!order.confirmation_sent_at && !!order.details_changed_at
+    && new Date(order.details_changed_at) > new Date(order.confirmation_sent_at)
 
   return (
     <div style={{ padding: '24px 20px', maxWidth: '1100px', margin: '0 auto' }}>
@@ -64,7 +69,8 @@ export default async function OrderDetailsPage({ params }: { params: Promise<{ o
           <h1 style={{ color: '#431858', fontSize: '20px', fontWeight: 700, margin: 0 }}>{orderNum}</h1>
           <span style={{ background: status.bg, color: status.fg, padding: '3px 10px', borderRadius: '20px', fontSize: '12px', fontWeight: 700, textTransform: 'capitalize' }}>{order.status}</span>
         </div>
-        <div style={{ display: 'flex', gap: '8px' }}>
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+          <EditOrderModal order={order} />
           {hasQuote && (
             <Link href={`/admin/quote/${order.id}/print`} target="_blank" style={{ background: 'white', color: '#431858', padding: '8px 14px', borderRadius: '8px', fontSize: '13px', fontWeight: 600, textDecoration: 'none', border: '1.5px solid #431858' }}>
               View PDF
@@ -130,6 +136,16 @@ export default async function OrderDetailsPage({ params }: { params: Promise<{ o
             )}
             {order.follow_up_last_sent_at && <Row label="Last follow-up">{when(order.follow_up_last_sent_at)}</Row>}
             <Row label="Confirmation">{order.confirmation_sent_at ? `Emailed ${when(order.confirmation_sent_at)}` : 'Not sent (sent when the order is confirmed)'}</Row>
+            {order.status === 'confirmed' && order.customer_email && (
+              <div style={{ padding: '10px 0 6px' }}>
+                {confirmationOutdated && (
+                  <p style={{ margin: '0 0 10px', padding: '9px 12px', background: '#FDF1D6', color: '#8A5A00', borderRadius: '8px', fontSize: '12.5px', fontWeight: 600 }}>
+                    Details changed on {when(order.details_changed_at)}, after the confirmation was emailed. The customer still has the old details.
+                  </p>
+                )}
+                <ResendConfirmationButton orderId={order.id} customerEmail={order.customer_email} updated={confirmationOutdated} label={confirmationOutdated ? 'Send updated confirmation' : 'Resend confirmation'} />
+              </div>
+            )}
             <Row label="Move reminder">
               {order.move_reminder_sent_at ? `Emailed ${when(order.move_reminder_sent_at)}`
                 : !reminderAt ? 'No fixed move date'
