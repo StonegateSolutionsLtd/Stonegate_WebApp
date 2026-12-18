@@ -201,17 +201,22 @@ function reference(order: MoveEmailOrder) {
       </p>`
 }
 
-/** To the customer, when the admin sets their order to Confirmed */
-export async function sendMoveConfirmation(order: MoveEmailOrder) {
+/**
+ * To the customer, when the admin sets their order to Confirmed.
+ * `updated`: sent again from the admin after the move details changed, so it says the details were updated.
+ */
+export async function sendMoveConfirmation(order: MoveEmailOrder, { updated = false }: { updated?: boolean } = {}) {
   const resend = new Resend(process.env.RESEND_API_KEY)
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px;">
       <h2 style="color: #1a1a1a; border-bottom: 2px solid #e5e7eb; padding-bottom: 12px;">
-        Your move is confirmed
+        ${updated ? 'Your move details have been updated' : 'Your move is confirmed'}
       </h2>
       <p style="color: #374151; margin-top: 16px;">Hi ${esc(order.customer_name)},</p>
-      <p style="color: #374151;">Thank you for booking with Stonegate Moving Solutions. Your move is confirmed for the date below.</p>
-      ${moveTable(order, 'Your Move')}
+      <p style="color: #374151;">${updated
+        ? 'Your move with Stonegate Moving Solutions is confirmed with the updated details below. Please use these instead of the ones we sent earlier.'
+        : 'Thank you for booking with Stonegate Moving Solutions. Your move is confirmed for the date below.'}</p>
+      ${moveTable(order, updated ? 'Your Updated Move' : 'Your Move')}
       ${customerContactLine()}
       ${reference(order)}
       ${EMAIL_FOOTER}
@@ -221,7 +226,9 @@ export async function sendMoveConfirmation(order: MoveEmailOrder) {
     from: process.env.RESEND_FROM_EMAIL!,
     to: order.customer_email,
     replyTo: CONTACT_EMAIL,
-    subject: 'Your move is confirmed - Stonegate Moving Solutions',
+    subject: updated
+      ? 'Updated: your move details - Stonegate Moving Solutions'
+      : 'Your move is confirmed - Stonegate Moving Solutions',
     html,
   })
 }
