@@ -5,6 +5,7 @@ import StatusSelect from '../_components/StatusSelect'
 import DeleteButton from '../_components/DeleteButton'
 import AddMovingOrderModal from '../_components/AddMovingOrderModal'
 import AddToCalendarButton from '../_components/AddToCalendarButton'
+import CopyConfirmationButton from '../_components/CopyConfirmationButton'
 import StatusFilter from '../_components/StatusFilter'
 import DurationSelect from '../_components/DurationSelect'
 import TravelFeeCell from '../_components/TravelFeeCell'
@@ -133,6 +134,7 @@ export default async function MovingOrdersPage({ searchParams }: { searchParams:
                           }}
                         />
                       )}
+                      {order.status === 'confirmed' && <CopyConfirmationButton order={order} />}
                     </div>
                   </td>
                 </tr>
@@ -229,6 +231,9 @@ export default async function MovingOrdersPage({ searchParams }: { searchParams:
                       order_id: order.id,
                     }}
                   />
+                  <div style={{ marginTop: '8px' }}>
+                    <CopyConfirmationButton order={order} fullWidth />
+                  </div>
                 </div>
               )}
             </div>
