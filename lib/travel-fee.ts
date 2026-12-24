@@ -50,6 +50,25 @@ function addMinutes(date: string, time: string, minutes: number): string {
 }
 
 /**
+ * Minutes to drive from the depot to `address` so as to arrive at `arriveBy` ("HH:MM") on `date`, with the
+ * traffic expected then. The departure for the traffic prediction is settled in two passes.
+ * Returns null when Mapbox is not configured, the address cannot be found, or no route comes back.
+ */
+export async function driveFromDepot(address: string, date: string, arriveBy: string): Promise<number | null> {
+  if (!token() || !address.trim()) return null
+  const place = await geocode(address)
+  if (!place) return null
+  const day = futureDate(date)
+  let minutes = 30
+  for (let pass = 0; pass < 2; pass++) {
+    const leg = await drive(DEPOT.coords, place.coords, addMinutes(day, arriveBy.slice(0, 5), -minutes))
+    if (!leg) return null
+    minutes = leg.minutes
+  }
+  return minutes
+}
+
+/**
  * Out: depot → pickup, leaving at the start time (9am by default).
  * Back: drop-off → depot, leaving at the start time plus the job length.
  * Returns null when Mapbox is not configured, an address cannot be found, or no route comes back.

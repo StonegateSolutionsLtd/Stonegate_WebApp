@@ -184,6 +184,10 @@ export interface CalendarJob {
   is_subcontract: boolean
   company_name: string | null
   pickup_address: string | null
+  dropoff_address: string | null
+  customer_phone: string | null
+  /** When the crew must be at the truck, set by hand ("HH:MM:SS"); null = worked out from the drive time */
+  truck_time: string | null
   size: ApartmentSize | null
   customer_name: string | null
   notes: string | null
@@ -199,6 +203,8 @@ export interface Mover {
   id: string
   name: string
   phone: string | null
+  /** Where job assignment and reminder emails go; null = no emails */
+  email: string | null
   hourly_rate: number
   active: boolean
   notes: string | null

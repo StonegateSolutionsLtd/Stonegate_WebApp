@@ -1,11 +1,14 @@
 import { timingSafeEqual } from 'node:crypto'
 import { NextResponse, type NextRequest } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/server'
-import { sendFollowUpDigest, sendMoveReminder, type MoveEmailOrder } from '@/lib/email'
-import { addDays, followUpDue, localDate, moveReminderDue, POST_MOVE_CATCH_UP_DAYS, postMoveFollowUpDue, type ReminderOrder } from '@/lib/reminders'
+import { sendDispatchReminder, sendFollowUpDigest, sendMoveReminder, sendMoverJobEmail, type DispatchReminderJob, type MoveEmailOrder } from '@/lib/email'
+import { addDays, followUpDue, localDate, localHour, MOVE_REMINDER_HOUR, moveReminderDue, POST_MOVE_CATCH_UP_DAYS, postMoveFollowUpDue, zonedTime, type ReminderOrder } from '@/lib/reminders'
+import { loadDispatch, type Dispatch } from '@/lib/dispatch-server'
+import { dispatchIssues, dispatchText } from '@/lib/dispatch'
 
 /**
- * Sends whatever reminders are due; all of them go out at 9 AM Vancouver time. Supabase pg_cron calls this
+ * Sends whatever reminders are due; all of them go out at 9 AM Vancouver time. Besides the order emails, for each calendar
+ * job tomorrow: every mover on it gets a reminder email, and orders@ gets the crew messages to send in WhatsApp. Supabase pg_cron calls this
  * at 16:05 and 17:05 UTC (9 AM in both PDT and PST; the run outside 9 AM finds nothing new) with
  * `Authorization: Bearer <CRON_SECRET>` (setup in README.md, "Reminder emails").
  * Each email is claimed in the database before it is sent, so overlapping runs never send one twice;
@@ -59,12 +62,33 @@ async function run(request: NextRequest) {
   const dueMoved = ((completed.data ?? []) as unknown as Row[]).filter(o => postMoveFollowUpDue(o, now))
   const dueMoves = ((confirmed.data ?? []) as unknown as Row[]).filter(o => moveReminderDue(o, now))
 
+  // Calendar jobs tomorrow, from 9 AM today
+  let crewJobs: { id: string; dispatch_reminder_sent_at: string | null }[] = []
+  if (localHour(now) >= MOVE_REMINDER_HOUR) {
+    const { data, error } = await supabase.from('calendar_jobs').select('id, dispatch_reminder_sent_at').eq('event_date', addDays(today, 1))
+    if (error) console.error('Crew jobs query error:', error)
+    crewJobs = data ?? []
+  }
+  const dispatches: Dispatch[] = []
+  for (const j of crewJobs) {
+    const d = await loadDispatch(supabase, j.id).catch(e => { console.error(`Dispatch load failed for job ${j.id}:`, e); return null })
+    if (d) dispatches.push(d)
+  }
+  // Assigned after 9 AM the day before: the assignment email has only just gone out
+  const reminderFrom = zonedTime(today, `${MOVE_REMINDER_HOUR}:00`)
+  const dueCrew = dispatches.flatMap(d => d.movers
+    .filter(m => m.email && !m.reminderEmailSentAt && !(m.assignedEmailSentAt && new Date(m.assignedEmailSentAt) >= reminderFrom))
+    .map(m => ({ dispatch: d, mover: m })))
+  const dueDispatch = dispatches.filter(d => !crewJobs.find(j => j.id === d.job.id)?.dispatch_reminder_sent_at)
+
   if (dry) {
     return NextResponse.json({
       now: nowIso,
       followUps: dueLeads.map(o => o.id),
       afterMove: dueMoved.map(o => o.id),
       moveReminders: dueMoves.map(o => o.id),
+      crewReminders: dueCrew.map(c => `${c.mover.name} (job ${c.dispatch.job.id})`),
+      dispatchReminders: dueDispatch.map(d => d.job.id),
     })
   }
 
@@ -114,11 +138,55 @@ async function run(request: NextRequest) {
     }
   }
 
+  // ---- Reminders to movers on tomorrow's jobs ----
+  const crewReminded: string[] = []
+  for (const { dispatch, mover } of dueCrew) {
+    const { data } = await supabase.from('mover_assignments').update({ reminder_email_sent_at: nowIso })
+      .eq('id', mover.assignmentId).is('reminder_email_sent_at', null).select('id')
+    if (!data?.length) continue
+    const { error } = await sendMoverJobEmail({
+      to: mover.email!, name: mover.name, details: dispatch.details, isLead: mover.isLead, kind: 'reminder', today,
+    }).catch(e => ({ error: e }))
+    if (error) {
+      console.error(`Crew reminder failed for ${mover.name} on job ${dispatch.job.id}:`, error)
+      await supabase.from('mover_assignments').update({ reminder_email_sent_at: null }).eq('id', mover.assignmentId)
+    } else {
+      crewReminded.push(mover.assignmentId)
+    }
+  }
+
+  // ---- "Send the crew messages" to orders@ ----
+  const toDispatch: Dispatch[] = []
+  for (const d of dueDispatch) {
+    const { data } = await supabase.from('calendar_jobs').update({ dispatch_reminder_sent_at: nowIso })
+      .eq('id', d.job.id).is('dispatch_reminder_sent_at', null).select('id')
+    if (data?.length) toDispatch.push(d)
+  }
+  let dispatchSent = false
+  if (toDispatch.length) {
+    const jobs: DispatchReminderJob[] = toDispatch.map(d => ({
+      jobId: d.job.id,
+      details: d.details,
+      crewText: dispatchText(d.details, { today }),
+      issues: dispatchIssues(d.details),
+      noEmail: d.movers.filter(m => !m.email).map(m => m.name),
+    }))
+    const { error } = await sendDispatchReminder(jobs).catch(e => ({ error: e }))
+    if (error) {
+      console.error('Dispatch reminder failed:', error)
+      await Promise.all(toDispatch.map(d => supabase.from('calendar_jobs').update({ dispatch_reminder_sent_at: null }).eq('id', d.job.id)))
+    } else {
+      dispatchSent = true
+    }
+  }
+
   return NextResponse.json({
     now: nowIso,
     followUps: digestSent ? leads.length : 0,
     afterMove: digestSent ? moved.length : 0,
     moveReminders: reminded.length,
+    crewReminders: crewReminded.length,
+    dispatchReminders: dispatchSent ? toDispatch.length : 0,
   })
 }
 
