@@ -3,6 +3,7 @@ import { moveDateLabel, moveDateShort, moveSizeLabel, moveSummary, moveTypeLabel
 import { CONTACT_EMAIL, CONTACT_PHONES } from './contact'
 import { SITE_URL } from './seo/site'
 import { FOLLOW_UP_EVERY_DAYS, FOLLOW_UP_INBOX } from './reminders'
+import { dayLabel, dispatchText, jobWord, timeLabel, TRUCK_LOCATION, type DispatchDetails } from './dispatch'
 
 
 const EMAIL_FOOTER = `
@@ -301,6 +302,112 @@ export async function sendFollowUpDigest({ leads, moved }: { leads: MoveEmailOrd
     from: process.env.RESEND_FROM_EMAIL!,
     to: FOLLOW_UP_INBOX,
     subject: `Follow-ups: ${parts.join(', ')}`,
+    html,
+  })
+}
+
+// ---- Crew dispatch -------------------------------------------------------------
+
+function mapsLink(address: string) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`
+}
+
+function dispatchBlock(text: string) {
+  return `<div style="white-space: pre-wrap; font-size: 15px; line-height: 1.55; color: #111827; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; margin-top: 16px;">${esc(text)}</div>`
+}
+
+function directions(details: DispatchDetails) {
+  const stops = [
+    { label: 'Truck', address: TRUCK_LOCATION },
+    { label: details.jobType === 'junk_removal' ? 'Address' : 'Pickup', address: details.pickupAddress },
+    { label: 'Drop-off', address: details.dropoffAddress },
+  ].filter((s): s is { label: string; address: string } => !!s.address)
+  return `<p style="font-size: 13px; color: #6b7280; margin-top: 16px;">Open in Google Maps: ${stops
+    .map(s => `<a href="${mapsLink(s.address)}" style="color: #431858; font-weight: 600;">${s.label}</a>`)
+    .join(' &nbsp;|&nbsp; ')}</p>`
+}
+
+/**
+ * To a mover: `assigned` when they are put on a job (or made its lead), `reminder` at 9 AM the day before.
+ * Everyone gets the same crew message as the WhatsApp group.
+ */
+export async function sendMoverJobEmail({ to, name, details, isLead, kind, today }: {
+  to: string
+  name: string
+  details: DispatchDetails
+  isLead: boolean
+  kind: 'assigned' | 'reminder'
+  today: string
+}) {
+  const resend = new Resend(process.env.RESEND_API_KEY)
+  const word = jobWord(details.jobType)
+  const day = dayLabel(details.date)
+  const truck = details.truck ? `, be at the truck at ${timeLabel(details.truck.time)}` : ''
+  const heading = kind === 'reminder'
+    ? `Reminder: your ${word} is tomorrow`
+    : isLead ? `You're the team lead for a ${word} on ${day}` : `You're on a ${word} on ${day}`
+  const subject = kind === 'reminder'
+    ? `Reminder: ${word} tomorrow${truck}`
+    : `${isLead ? 'Team lead: ' : ''}${word.charAt(0).toUpperCase() + word.slice(1)} on ${day}${truck}`
+
+  const html = `
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px;">
+      <h2 style="color: #1a1a1a; border-bottom: 2px solid #e5e7eb; padding-bottom: 12px;">${esc(heading)}</h2>
+      <p style="color: #374151; margin-top: 16px;">Hi ${esc(name)},</p>
+      ${dispatchBlock(dispatchText(details, { today }))}
+      ${directions(details)}
+      <p style="color: #374151; margin-top: 20px;">If you can't make it, call or text ${CONTACT_PHONES[0]} as soon as possible.</p>
+      ${EMAIL_FOOTER}
+    </div>
+  `
+  return resend.emails.send({
+    from: process.env.RESEND_FROM_EMAIL!,
+    to,
+    replyTo: CONTACT_EMAIL,
+    subject,
+    html,
+  })
+}
+
+export interface DispatchReminderJob {
+  details: DispatchDetails
+  crewText: string
+  issues: string[]
+  /** Crew members with no email on file, so the WhatsApp message is their only notice */
+  noEmail: string[]
+  jobId: string
+}
+
+/** To orders@ at 9 AM the day before: send tomorrow's crew messages, with each one ready to copy */
+export async function sendDispatchReminder(jobs: DispatchReminderJob[]) {
+  const resend = new Resend(process.env.RESEND_API_KEY)
+  const cards = jobs.map(j => {
+    return `
+      <div style="border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px 16px; margin-top: 16px;">
+        <div style="font-size: 16px; font-weight: 700; color: #111827;">${esc(j.details.customerName || 'Job')}
+          <span style="font-weight: 400; color: #6b7280; font-size: 13px;">&nbsp;${esc(jobWord(j.details.jobType))}${j.details.startTime ? `, starts ${timeLabel(j.details.startTime)}` : ''}</span></div>
+        ${j.issues.length ? `<p style="margin: 10px 0 0; padding: 8px 12px; background: #fef2f2; color: #991b1b; border-radius: 6px; font-size: 13px;">Fix before sending: ${esc(j.issues.join('. '))}.</p>` : ''}
+        ${j.noEmail.length ? `<p style="margin: 10px 0 0; font-size: 13px; color: #6b7280;">No email on file for ${esc(j.noEmail.join(', '))}, so they only get the WhatsApp message.</p>` : ''}
+        ${dispatchBlock(j.crewText)}
+        <a href="${SITE_URL}/admin/calendar" style="display: inline-block; margin-top: 12px; font-size: 13px; color: #431858; font-weight: 600;">Open the calendar</a>
+      </div>`
+  }).join('')
+
+  const html = `
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px;">
+      <h2 style="color: #1a1a1a; border-bottom: 2px solid #e5e7eb; padding-bottom: 12px;">Send tomorrow's crew messages</h2>
+      <p style="color: #374151; margin-top: 16px;">
+        ${jobs.length === 1 ? 'There is 1 job' : `There are ${jobs.length} jobs`} tomorrow, ${esc(dayLabel(jobs[0].details.date))}.
+        Copy each message below into the crew's WhatsApp group. Movers with an email on file also got their reminder by email this morning.
+      </p>
+      ${cards}
+      ${EMAIL_FOOTER}
+    </div>
+  `
+  return resend.emails.send({
+    from: process.env.RESEND_FROM_EMAIL!,
+    to: FOLLOW_UP_INBOX,
+    subject: `Send the crew messages for tomorrow (${jobs.length} job${jobs.length === 1 ? '' : 's'})`,
     html,
   })
 }

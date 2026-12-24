@@ -6,7 +6,7 @@ import { moveDateLabel, moveSummary } from '@/lib/types'
 import type { DetailedQuoteInputs } from '@/lib/quote-pricing'
 import { useDetailedQuoteState } from '@/components/admin/useDetailedQuoteState'
 import { DetailedQuoteForm } from '@/components/admin/DetailedQuoteForm'
-import { DEFAULT_JOB_HOURS, type TravelEstimate } from '@/lib/travel-fee-info'
+import { DEFAULT_JOB_HOURS, isManualTravelFee, type TravelEstimate } from '@/lib/travel-fee-info'
 import TravelFeePanel from '@/components/admin/TravelFeePanel'
 
 interface Order {
@@ -73,8 +73,10 @@ export default function QuoteEditor({ order }: { order: Order }) {
 
   // Travel is charged only when ticked; otherwise the quote shows it as included
   const [travelEstimate, setTravelEstimate] = useState<TravelEstimate | null>(order.travel_estimate ?? null)
+  const [travelFee, setTravelFee] = useState<number | null>(order.travel_fee == null ? null : Number(order.travel_fee))
+  const travelManual = isManualTravelFee(travelFee, travelEstimate)
   const [includeTravel, setIncludeTravel] = useState(order.quote_travel_fee != null)
-  const travelCharge = includeTravel && travelEstimate ? travelEstimate.fee : 0
+  const travelCharge = includeTravel && travelFee != null ? travelFee : 0
   const total = Math.round((parsedRate * parsedHours + parsedFees + travelCharge) * 100) / 100
 
   async function handleSaveAndPrint() {
@@ -92,7 +94,7 @@ export default function QuoteEditor({ order }: { order: Order }) {
       const res = await fetch(`/api/admin/quote/${order.id}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ quote_type: 'standard', hourly_rate: r, estimated_hours: h, additional_fees: f, include_travel: includeTravel && !!travelEstimate }),
+        body: JSON.stringify({ quote_type: 'standard', hourly_rate: r, estimated_hours: h, additional_fees: f, include_travel: includeTravel && travelFee != null }),
       })
       if (res.ok) {
         router.refresh()
@@ -194,9 +196,11 @@ export default function QuoteEditor({ order }: { order: Order }) {
           <TravelFeePanel
             orderId={order.id}
             initial={order.travel_estimate}
+            initialFee={order.travel_fee}
             initialStart={order.moving_time}
             jobHours={jobHoursForTravel}
             onEstimate={setTravelEstimate}
+            onFee={setTravelFee}
           />
         </div>
 
@@ -280,19 +284,21 @@ export default function QuoteEditor({ order }: { order: Order }) {
                 </p>
               </div>
 
-              <label style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', marginBottom: '20px', padding: '12px', border: `1.5px solid ${includeTravel && travelEstimate ? '#431858' : '#EBE2D6'}`, borderRadius: '10px', cursor: travelEstimate ? 'pointer' : 'not-allowed', opacity: travelEstimate ? 1 : 0.6 }}>
+              <label style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', marginBottom: '20px', padding: '12px', border: `1.5px solid ${includeTravel && travelFee != null ? '#431858' : '#EBE2D6'}`, borderRadius: '10px', cursor: travelFee != null ? 'pointer' : 'not-allowed', opacity: travelFee != null ? 1 : 0.6 }}>
                 <input
                   type="checkbox"
-                  checked={includeTravel && !!travelEstimate}
-                  disabled={!travelEstimate}
+                  checked={includeTravel && travelFee != null}
+                  disabled={travelFee == null}
                   onChange={e => setIncludeTravel(e.target.checked)}
                   style={{ marginTop: '2px', accentColor: '#431858', width: '16px', height: '16px' }}
                 />
                 <span style={{ fontSize: '13px', color: '#2A1023', lineHeight: 1.4 }}>
                   <strong>Include travel fee</strong>
-                  {travelEstimate
-                    ? <> · ${travelEstimate.fee} <span style={{ color: '#958690' }}>({travelEstimate.totalMinutes} min drive × ${travelEstimate.rate}/hr)</span></>
-                    : <span style={{ color: '#958690' }}> · calculate it in the Travel fee panel first</span>}
+                  {travelFee == null
+                    ? <span style={{ color: '#958690' }}> · calculate or enter it in the Travel fee panel first</span>
+                    : travelManual || !travelEstimate
+                      ? <> · ${travelFee} <span style={{ color: '#958690' }}>(set by hand)</span></>
+                      : <> · ${travelFee} <span style={{ color: '#958690' }}>({travelEstimate.totalMinutes} min drive × ${travelEstimate.rate}/hr)</span></>}
                   <span style={{ display: 'block', fontSize: '12px', color: '#958690', marginTop: '2px' }}>
                     Unticked, the quote shows travel time as included.
                   </span>

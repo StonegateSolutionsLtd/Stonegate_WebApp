@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/server'
+import { sendAssignmentEmails } from '@/lib/dispatch-server'
 
 export async function GET(
   _request: NextRequest,
@@ -10,7 +11,7 @@ export async function GET(
 
   const { data, error } = await supabase
     .from('mover_assignments')
-    .select('mover_id')
+    .select('mover_id, is_lead')
     .eq('calendar_job_id', jobId)
 
   if (error) {
@@ -18,11 +19,15 @@ export async function GET(
     return NextResponse.json({ error: 'Failed to load assigned movers' }, { status: 500 })
   }
 
-  return NextResponse.json({ moverIds: (data ?? []).map(r => r.mover_id) })
+  return NextResponse.json({
+    moverIds: (data ?? []).map(r => r.mover_id),
+    leadMoverId: (data ?? []).find(r => r.is_lead)?.mover_id ?? null,
+  })
 }
 
-// Replaces the full set of movers assigned to a calendar job. Assignments that
-// remain in the new list keep their previously logged hours; removed movers lose theirs.
+// Replaces the full set of movers assigned to a calendar job, and its team lead (`lead_mover_id`, one of `mover_ids`).
+// Assignments that remain in the new list keep their previously logged hours; removed movers lose theirs.
+// Then each mover who has not been told about the job yet is emailed (see sendAssignmentEmails).
 export async function PUT(
   request: NextRequest,
   { params }: { params: Promise<{ jobId: string }> }
@@ -36,12 +41,13 @@ export async function PUT(
   }
 
   const moverIds = Array.isArray(body.mover_ids) ? body.mover_ids.filter((id): id is string => typeof id === 'string') : []
+  const leadId = typeof body.lead_mover_id === 'string' && moverIds.includes(body.lead_mover_id) ? body.lead_mover_id : null
 
   const supabase = createServiceClient()
 
   const { data: existing, error: fetchError } = await supabase
     .from('mover_assignments')
-    .select('id, mover_id')
+    .select('id, mover_id, is_lead')
     .eq('calendar_job_id', jobId)
 
   if (fetchError) {
@@ -73,5 +79,28 @@ export async function PUT(
     }
   }
 
-  return NextResponse.json({ ok: true })
+  // Team lead: clear the old one first, since a job can have only one. A new lead is emailed again, so they know they lead it.
+  const oldLead = (existing ?? []).find(r => r.is_lead && newMoverIds.has(r.mover_id))
+  if (oldLead?.mover_id !== (leadId ?? undefined)) {
+    if (oldLead) {
+      const { error } = await supabase.from('mover_assignments').update({ is_lead: false }).eq('id', oldLead.id)
+      if (error) console.error('Job lead clear error:', error)
+    }
+    if (leadId) {
+      const { error } = await supabase.from('mover_assignments')
+        .update({ is_lead: true, assigned_email_sent_at: null })
+        .eq('calendar_job_id', jobId).eq('mover_id', leadId)
+      if (error) {
+        console.error('Job lead set error:', error)
+        return NextResponse.json({ error: 'Failed to set the team lead' }, { status: 500 })
+      }
+    }
+  }
+
+  const emails = await sendAssignmentEmails(supabase, jobId).catch(e => {
+    console.error('Assignment emails failed:', e)
+    return { sent: [], failed: [] }
+  })
+
+  return NextResponse.json({ ok: true, emailed: emails.sent, emailFailed: emails.failed })
 }

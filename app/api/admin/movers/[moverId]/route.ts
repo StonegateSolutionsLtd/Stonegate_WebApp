@@ -3,6 +3,7 @@ import { createServiceClient } from '@/lib/supabase/server'
 import { mondayOf } from '@/lib/mover-rates'
 import { syncCurrentRate } from '@/lib/mover-rates-server'
 import { nowInBusinessZone } from '@/lib/scheduling'
+import { sendAssignmentEmails } from '@/lib/dispatch-server'
 
 export async function PATCH(
   request: NextRequest,
@@ -24,6 +25,13 @@ export async function PATCH(
     update.name = body.name.trim()
   }
   if (body.phone !== undefined) update.phone = body.phone || null
+  if (body.email !== undefined) {
+    const email = typeof body.email === 'string' ? body.email.trim() : ''
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return NextResponse.json({ error: 'Enter a valid email' }, { status: 400 })
+    }
+    update.email = email || null
+  }
   // A new rate applies from the Monday of rate_effective_from (default: this week); earlier weeks keep their rate
   let newRate: { rate: number; from: string } | null = null
   if (body.hourly_rate !== undefined) {
@@ -40,6 +48,12 @@ export async function PATCH(
   if (body.notes !== undefined) update.notes = body.notes || null
 
   const supabase = createServiceClient()
+  // An email added after the mover was assigned: they still get told about their upcoming jobs
+  let emailAdded = false
+  if (update.email) {
+    const { data: before } = await supabase.from('movers').select('email').eq('id', moverId).maybeSingle()
+    emailAdded = (before?.email ?? null) !== update.email
+  }
   if (Object.keys(update).length) {
     const { error } = await supabase.from('movers').update(update).eq('id', moverId)
     if (error) {
@@ -57,6 +71,18 @@ export async function PATCH(
       return NextResponse.json({ error: 'Failed to save the new rate' }, { status: 500 })
     }
     await syncCurrentRate(supabase, moverId)
+  }
+
+  if (emailAdded) {
+    const { data: pending, error } = await supabase.from('mover_assignments')
+      .select('calendar_job_id, calendar_jobs!inner(event_date)')
+      .eq('mover_id', moverId).is('assigned_email_sent_at', null)
+      .not('calendar_job_id', 'is', null)
+      .gte('calendar_jobs.event_date', nowInBusinessZone().date)
+    if (error) console.error('Upcoming jobs lookup error:', error)
+    for (const row of pending ?? []) {
+      await sendAssignmentEmails(supabase, row.calendar_job_id!).catch(e => console.error('Assignment emails failed:', e))
+    }
   }
 
   return NextResponse.json({ ok: true })

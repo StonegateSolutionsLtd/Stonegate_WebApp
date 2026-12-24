@@ -158,7 +158,7 @@ export default async function OrderDetailsPage({ params }: { params: Promise<{ o
           </section>
 
           <section style={{ ...card, paddingTop: '4px' }}>
-            <TravelFeePanel orderId={order.id} initial={order.travel_estimate ?? null} initialStart={order.moving_time} jobHours={jobHours} />
+            <TravelFeePanel orderId={order.id} initial={order.travel_estimate ?? null} initialFee={order.travel_fee ?? null} initialStart={order.moving_time} jobHours={jobHours} />
           </section>
         </div>
       </div>

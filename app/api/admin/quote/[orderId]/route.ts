@@ -53,15 +53,15 @@ export async function POST(
     return NextResponse.json({ error: 'Invalid additional fees' }, { status: 400 })
   }
 
-  // The travel fee is charged only when ticked, and always at the saved estimate's amount
-  let travel: { fee: number; minutes: number } | null = null
+  // The travel fee is charged only when ticked, at the order's travel fee (calculated, or set by hand)
+  let travel: { fee: number; minutes: number | null } | null = null
   if (body.include_travel === true) {
-    const { data: row } = await supabase.from('orders').select('travel_estimate').eq('id', orderId).single()
-    const estimate = row?.travel_estimate as { fee?: number; totalMinutes?: number } | null
-    if (typeof estimate?.fee !== 'number' || typeof estimate.totalMinutes !== 'number') {
-      return NextResponse.json({ error: 'Calculate the travel fee before including it' }, { status: 400 })
+    const { data: row } = await supabase.from('orders').select('travel_fee, travel_estimate').eq('id', orderId).single()
+    const estimate = row?.travel_estimate as { totalMinutes?: number } | null
+    if (row?.travel_fee == null) {
+      return NextResponse.json({ error: 'Calculate or enter the travel fee before including it' }, { status: 400 })
     }
-    travel = { fee: estimate.fee, minutes: estimate.totalMinutes }
+    travel = { fee: Number(row.travel_fee), minutes: typeof estimate?.totalMinutes === 'number' ? estimate.totalMinutes : null }
   }
 
   const estimated_price = Math.round((hourly_rate * estimated_hours + additional_fees + (travel?.fee ?? 0)) * 100) / 100

@@ -2,7 +2,9 @@
 import { useEffect, useState } from 'react'
 import type { CalendarJob, CalendarJobType, LeadSource, Mover } from '@/lib/types'
 import LeadSourcePicker from './LeadSourcePicker'
-import { DEFAULT_DURATION_MIN, DURATION_OPTIONS_MIN, UNSCHEDULED_JOB_BLOCK_MIN, formatDuration } from '@/lib/scheduling'
+import { DEFAULT_DURATION_MIN, DURATION_OPTIONS_MIN, UNSCHEDULED_JOB_BLOCK_MIN, formatDuration, nowInBusinessZone } from '@/lib/scheduling'
+import { TRUCK_PREP_MIN, timeLabel, type TruckTime } from '@/lib/dispatch'
+import CrewMessage, { type DispatchInfo } from './CrewMessage'
 
 const SIZES = [
   { value: '', label: 'Not set' },
@@ -35,6 +37,9 @@ interface FormState {
   isSubcontract: boolean
   companyName: string
   pickupAddress: string
+  dropoffAddress: string
+  customerPhone: string
+  truckTime: string
   size: string
   customerName: string
   notes: string
@@ -51,6 +56,9 @@ function emptyForm(defaultDate?: string): FormState {
     isSubcontract: false,
     companyName: '',
     pickupAddress: '',
+    dropoffAddress: '',
+    customerPhone: '',
+    truckTime: '',
     size: '',
     customerName: '',
     notes: '',
@@ -69,6 +77,9 @@ function formFromJob(job: CalendarJob): FormState {
     isSubcontract: job.is_subcontract,
     companyName: job.company_name ?? '',
     pickupAddress: job.pickup_address ?? '',
+    dropoffAddress: job.dropoff_address ?? '',
+    customerPhone: job.customer_phone ?? '',
+    truckTime: job.truck_time ? job.truck_time.slice(0, 5) : '',
     size: job.size ?? '',
     customerName: job.customer_name ?? '',
     notes: job.notes ?? '',
@@ -93,6 +104,9 @@ export default function CalendarJobModal({ open, job, defaultDate, onClose, onSa
   const [error, setError] = useState('')
   const [movers, setMovers] = useState<Mover[]>([])
   const [selectedMoverIds, setSelectedMoverIds] = useState<string[]>([])
+  const [leadMoverId, setLeadMoverId] = useState<string>('')
+  const [dispatch, setDispatch] = useState<DispatchInfo | null>(null)
+  const [dispatchError, setDispatchError] = useState('')
 
   useEffect(() => {
     if (!open) return
@@ -104,15 +118,65 @@ export default function CalendarJobModal({ open, job, defaultDate, onClose, onSa
     if (job) {
       fetch(`/api/admin/calendar/${job.id}/movers`)
         .then(res => res.json())
-        .then(data => setSelectedMoverIds(data.moverIds ?? []))
+        .then(data => {
+          setSelectedMoverIds(data.moverIds ?? [])
+          setLeadMoverId(data.leadMoverId ?? '')
+        })
         .catch(() => {})
     }
   }, [open, job])
 
+  // The crew message follows the form as it is edited, saved or not. Waits for typing to pause; a newer edit wins.
+  const previewKey = JSON.stringify([
+    job?.id, form.jobType, form.eventDate, form.eventTime, form.pickupAddress, form.dropoffAddress,
+    form.customerName, form.customerPhone, form.truckTime, form.size, form.notes, selectedMoverIds, leadMoverId,
+  ])
+  useEffect(() => {
+    if (!open || !form.eventDate) return
+    const controller = new AbortController()
+    const timer = setTimeout(() => {
+      fetch('/api/admin/dispatch-preview', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify({
+          job_id: job?.id ?? null,
+          job_type: form.jobType,
+          event_date: form.eventDate,
+          event_time: form.eventTime || null,
+          pickup_address: form.pickupAddress,
+          dropoff_address: form.jobType === 'moving' ? form.dropoffAddress : '',
+          customer_name: form.customerName,
+          customer_phone: form.customerPhone,
+          truck_time: form.truckTime || null,
+          size: form.jobType === 'moving' ? form.size : '',
+          notes: form.notes,
+          mover_ids: selectedMoverIds,
+          lead_mover_id: leadMoverId || null,
+        }),
+      })
+        .then(async res => {
+          const data = await res.json()
+          if (!res.ok) throw new Error(data.error)
+          setDispatch(data)
+          setDispatchError('')
+        })
+        .catch(e => {
+          if (controller.signal.aborted) return
+          setDispatchError(e instanceof Error && e.message ? e.message : 'Could not build the crew message')
+        })
+    }, 600)
+    return () => { clearTimeout(timer); controller.abort() }
+    // previewKey stands for every field the message uses
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, previewKey])
+
   if (!open) return null
 
   function toggleMover(id: string) {
-    setSelectedMoverIds(ids => ids.includes(id) ? ids.filter(m => m !== id) : [...ids, id])
+    const removing = selectedMoverIds.includes(id)
+    setSelectedMoverIds(ids => removing ? ids.filter(m => m !== id) : [...ids, id])
+    if (removing && leadMoverId === id) setLeadMoverId('')
   }
 
   function set<K extends keyof FormState>(field: K, value: FormState[K]) {
@@ -123,6 +187,11 @@ export default function CalendarJobModal({ open, job, defaultDate, onClose, onSa
     e.preventDefault()
     if (!form.eventDate) { setError('Select a date'); return }
     if (form.amountPaid && !(Number(form.amountPaid) >= 0)) { setError('Enter a valid amount paid'); return }
+    // Upcoming jobs need a lead, named in the crew message. Past jobs are only logged for payroll.
+    if (selectedMoverIds.length && !leadMoverId && form.eventDate >= nowInBusinessZone().date) {
+      setError('Choose the team lead')
+      return
+    }
     setSaving(true)
     setError('')
 
@@ -134,6 +203,9 @@ export default function CalendarJobModal({ open, job, defaultDate, onClose, onSa
       is_subcontract: form.isSubcontract,
       company_name: form.isSubcontract ? form.companyName : '',
       pickup_address: form.pickupAddress,
+      dropoff_address: form.jobType === 'moving' ? form.dropoffAddress : '',
+      customer_phone: form.customerPhone,
+      truck_time: form.truckTime || null,
       size: form.jobType === 'moving' ? form.size : '',
       customer_name: form.customerName,
       notes: form.notes,
@@ -162,16 +234,39 @@ export default function CalendarJobModal({ open, job, defaultDate, onClose, onSa
 
     const savedJobId = job ? job.id : (await res.json().catch(() => ({} as { jobId?: string }))).jobId
     if (savedJobId) {
-      await fetch(`/api/admin/calendar/${savedJobId}/movers`, {
+      const crewRes = await fetch(`/api/admin/calendar/${savedJobId}/movers`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ mover_ids: selectedMoverIds }),
-      }).catch(() => {})
+        body: JSON.stringify({ mover_ids: selectedMoverIds, lead_mover_id: leadMoverId || null }),
+      }).catch(() => null)
+      if (!crewRes?.ok) {
+        const data = await crewRes?.json().catch(() => ({})) ?? {}
+        crewProblem(`The job was saved, but not the movers: ${data.error || 'try again'}.`)
+        return
+      }
+      const crew = await crewRes.json().catch(() => ({})) as { emailFailed?: string[] }
+      if (crew.emailFailed?.length) {
+        crewProblem(`Saved, but the email to ${crew.emailFailed.join(', ')} could not be sent.`)
+        return
+      }
     }
 
     setSaving(false)
     onSaved()
     onClose()
+  }
+
+  // The job itself is saved. An edited job stays open so saving again retries; a new one closes, since saving it
+  // again would add it twice, and is retried by opening it from the calendar.
+  function crewProblem(message: string) {
+    setSaving(false)
+    onSaved()
+    if (job) {
+      setError(`${message} Save again to retry.`)
+    } else {
+      alert(`${message} Open the job from the calendar and save it to retry.`)
+      onClose()
+    }
   }
 
   async function handleDelete() {
@@ -273,6 +368,13 @@ export default function CalendarJobModal({ open, job, defaultDate, onClose, onSa
             <input style={inp} value={form.pickupAddress} onChange={e => set('pickupAddress', e.target.value)} placeholder="123 Main St, Vancouver" />
           </div>
 
+          {form.jobType === 'moving' && (
+            <div style={{ marginBottom: '16px' }}>
+              <label style={lbl}>Drop-off Address</label>
+              <input style={inp} value={form.dropoffAddress} onChange={e => set('dropoffAddress', e.target.value)} placeholder="456 Oak St, Burnaby" />
+            </div>
+          )}
+
           <div style={{ ...row, marginBottom: '16px' }}>
             {form.jobType === 'moving' && (
               <div>
@@ -286,6 +388,11 @@ export default function CalendarJobModal({ open, job, defaultDate, onClose, onSa
               <label style={lbl}>Customer Name</label>
               <input style={inp} value={form.customerName} onChange={e => set('customerName', e.target.value)} placeholder="Optional" />
             </div>
+          </div>
+
+          <div style={{ marginBottom: '16px' }}>
+            <label style={lbl}>Customer Phone</label>
+            <input style={inp} type="tel" value={form.customerPhone} onChange={e => set('customerPhone', e.target.value)} placeholder="Shown to the crew in their message" />
           </div>
 
           <div style={{ marginBottom: '16px' }}>
@@ -321,11 +428,36 @@ export default function CalendarJobModal({ open, job, defaultDate, onClose, onSa
                 })}
               </div>
             )}
+            {selectedMoverIds.length > 0 && (
+              <div style={{ marginTop: '10px' }}>
+                <label style={lbl}>Team Lead</label>
+                <select style={inp} value={leadMoverId} onChange={e => setLeadMoverId(e.target.value)}>
+                  <option value="">Choose the team lead</option>
+                  {movers.filter(m => selectedMoverIds.includes(m.id)).map(m => (
+                    <option key={m.id} value={m.id}>{m.name}</option>
+                  ))}
+                </select>
+                <p style={{ fontSize: '11.5px', color: '#958690', margin: '5px 0 0' }}>
+                  On saving, movers with an email get the crew message below, and a reminder at 9 AM the day before.
+                </p>
+              </div>
+            )}
           </div>
 
           <div style={{ marginBottom: '16px' }}>
+            <label style={lbl}>Truck Time</label>
+            <input style={inp} type="time" step={300} value={form.truckTime} onChange={e => set('truckTime', e.target.value)} />
+            <p style={{ fontSize: '11.5px', color: '#958690', margin: '5px 0 0' }}>{truckHint(form.truckTime, dispatch?.truck ?? null)}</p>
+          </div>
+
+          {form.eventDate && (
+            <CrewMessage info={dispatch} error={dispatchError} saved={!!job} />
+          )}
+
+          <div style={{ marginBottom: '16px' }}>
             <label style={lbl}>Notes</label>
-            <textarea style={{ ...inp, minHeight: '64px', resize: 'vertical' }} value={form.notes} onChange={e => set('notes', e.target.value)} placeholder="Anything worth remembering about this job..." />
+            <textarea style={{ ...inp, minHeight: '64px', resize: 'vertical' }} value={form.notes} onChange={e => set('notes', e.target.value)} placeholder="Stairs, heavy items, parking, anything the crew should know..." />
+            <p style={{ fontSize: '11.5px', color: '#958690', margin: '5px 0 0' }}>Goes to the movers in the crew message and emails.</p>
           </div>
 
           {error && <p style={{ color: '#ef4444', fontSize: '13px', marginBottom: '12px' }}>{error}</p>}
@@ -355,4 +487,11 @@ export default function CalendarJobModal({ open, job, defaultDate, onClose, onSa
       </div>
     </div>
   )
+}
+
+function truckHint(manual: string, saved: TruckTime | null): string {
+  const rule = `the drive from Ajay Parking to the pickup, plus ${TRUCK_PREP_MIN} min`
+  if (manual) return `Set by hand. Clear it to work it out from ${rule}.`
+  if (saved && !saved.manual) return `Worked out: ${timeLabel(saved.time)} (${saved.driveMinutes} min drive + ${TRUCK_PREP_MIN} min). Leave blank to keep it automatic.`
+  return `Leave blank to work it out from ${rule}, before the start time.`
 }

@@ -427,6 +427,11 @@ select cron.schedule('stonegate-reminders', '5 16,17 * * *', $$
 $$);
 ```
 
+The same run handles crew dispatch (migration `021_add_mover_dispatch.sql`, rules in `lib/dispatch.ts`): for each calendar job
+tomorrow, every assigned mover with an email gets a reminder, and orders@ gets "Send the crew messages" with each job's WhatsApp
+message ready to copy. Movers are also emailed as soon as they are assigned to an upcoming job (or made its team lead). The truck
+time is the drive from Ajay Parking to the pickup (Mapbox, `MAPBOX_SERVER_TOKEN`) plus 15 minutes before the start, unless set by hand on the job.
+
 Check it: `curl -H "Authorization: Bearer <secret>" "https://www.stonegatemoving.com/api/cron/reminders?dry=1"` lists what is due without sending.
 Runs are logged in `cron.job_run_details` and the responses in `net._http_response`. To stop it: `select cron.unschedule('stonegate-reminders');`
 

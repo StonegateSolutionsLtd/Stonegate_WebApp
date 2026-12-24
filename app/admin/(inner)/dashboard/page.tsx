@@ -5,6 +5,7 @@ import StatusSelect from '../_components/StatusSelect'
 import DeleteButton from '../_components/DeleteButton'
 import AddMovingOrderModal from '../_components/AddMovingOrderModal'
 import AddToCalendarButton from '../_components/AddToCalendarButton'
+import CopyConfirmationButton from '../_components/CopyConfirmationButton'
 import StatusFilter from '../_components/StatusFilter'
 import DurationSelect from '../_components/DurationSelect'
 import TravelFeeCell from '../_components/TravelFeeCell'
@@ -89,7 +90,7 @@ export default async function MovingOrdersPage({ searchParams }: { searchParams:
                     </div>
                   </td>
                   <td style={{ padding: '14px 12px' }}>
-                    <TravelFeeCell orderId={order.id} estimate={order.travel_estimate ?? null} />
+                    <TravelFeeCell orderId={order.id} estimate={order.travel_estimate ?? null} fee={order.travel_fee ?? null} />
                   </td>
                   <td style={{ padding: '14px 12px' }}>
                     {order.estimated_price != null ? (
@@ -122,6 +123,8 @@ export default async function MovingOrdersPage({ searchParams }: { searchParams:
                             event_date: order.moving_date,
                             event_time: order.moving_time,
                             pickup_address: order.pickup_address,
+                            dropoff_address: order.dropoff_address,
+                            customer_phone: order.phone,
                             size: order.apartment_size,
                             notes: order.move_type && !order.apartment_size ? sizeLabel : undefined,
                             customer_name: order.customer_name,
@@ -131,6 +134,7 @@ export default async function MovingOrdersPage({ searchParams }: { searchParams:
                           }}
                         />
                       )}
+                      {order.status === 'confirmed' && <CopyConfirmationButton order={order} />}
                     </div>
                   </td>
                 </tr>
@@ -191,7 +195,7 @@ export default async function MovingOrdersPage({ searchParams }: { searchParams:
                 </div>
                 <div>
                   <div style={{ fontSize: '10px', color: '#958690', fontWeight: 600, letterSpacing: '0.5px', marginBottom: '2px' }}>TRAVEL</div>
-                  <TravelFeeCell orderId={order.id} estimate={order.travel_estimate ?? null} />
+                  <TravelFeeCell orderId={order.id} estimate={order.travel_estimate ?? null} fee={order.travel_fee ?? null} />
                 </div>
               </div>
               <div style={{ display: 'flex', gap: '8px', borderTop: '1px solid #F7EFDD', paddingTop: '12px' }}>
@@ -217,6 +221,8 @@ export default async function MovingOrdersPage({ searchParams }: { searchParams:
                       event_date: order.moving_date,
                       event_time: order.moving_time,
                       pickup_address: order.pickup_address,
+                      dropoff_address: order.dropoff_address,
+                      customer_phone: order.phone,
                       size: order.apartment_size,
                       notes: order.move_type && !order.apartment_size ? sizeLabel : undefined,
                       customer_name: order.customer_name,
@@ -225,6 +231,9 @@ export default async function MovingOrdersPage({ searchParams }: { searchParams:
                       order_id: order.id,
                     }}
                   />
+                  <div style={{ marginTop: '8px' }}>
+                    <CopyConfirmationButton order={order} fullWidth />
+                  </div>
                 </div>
               )}
             </div>

@@ -6,19 +6,21 @@ import { mondayOf, rateOn, type MoverRate } from '@/lib/mover-rates'
 interface FormState {
   name: string
   phone: string
+  email: string
   hourlyRate: string
   active: boolean
   notes: string
 }
 
 function emptyForm(): FormState {
-  return { name: '', phone: '', hourlyRate: '', active: true, notes: '' }
+  return { name: '', phone: '', email: '', hourlyRate: '', active: true, notes: '' }
 }
 
 function formFromMover(mover: Mover, rate: number): FormState {
   return {
     name: mover.name,
     phone: mover.phone ?? '',
+    email: mover.email ?? '',
     hourlyRate: String(rate),
     active: mover.active,
     notes: mover.notes ?? '',
@@ -70,6 +72,7 @@ export default function MoverModal({ open, mover, rateHistory = [], weekStart, o
     const payload = {
       name: form.name.trim(),
       phone: form.phone || null,
+      email: form.email.trim() || null,
       // Editing: a rate is only sent when it changed, and applies from the chosen week onwards
       ...(!mover ? { hourly_rate: rate } : rateChanged ? { hourly_rate: rate, rate_effective_from: rateFrom } : {}),
       active: form.active,
@@ -146,6 +149,14 @@ export default function MoverModal({ open, mover, rateHistory = [], weekStart, o
               <label style={lbl}>{mover ? 'Hourly Rate (this week) *' : 'Hourly Rate *'}</label>
               <input style={inp} type="number" min="0" step="0.5" required value={form.hourlyRate} onChange={e => set('hourlyRate', e.target.value)} placeholder="25.00" />
             </div>
+          </div>
+
+          <div style={{ marginBottom: '16px' }}>
+            <label style={lbl}>Email</label>
+            <input style={inp} type="email" value={form.email} onChange={e => set('email', e.target.value)} placeholder="For job assignments and reminders" />
+            <p style={{ fontSize: '11.5px', color: '#958690', margin: '5px 0 0' }}>
+              Gets an email when assigned to a job and a reminder at 9 AM the day before. Added later, it also sends the jobs they are already on. Leave blank for no emails.
+            </p>
           </div>
 
           {rateChanged && (

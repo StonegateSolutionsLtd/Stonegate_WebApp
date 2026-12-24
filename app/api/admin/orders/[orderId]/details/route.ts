@@ -133,6 +133,8 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
   if (changed('moving_time') && next.moving_time) jobUpdate.event_time = next.moving_time
   if (changed('customer_name')) jobUpdate.customer_name = next.customer_name
   if (changed('pickup_address')) jobUpdate.pickup_address = next.pickup_address
+  if (changed('dropoff_address')) jobUpdate.dropoff_address = next.dropoff_address
+  if (changed('phone')) jobUpdate.customer_phone = next.phone
   if (Object.keys(jobUpdate).length) {
     const { error: jobError } = await supabase.from('calendar_jobs').update(jobUpdate).eq('order_id', orderId)
     if (jobError) console.error('Calendar sync error:', jobError)

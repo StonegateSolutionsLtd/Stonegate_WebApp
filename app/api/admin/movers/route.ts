@@ -2,6 +2,8 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/server'
 import { FIRST_RATE_DATE } from '@/lib/mover-rates-server'
 
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
 export async function GET(request: NextRequest) {
   const activeOnly = request.nextUrl.searchParams.get('active') === 'true'
   const supabase = createServiceClient()
@@ -26,10 +28,13 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Invalid request body' }, { status: 400 })
   }
 
-  const { name, phone, hourly_rate, active, notes } = body
+  const { name, phone, email, hourly_rate, active, notes } = body
 
   if (!name || typeof name !== 'string' || !name.trim()) {
     return NextResponse.json({ error: 'Missing required field: name' }, { status: 400 })
+  }
+  if (typeof email === 'string' && email.trim() && !EMAIL.test(email.trim())) {
+    return NextResponse.json({ error: 'Enter a valid email' }, { status: 400 })
   }
   const rate = Number(hourly_rate)
   if (!Number.isFinite(rate) || rate < 0) {
@@ -42,6 +47,7 @@ export async function POST(request: NextRequest) {
     .insert({
       name: name.trim(),
       phone: phone || null,
+      email: typeof email === 'string' && email.trim() ? email.trim() : null,
       hourly_rate: rate,
       active: active === undefined ? true : !!active,
       notes: notes || null,
