@@ -3,7 +3,8 @@ import { moveDateLabel, moveDateShort, moveSizeLabel, moveSummary, moveTypeLabel
 import { CONTACT_EMAIL, CONTACT_PHONES } from './contact'
 import { SITE_URL } from './seo/site'
 import { FOLLOW_UP_EVERY_DAYS, FOLLOW_UP_INBOX } from './reminders'
-import { dayLabel, dispatchText, jobWord, timeLabel, TRUCK_LOCATION, type DispatchDetails } from './dispatch'
+import { dayLabel, dispatchText, jobWord, timeLabel, type DispatchDetails } from './dispatch'
+import { DEPOT } from './travel-fee-info'
 
 
 const EMAIL_FOOTER = `
@@ -308,8 +309,9 @@ export async function sendFollowUpDigest({ leads, moved }: { leads: MoveEmailOrd
 
 // ---- Crew dispatch -------------------------------------------------------------
 
-function mapsLink(address: string) {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`
+/** A Google Maps link, already escaped for an href (a raw "&" there breaks the link in some email apps) */
+function mapsLink(query: string) {
+  return `https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(query)}`
 }
 
 function dispatchBlock(text: string) {
@@ -318,13 +320,19 @@ function dispatchBlock(text: string) {
 
 function directions(details: DispatchDetails) {
   const stops = [
-    { label: 'Truck', address: TRUCK_LOCATION },
-    { label: details.jobType === 'junk_removal' ? 'Address' : 'Pickup', address: details.pickupAddress },
-    { label: 'Drop-off', address: details.dropoffAddress },
+    // The parking lot's exact spot: a search for its name and address can land on the wrong place
+    { label: 'Truck location', address: `${DEPOT.coords[1]},${DEPOT.coords[0]}` },
+    { label: details.jobType === 'junk_removal' ? 'Job address' : 'Pickup address', address: details.pickupAddress },
+    { label: 'Drop-off address', address: details.dropoffAddress },
   ].filter((s): s is { label: string; address: string } => !!s.address)
-  return `<p style="font-size: 13px; color: #6b7280; margin-top: 16px;">Open in Google Maps: ${stops
-    .map(s => `<a href="${mapsLink(s.address)}" style="color: #431858; font-weight: 600;">${s.label}</a>`)
-    .join(' &nbsp;|&nbsp; ')}</p>`
+  // One full-width button per stop, big enough to tap on a phone. Tables, since email apps ignore most layout CSS.
+  return `
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top: 20px; border-collapse: separate; border-spacing: 0 10px;">
+        ${stops.map(s => `
+        <tr><td style="border-radius: 8px; background: #431858;">
+          <a href="${mapsLink(s.address)}" target="_blank" style="display: block; padding: 14px 16px; color: #ffffff; font-size: 16px; font-weight: 700; text-decoration: none; text-align: center; border-radius: 8px;">Open ${s.label} in Google Maps</a>
+        </td></tr>`).join('')}
+      </table>`
 }
 
 /**
