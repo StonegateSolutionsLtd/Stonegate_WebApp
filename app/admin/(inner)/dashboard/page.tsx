@@ -89,7 +89,7 @@ export default async function MovingOrdersPage({ searchParams }: { searchParams:
                     </div>
                   </td>
                   <td style={{ padding: '14px 12px' }}>
-                    <TravelFeeCell orderId={order.id} estimate={order.travel_estimate ?? null} />
+                    <TravelFeeCell orderId={order.id} estimate={order.travel_estimate ?? null} fee={order.travel_fee ?? null} />
                   </td>
                   <td style={{ padding: '14px 12px' }}>
                     {order.estimated_price != null ? (
@@ -191,7 +191,7 @@ export default async function MovingOrdersPage({ searchParams }: { searchParams:
                 </div>
                 <div>
                   <div style={{ fontSize: '10px', color: '#958690', fontWeight: 600, letterSpacing: '0.5px', marginBottom: '2px' }}>TRAVEL</div>
-                  <TravelFeeCell orderId={order.id} estimate={order.travel_estimate ?? null} />
+                  <TravelFeeCell orderId={order.id} estimate={order.travel_estimate ?? null} fee={order.travel_fee ?? null} />
                 </div>
               </div>
               <div style={{ display: 'flex', gap: '8px', borderTop: '1px solid #F7EFDD', paddingTop: '12px' }}>

@@ -31,3 +31,12 @@ export interface TravelEstimate {
   jobHours: number
   computedAt: string
 }
+
+/**
+ * The order's travel fee (`orders.travel_fee`) is what gets charged. It normally equals the calculated
+ * estimate's fee; when it differs, or there is no estimate, the admin set it by hand.
+ */
+export function isManualTravelFee(fee: number | string | null | undefined, estimate: Pick<TravelEstimate, 'fee'> | null | undefined): boolean {
+  if (fee == null) return false
+  return !estimate || Number(fee) !== Number(estimate.fee)
+}
