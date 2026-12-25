@@ -90,3 +90,13 @@ export function refList(name: string, label: string, to: 'service' | 'city', des
     fields: [{ type: 'reference', name: to, label: to === 'service' ? 'Service' : 'City', collections: [to], required: true }],
   }
 }
+
+/**
+ * Starter values for new documents. Tina will not open a group of fields (the H1, a photo, ...) while any
+ * required field is empty, so a new document must start complete: every required field gets one of these.
+ * Text starting with "REPLACE:" stops a production deploy (scripts/check-content.mjs), so none can go live.
+ */
+export const PLACEHOLDER = 'REPLACE:'
+export const todo = (what: string) => `${PLACEHOLDER} ${what}`
+export const todayIso = () => new Date().toISOString().slice(0, 10)
+export const starterPhoto = (src = '/hero-truck-home-natural.jpg') => ({ src, alt: todo('describe what the photo shows') })
