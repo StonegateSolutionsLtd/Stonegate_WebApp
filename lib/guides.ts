@@ -133,12 +133,20 @@ function toBlock(b: StoredBlock): GuideBlock {
   return { type: _template, ...rest } as GuideBlock
 }
 
-type StoredGuide = Omit<Guide, 'slug' | 'body'> & { order?: number; body?: StoredBlock[] }
+/** A guide as stored in content/guides/<slug>.json */
+export type StoredGuide = Omit<Guide, 'slug' | 'body'> & { order?: number; body?: StoredBlock[] }
+
+/** Turns a stored guide into what the page renders (also used by the CMS live preview for unsaved edits) */
+export function guideFromStored(slug: string, stored: StoredGuide): Guide {
+  const { body, ...rest } = stored
+  delete rest.order
+  return { ...rest, slug, body: (body ?? []).map(toBlock) }
+}
 
 /** All guides (drafts included), in their display order */
 export const getGuides = cachedCollection('guides', (): Guide[] => {
   return readCollection<StoredGuide>('guides')
-    .map(({ body, order, ...rest }) => ({ order: order ?? 1000, guide: { ...rest, body: (body ?? []).map(toBlock) } }))
+    .map(stored => ({ order: stored.order ?? 1000, guide: guideFromStored(stored.slug, stored) }))
     .sort((a, b) => a.order - b.order || b.guide.published.localeCompare(a.guide.published))
     .map(x => x.guide)
 })

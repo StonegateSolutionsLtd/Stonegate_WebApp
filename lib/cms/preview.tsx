@@ -1,0 +1,95 @@
+'use server'
+
+import type { ReactNode } from 'react'
+import ServicePage from '@/components/moving/ServicePage'
+import CityPage from '@/components/moving/CityPage'
+import GuidePage from '@/components/guides/GuidePage'
+import BurnabyPage from '@/components/pages/BurnabyPage'
+import { SERVICE_PATHS, serviceFromStored, type MovingService, type StoredService } from '@/lib/moving-services'
+import { cityFromStored, type StoredCity } from '@/lib/seo/cities'
+import { guideFromStored, type StoredGuide } from '@/lib/guides'
+import type { BurnabyContent } from '@/lib/pages'
+import type { CmsCollection } from './queries'
+
+/**
+ * CMS live preview: renders a page with the editor's unsaved values, using the same page component and the
+ * same stored-content conversion as the real page. Called only from inside the editor at /cms (see
+ * components/cms/LivePreview.tsx). It saves nothing and reads nothing private: it returns the page for the
+ * values it is given, which is what the static page would show if those values were saved.
+ */
+
+const MAX_DOC_CHARS = 500_000
+const SLUG = /^[a-z0-9-]+$/
+
+/** List fields whose items use templates: GraphQL names each item's type <Collection><Field><Template> */
+const TEMPLATED_LISTS: Partial<Record<CmsCollection, Record<string, string>>> = {
+  guide: { body: 'GuideBody' },
+}
+
+const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1)
+
+/** Removes GraphQL and editor bookkeeping (__typename, _sys, _content_source, ...) and nulls, keeping the content */
+function clean(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(clean)
+  if (value && typeof value === 'object') {
+    const out: Record<string, unknown> = {}
+    for (const [k, v] of Object.entries(value)) {
+      if (k.startsWith('_') || v === null || v === undefined) continue
+      out[k] = clean(v)
+    }
+    return out
+  }
+  return value
+}
+
+/** Collections whose documents each pick a template: GraphQL names the document type <Collection><Template> */
+const TEMPLATED_DOCUMENTS: Partial<Record<CmsCollection, string>> = { page: 'Page' }
+
+/** The editor's document, in the shape of the content file */
+function toStored(kind: CmsCollection, doc: Record<string, unknown>): Record<string, unknown> {
+  const templated = TEMPLATED_LISTS[kind] ?? {}
+  const out: Record<string, unknown> = {}
+  const docPrefix = TEMPLATED_DOCUMENTS[kind]
+  if (docPrefix && typeof doc.__typename === 'string') out._template = lowerFirst(doc.__typename.replace(docPrefix, ''))
+  for (const [k, v] of Object.entries(doc)) {
+    if (k === 'id' || k.startsWith('_') || v === null || v === undefined) continue
+    if (templated[k] && Array.isArray(v)) {
+      const prefix = templated[k]
+      out[k] = v.map(item => {
+        const typename = String((item as { __typename?: string })?.__typename ?? '')
+        return { _template: lowerFirst(typename.replace(prefix, '')), ...(clean(item) as object) }
+      })
+    } else {
+      out[k] = clean(v)
+    }
+  }
+  return out
+}
+
+/** One-off pages: the component for each page name in content/pages */
+function renderPage(name: string, stored: Record<string, unknown>): ReactNode {
+  switch (name) {
+    case 'burnaby': return <BurnabyPage content={stored as unknown as BurnabyContent} />
+    default: return null
+  }
+}
+
+export async function renderPreview(kind: CmsCollection, slug: string, doc: unknown): Promise<ReactNode> {
+  if (!SLUG.test(slug) || !doc || typeof doc !== 'object' || JSON.stringify(doc).length > MAX_DOC_CHARS) return null
+  const stored = toStored(kind, doc as Record<string, unknown>)
+
+  switch (kind) {
+    case 'service': {
+      if (!(slug in SERVICE_PATHS)) return null
+      return <ServicePage service={serviceFromStored(slug as MovingService['slug'], stored as unknown as StoredService)} />
+    }
+    case 'city':
+      return <CityPage city={cityFromStored(slug, stored as unknown as StoredCity)} />
+    case 'guide':
+      return <GuidePage guide={guideFromStored(slug, stored as unknown as StoredGuide)} />
+    case 'page':
+      return renderPage(slug, stored)
+    default:
+      return null
+  }
+}

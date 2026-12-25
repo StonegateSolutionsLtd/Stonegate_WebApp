@@ -66,11 +66,19 @@ export const SERVICE_PATHS: Record<MovingService['slug'], string> = {
   specialty: '/specialty-moving',
 }
 
-type StoredService = Omit<MovingService, 'slug' | 'path' | 'heading'> & { heading: { line1: string; line2: string }; order?: number }
+/** A service as stored in content/services/<slug>.json */
+export type StoredService = Omit<MovingService, 'slug' | 'path' | 'heading'> & { heading: { line1: string; line2: string }; order?: number }
+
+/** Turns a stored service into what the page renders (also used by the CMS live preview for unsaved edits) */
+export function serviceFromStored(slug: MovingService['slug'], stored: StoredService): MovingService {
+  const { heading, ...rest } = stored
+  delete rest.order
+  return { slug, path: SERVICE_PATHS[slug], ...rest, heading: [heading?.line1 ?? '', heading?.line2 ?? ''] } as MovingService
+}
 
 function loadService(slug: MovingService['slug']) {
-  const { heading, order, ...rest } = readDoc<StoredService>('services', slug)
-  return { order: order ?? 1000, service: { slug, path: SERVICE_PATHS[slug], ...rest, heading: [heading.line1, heading.line2] } as MovingService }
+  const stored = readDoc<StoredService>('services', slug)
+  return { order: stored.order ?? 1000, service: serviceFromStored(slug, stored) }
 }
 
 /** All moving services, in their display order */

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import ServicePage from '@/components/moving/ServicePage'
+import LivePreview from '@/components/cms/LivePreview'
 import { getService } from '@/lib/moving-services'
 import { SITE_URL } from '@/lib/seo/site'
 
@@ -16,5 +17,9 @@ export function generateMetadata(): Metadata {
 }
 
 export default function Page() {
-  return <ServicePage service={getService(SLUG)} />
+  return (
+    <LivePreview kind="service" slug={SLUG}>
+      <ServicePage service={getService(SLUG)} />
+    </LivePreview>
+  )
 }

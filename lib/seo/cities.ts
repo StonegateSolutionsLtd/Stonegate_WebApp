@@ -81,11 +81,19 @@ const HERO_PHOTOS: SeoImage[] = [
 ]
 
 /** City content lives in content/cities/<slug>.json (edited by hand or in TinaCMS); the file name is the slug */
-type StoredCity = Omit<City, 'slug' | 'heading'> & { heading?: { line1: string; line2: string }; order?: number }
+/** A city as stored in content/cities/<slug>.json */
+export type StoredCity = Omit<City, 'slug' | 'heading'> & { heading?: { line1: string; line2: string }; order?: number }
+
+/** Turns a stored city into what the page renders (also used by the CMS live preview for unsaved edits) */
+export function cityFromStored(slug: string, stored: StoredCity): City {
+  const { heading, ...rest } = stored
+  delete rest.order
+  return { ...rest, slug, ...(heading ? { heading: [heading.line1, heading.line2] } : {}) } as City
+}
 
 /** All cities, in their display order */
 export const getCities = cachedCollection('cities', (): City[] => readCollection<StoredCity>('cities')
-  .map(({ heading, order, ...rest }) => ({ order: order ?? 1000, city: { ...rest, ...(heading ? { heading: [heading.line1, heading.line2] } : {}) } as City }))
+  .map(stored => ({ order: stored.order ?? 1000, city: cityFromStored(stored.slug, stored) }))
   .sort((a, b) => a.order - b.order)
   .map(x => x.city))
 
