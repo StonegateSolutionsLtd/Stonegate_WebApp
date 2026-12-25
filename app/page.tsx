@@ -1,15 +1,26 @@
 import type { Metadata } from 'next'
 import Hero from '@/components/landing/Hero'
+import LivePreview from '@/components/cms/LivePreview'
+import { getPage } from '@/lib/pages'
 
-export const metadata: Metadata = {
-  title: { absolute: 'Movers in Vancouver | Local Moving Company | Stonegate' },
-  description: 'Local movers in Vancouver, Burnaby, Surrey and Coquitlam. Stonegate is a moving company rated 4.8 on Google: house, apartment, condo and office moves from $130/hr + GST.',
-  alternates: {
-    canonical: 'https://www.stonegatemoving.com',
-  },
+// Content: content/pages/home.json
+
+export function generateMetadata(): Metadata {
+  const c = getPage('home')
+  return {
+    title: { absolute: c.metaTitle },
+    description: c.metaDescription,
+    alternates: {
+      canonical: 'https://www.stonegatemoving.com',
+    },
+  }
 }
 
 // The MovingCompany structured data is rendered on every page by the root layout
 export default function HomePage() {
-  return <Hero />
+  return (
+    <LivePreview kind="page" slug="home">
+      <Hero content={getPage('home')} />
+    </LivePreview>
+  )
 }

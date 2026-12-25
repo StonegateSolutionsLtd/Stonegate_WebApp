@@ -1,0 +1,153 @@
+{
+  "_template": "burnaby",
+  "metaTitle": "Burnaby Movers & Moving Company | Stonegate Moving Solutions",
+  "metaDescription": "Stonegate Moving Solutions is a Burnaby moving company: apartment, condo, house and storage unit moves with 2 uniformed movers and a truck from $130/hr + GST.",
+  "hero": {
+    "line1": "Professional Movers in",
+    "line2": "Burnaby, BC",
+    "intro": "Stonegate Moving Solutions is a Burnaby moving company: a local, uniformed crew with a fully equipped truck for apartment, condo, house and storage unit moves across Burnaby and all of Metro Vancouver. Transparent hourly pricing, no hidden fees.",
+    "phoneLead": "A local Burnaby moving company with a uniformed crew and a fully equipped truck.",
+    "photo": {
+      "src": "/burnaby/burnaby-movers-hero.jpg",
+      "alt": "Stonegate Moving Solutions truck loaded with a wardrobe box and moving boxes during a Burnaby move",
+      "pos": "center 38%"
+    }
+  },
+  "local": {
+    "eyebrow": "Local Burnaby moving company",
+    "heading": "A Moving Company That Actually Lives Here",
+    "text": "Stonegate Moving Solutions is based in Burnaby, and it shows in how we work - we know the buildings, the elevator booking windows, and the fastest routes around town. We also serve the rest of Metro Vancouver, but Burnaby is home base, which means quicker scheduling and local know-how on every job.",
+    "links": "Moving out of a Metrotown or Brentwood tower? See [apartment and condo moving](/apartment-moving) for how we work around elevator bookings and loading bays. Moving a house near Deer Lake or Burnaby Heights? See [residential moving](/residential-moving). Every move is billed at the same hourly [moving rates](/pricing/moving). Before a condo move, see our [condo moving checklist](/guides/vancouver-condo-moving-checklist)."
+  },
+  "services": {
+    "eyebrow": "What we do",
+    "heading": "Moving Services in Burnaby",
+    "items": [
+      {
+        "label": "Apartment & Condo Moving",
+        "href": "/apartment-moving",
+        "desc": "Studio to 3-bedroom moves across Burnaby high-rises and low-rises.",
+        "icon": "building"
+      },
+      {
+        "label": "House Moving",
+        "href": "/residential-moving",
+        "desc": "Full household moves, handled by our own uniformed crew.",
+        "icon": "home"
+      },
+      {
+        "label": "Storage Unit Moves",
+        "href": "/moving",
+        "desc": "Contents of a storage unit or locker picked up or delivered, as one more stop at the same hourly rate.",
+        "icon": "warehouse"
+      },
+      {
+        "label": "Packing Services",
+        "href": "/packing-services",
+        "desc": "The whole home, just the kitchen, or only what breaks. Same hourly rate, materials extra.",
+        "icon": "truck"
+      }
+    ]
+  },
+  "why": {
+    "eyebrow": "Why choose us",
+    "heading": "Why Choose Stonegate",
+    "items": [
+      {
+        "title": "Transparent Pricing",
+        "desc": "One flat hourly rate, quoted upfront. No fuel surcharge, no surprise fees."
+      },
+      {
+        "title": "Truck Included",
+        "desc": "Our fully-equipped moving truck is part of the hourly rate, not billed separately."
+      },
+      {
+        "title": "Professional Equipment",
+        "desc": "Moving blankets, straps, and dollies included on every job."
+      },
+      {
+        "title": "Insured",
+        "desc": "Every move is covered by our CGL insurance for damage to property."
+      },
+      {
+        "title": "Professional Crew",
+        "desc": "Our own uniformed team - no subcontractors, no surprises on moving day."
+      },
+      {
+        "title": "No Hidden Fees",
+        "desc": "The rate we quote is the rate you pay, plus GST."
+      }
+    ]
+  },
+  "areas": {
+    "eyebrow": "Coverage",
+    "heading": "Burnaby Areas We Serve",
+    "intro": "From Metrotown high-rises to houses near Deer Lake, we move Burnaby residents across every neighbourhood, including:",
+    "list": [
+      "Metrotown",
+      "Brentwood",
+      "Burnaby Heights",
+      "Edmonds",
+      "Lougheed",
+      "Deer Lake",
+      "Capitol Hill",
+      "Burnaby Mountain"
+    ],
+    "outro": "Moving between Burnaby and a neighbouring city? We also move people in [Vancouver](/locations/vancouver), [New Westminster](/locations/new-westminster), [Coquitlam](/locations/coquitlam) and [Richmond](/locations/richmond), or see [all service areas](/locations)."
+  },
+  "jobs": {
+    "eyebrow": "Real moves",
+    "heading": "Real Moving Jobs",
+    "photos": [
+      {
+        "src": "/burnaby/burnaby-move-truck-loading-bright.png",
+        "alt": "Stonegate mover carrying wrapped furniture down the truck ramp during a Burnaby apartment move",
+        "pos": "center"
+      },
+      {
+        "src": "/burnaby/burnaby-move-truck-night.jpg",
+        "alt": "Stonegate Moving Solutions truck parked outside a Burnaby home",
+        "pos": "center 40%"
+      },
+      {
+        "src": "/burnaby/burnaby-move-truck-street.jpg",
+        "alt": "Stonegate moving truck loaded with wrapped furniture on a Burnaby street",
+        "pos": "center"
+      }
+    ]
+  },
+  "faqEyebrow": "Common questions",
+  "faqs": [
+    {
+      "q": "How much do movers cost in Burnaby?",
+      "a": "Moving is $130/hr + GST for 2 professional movers and a fully-equipped truck, or $170/hr + GST for 3 movers with a 16' truck, with a 3-hour minimum. We also charge a one-time flat-rate travel fee, explained to you ahead of time. Since we're based in Burnaby, local jobs often work out more affordably too - see our full pricing breakdown for details."
+    },
+    {
+      "q": "Can you move things from a storage unit in Burnaby?",
+      "a": "Yes. We pick up the contents of a storage unit or locker and bring them to your home, or take them into storage. It is one more stop on the same hourly rate, so tell us the storage address and unit size when you book."
+    },
+    {
+      "q": "Do you provide moving blankets and equipment?",
+      "a": "Yes - moving blankets, straps, and dollies are included on every job at no extra cost, along with floor and door-frame protection."
+    },
+    {
+      "q": "Do you move apartments and condos?",
+      "a": "Yes, apartment and condo moves are a big part of what we do across Burnaby, from studios to multi-bedroom units."
+    },
+    {
+      "q": "What areas around Burnaby do you serve?",
+      "a": "We regularly work in Metrotown, Brentwood, Burnaby Heights, Edmonds, Lougheed, Deer Lake, Capitol Hill, and Burnaby Mountain, plus the rest of Metro Vancouver."
+    },
+    {
+      "q": "Do you offer better rates for local Burnaby jobs?",
+      "a": "Yes - since we're based in Burnaby, we can often offer more competitive pricing on jobs close to home, and additional savings when we have other bookings in your area. Ask us when you request a quote."
+    }
+  ],
+  "cta": {
+    "eyebrow": "Stonegate Moving Solutions",
+    "heading": "Get a Free Estimate for",
+    "highlight": "Your Burnaby Move",
+    "text": "Transparent hourly pricing, no surprises.",
+    "button": "Request a Free Estimate"
+  }
+}

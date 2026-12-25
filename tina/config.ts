@@ -1,6 +1,8 @@
 import { defineConfig } from 'tinacms'
 import { cityCollection } from './collections/city'
 import { guideCollection } from './collections/guide'
+import { landingCollection } from './collections/landing'
+import { pageCollection } from './collections/page'
 import { serviceCollection } from './collections/service'
 
 // TinaCloud reads these from Vercel / .env.local. Local `npm run dev` works without them (it edits the files on disk).
@@ -24,6 +26,6 @@ export default defineConfig({
   media: { tina: { publicFolder: 'public', mediaRoot: '' } },
 
   schema: {
-    collections: [serviceCollection, cityCollection, guideCollection],
+    collections: [pageCollection, serviceCollection, cityCollection, landingCollection, guideCollection],
   },
 })

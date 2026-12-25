@@ -36,6 +36,7 @@ function knownPaths() {
     : []
   for (const s of slugs('guides')) paths.add(`/guides/${s}`)
   for (const s of slugs('cities')) paths.add(`/locations/${s}`)
+  for (const s of slugs('landing')) paths.add(`/${s}`)
   // Redirects in next.config.ts
   paths.add('/pricing').add('/blog')
   return paths
