@@ -1,0 +1,68 @@
+{
+  "_template": "pricing",
+  "metaTitle": "Moving Prices in Vancouver | $130-$170/hr + GST | Stonegate",
+  "metaDescription": "Moving prices in Metro Vancouver: 2 movers with a fully equipped truck at $130/hr, or 3 movers with a 16' truck at $170/hr + GST, 3-hour minimum. Plus a one-time flat-rate travel fee, explained upfront.",
+  "keywords": [
+    "moving cost Vancouver",
+    "movers hourly rate Vancouver",
+    "how much do movers cost",
+    "Metro Vancouver moving prices",
+    "apartment moving cost"
+  ],
+  "intro": "Pick your crew, pay for the hours we work. The truck, blankets and equipment are included.",
+  "estimate": {
+    "eyebrow": "Quick estimate",
+    "heading": "What Will My Move Cost?"
+  },
+  "bill": {
+    "eyebrow": "How your bill works",
+    "heading": "One Simple Formula"
+  },
+  "includedSection": {
+    "eyebrow": "Included in the rate",
+    "heading": "Everything Comes With the Crew",
+    "items": [
+      "Professional, uniformed movers",
+      "Fully equipped moving truck",
+      "Dollies, straps and a loading ramp",
+      "Disassembly & reassembly of basic furniture",
+      "Floor and door-frame protection",
+      "No fuel surcharge, no hidden fees"
+    ]
+  },
+  "faqHeading": "Moving pricing FAQ",
+  "faqs": [
+    {
+      "q": "How much do movers cost in Vancouver?",
+      "a": "2 professional movers with a fully equipped truck cost $130/hr + GST, with a 3-hour minimum. For anything bigger than a 2-bedroom apartment, 3 movers with a 16' truck are $170/hr + GST. On average a 1-bedroom move takes 3-6 hours and a 2-bedroom 4-9 hours."
+    },
+    {
+      "q": "How is the travel fee worked out?",
+      "a": "It covers the truck's drive time: from our base to your pickup address, and back from your drop-off. It's a fixed, one-time amount based on that travel time, and we tell you the exact figure before your move. It doesn't change on moving day."
+    },
+    {
+      "q": "When does the clock start?",
+      "a": "Time starts when our team arrives at your pickup address and stops once everything is in place at your new home."
+    },
+    {
+      "q": "Are stairs or long carry distances extra?",
+      "a": "Not in most cases. If your building has no elevator and requires many flights of stairs, we'll discuss it with you at booking - never a surprise on moving day."
+    },
+    {
+      "q": "Is insurance included in the price?",
+      "a": "Yes. Every move is covered by our Commercial General Liability (CGL) insurance for damage to property, included in the hourly rate at no extra cost."
+    },
+    {
+      "q": "Do I pay extra for wrapping materials?",
+      "a": "No. Moving blankets and stretch wrap for your furniture are included in the hourly rate. Only our packing service is extra: if you want us to pack your home, boxes and packing materials are charged separately."
+    },
+    {
+      "q": "What payment methods do you accept?",
+      "a": "We accept e-transfer, credit card, and cash. Payment is collected after the job is complete."
+    }
+  ],
+  "close": {
+    "heading": "Ready for your free estimate?",
+    "text": "Check availability online in a couple of minutes, or call us to talk through your move."
+  }
+}

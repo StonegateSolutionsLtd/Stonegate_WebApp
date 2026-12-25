@@ -20,9 +20,48 @@ export interface BurnabyContent {
   cta: { eyebrow: string; heading: string; highlight: string; text: string; button: string }
 }
 
+type Photo = SeoImage & { caption?: string }
+
+export interface AboutContent {
+  metaTitle: string
+  metaDescription: string
+  hero: { eyebrow: string; line1: string; highlight: string; intro: string; photo: SeoImage }
+  story: { eyebrow: string; heading: string; highlight: string; paragraphs: string[]; photo: SeoImage }
+  values: { eyebrow: string; heading: string; items: { icon: string; title: string; text: string; photo: SeoImage }[] }
+  process: { eyebrow: string; heading: string; intro: string; included: string[]; steps: { title: string; text: string }[] }
+  gallery: { eyebrow: string; heading: string; photos: Photo[] }
+  close: { heading: string; text: string }
+}
+
+export interface PricingContent {
+  metaTitle: string
+  metaDescription: string
+  keywords: string[]
+  intro: string
+  estimate: { eyebrow: string; heading: string }
+  bill: { eyebrow: string; heading: string }
+  includedSection: { eyebrow: string; heading: string; items: string[] }
+  faqHeading: string
+  faqs: Faq[]
+  close: { heading: string; text: string }
+}
+
+export interface ReviewsContent {
+  metaTitle: string
+  metaDescription: string
+  eyebrow: string
+  line1: string
+  highlight: string
+  intro: string
+  ask: { heading: string; text: string }
+}
+
 /** Every one-off page's content, by page name, with the layout it uses */
 export interface PageContents {
   burnaby: BurnabyContent
+  about: AboutContent
+  pricing: PricingContent
+  reviews: ReviewsContent
 }
 
 export type PageName = keyof PageContents

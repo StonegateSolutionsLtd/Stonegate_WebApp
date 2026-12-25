@@ -1,0 +1,131 @@
+{
+  "_template": "about",
+  "metaTitle": "About Us | Stonegate Moving Solutions",
+  "metaDescription": "Meet the Stonegate Moving Solutions crew - a local moving team based in Burnaby, serving every city in Metro Vancouver.",
+  "hero": {
+    "eyebrow": "About Stonegate",
+    "line1": "Meet the",
+    "highlight": "Stonegate Crew",
+    "intro": "A young, local moving team from Burnaby, making moves across Metro Vancouver feel effortless.",
+    "photo": {
+      "src": "/about/photo-3.jpg",
+      "alt": "The three-person Stonegate crew standing in front of the moving truck",
+      "pos": "center 60%"
+    }
+  },
+  "story": {
+    "eyebrow": "Our story",
+    "heading": "Moving Should Be Easy.",
+    "highlight": "So We Made It That Way.",
+    "paragraphs": [
+      "Stonegate Moving Solutions started with a simple idea: moving should be easy. We saw too many people stressed out by unreliable movers, hidden fees and careless handling, and we knew we could do better.",
+      "We're a young, driven team based right here in Metro Vancouver. Every job gets our full attention, whether it's a studio across town or a whole family home.",
+      "We keep it simple on purpose: one hourly rate you know before booking, a travel fee we tell you upfront, and a crew that wraps every piece of furniture without charging extra for blankets or stretch wrap."
+    ],
+    "photo": {
+      "src": "/about/photo-6.png",
+      "alt": "The Stonegate crew sitting on the roof of their moving truck",
+      "pos": "center 48%"
+    }
+  },
+  "values": {
+    "eyebrow": "What we stand for",
+    "heading": "How We Work on Every Move",
+    "items": [
+      {
+        "icon": "clock",
+        "title": "On time, every time",
+        "text": "We respect your schedule. The crew shows up when we say we will, ready to work.",
+        "photo": {
+          "src": "/about/team-truck.png",
+          "alt": "A Stonegate mover walking a dolly to the truck on a sunny street",
+          "pos": "center 55%"
+        }
+      },
+      {
+        "icon": "package",
+        "title": "Careful with your things",
+        "text": "Blankets, straps and plastic wrap on every piece. We treat every home like our own.",
+        "photo": {
+          "src": "/moving/protect-wrapped-furniture.png",
+          "alt": "A Stonegate mover wrapping furniture in a moving blanket inside a home",
+          "pos": "center 55%"
+        }
+      },
+      {
+        "icon": "receipt",
+        "title": "Clear, hourly pricing",
+        "text": "You know the rate before you book: $130 an hour for 2 movers, $170 for 3, plus GST.",
+        "photo": {
+          "src": "/about/photo-4-warm.png",
+          "alt": "Two Stonegate movers lifting a box into the truck",
+          "pos": "center 60%"
+        }
+      }
+    ]
+  },
+  "process": {
+    "eyebrow": "How we work",
+    "heading": "No Surprises, From the First Call to the Last Box",
+    "intro": "Everything that affects your price is settled before moving day, so the day itself is just the move.",
+    "included": [
+      "Moving blankets and stretch wrap for your furniture",
+      "Dollies, straps and tools on the truck",
+      "Furniture taken apart and put back together",
+      "CGL insurance for damage to property"
+    ],
+    "steps": [
+      {
+        "title": "Request your estimate",
+        "text": "Tell us where you are moving from and to, and roughly what is coming. It takes a couple of minutes online, or call and we will do it with you."
+      },
+      {
+        "title": "Know the price before you book",
+        "text": "You get the hourly rate for your crew and the fixed travel fee upfront. Stairs or a long carry? We talk about it now, not on moving day."
+      },
+      {
+        "title": "Moving day",
+        "text": "The crew arrives on time with a fully equipped truck. The clock starts when we arrive at your pickup and stops once everything is in place at your new home."
+      },
+      {
+        "title": "Pay when it is done",
+        "text": "Payment is collected after the job is complete, by e-transfer, credit card or cash."
+      }
+    ]
+  },
+  "gallery": {
+    "eyebrow": "The team in action",
+    "heading": "A Day on the Job",
+    "photos": [
+      {
+        "src": "/about/photo-2.jpg",
+        "alt": "A Stonegate mover on the truck ramp under the Moving made effortless sign",
+        "pos": "center 40%",
+        "caption": "Ready on the ramp"
+      },
+      {
+        "src": "/about/photo-5.jpg",
+        "alt": "A Stonegate mover arranging wrapped furniture inside the truck",
+        "pos": "center 60%",
+        "caption": "Packed tight, nothing shifts",
+        "brightness": 1.2
+      },
+      {
+        "src": "/burnaby/burnaby-move-truck-loading-bright.png",
+        "alt": "A Stonegate mover carrying wrapped furniture up the ramp",
+        "pos": "center 45%",
+        "caption": "Up the ramp, piece by piece"
+      },
+      {
+        "src": "/junk/driver-hero-4627.jpg",
+        "alt": "A Stonegate mover standing in front of the branded truck",
+        "pos": "center 45%",
+        "caption": "Your crew for the day"
+      }
+    ]
+  },
+  "close": {
+    "heading": "Ready to work with us?",
+    "text": "Pick a day and time online in a couple of minutes, or call and we will book it with you."
+  }
+}

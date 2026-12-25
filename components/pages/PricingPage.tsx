@@ -1,0 +1,342 @@
+/**
+ * The moving prices page (/pricing/moving). Headings, intro, the included list and FAQs come from
+ * content/pages/pricing.json (editable in the CMS). The rates, crews, bill formula and estimator stay in code:
+ * they are the prices customers are quoted and charged.
+ */
+import Image from 'next/image'
+import Link from 'next/link'
+import GoogleLogo from '@/components/GoogleLogo'
+import { ArrowRight, Clock, Flag, HardHat, Layers, MapPin, PackageX, ShieldCheck, Star, Truck, User, Users } from 'lucide-react'
+import Navbar from '@/components/landing/Navbar'
+import Footer from '@/components/landing/Footer'
+import GoogleStars from '@/components/GoogleStars'
+import FadeIn from '@/components/landing/FadeIn'
+import StickyCallBar from '@/components/landing/StickyCallBar'
+import { JsonLd } from '@/components/seo/SeoBlocks'
+import { PhoneLink, PhoneNumber } from '@/components/PhoneNumber'
+import PriceEstimator from '@/components/moving/PriceEstimator'
+import { MovingReviews, MovingFaq, MovingClose, GREEN, INK, MUTED, CREAM, CLAY, LINE, MASCOT, eyebrow, sectionWrap } from '@/components/moving/MovingSections'
+import { SITE_URL, MOVE_BOOK_HREF, WORKSAFEBC_STATEMENT, providerLd, hourlyOfferLd, breadcrumbLd, faqLd } from '@/lib/seo/site'
+
+import type { PricingContent } from '@/lib/pages'
+
+const GOOGLE_REVIEWS = 'https://maps.app.goo.gl/ooQYs564eGP7JZbC6'
+
+/** The two crews as bookable tiers; `featured` gets the highlighted border */
+const tiers = [
+  {
+    name: 'Standard Move',
+    fit: 'Studios, 1- and 2-bedroom apartments',
+    price: '$130',
+    movers: 2,
+    crew: '2 professional movers + a fully equipped truck',
+    featured: true,
+  },
+  {
+    name: 'Large Move',
+    fit: 'Anything bigger than a 2-bedroom apartment',
+    price: '$170',
+    movers: 3,
+    crew: '3 professional movers + a fully equipped truck',
+    featured: false,
+  },
+]
+
+
+/** The two things customers most need to hear are included, shown first and larger */
+const keyIncluded = [
+  { Icon: ShieldCheck, title: 'Insurance for property damage', text: 'Every move is covered by our Commercial General Liability (CGL) insurance for damage to property, at no extra cost.' },
+  { Icon: Layers, title: 'All furniture wrapping materials', text: 'Moving blankets and stretch wrap for every piece of furniture, included in the hourly rate.' },
+]
+
+// The bill, as one line of arithmetic
+const bill = [
+  { top: 'Hours worked', bottom: '3-hour minimum' },
+  { op: '×' },
+  { top: '$130 or $170', bottom: 'per hour, by crew' },
+  { op: '+' },
+  { top: 'Travel fee', bottom: 'fixed, based on truck travel time' },
+  { op: '+' },
+  { top: 'GST', bottom: '5%' },
+] as const
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Pricing', href: '/pricing' },
+  { name: 'Moving Pricing', href: '/pricing/moving' },
+]
+
+export default function PricingPage({ content: c }: { content: PricingContent }) {
+  return (
+    <div className="flex flex-col min-h-screen" style={{ backgroundColor: CREAM }}>
+      <JsonLd graph={[
+        {
+          '@type': 'Service',
+          name: 'Moving - Metro Vancouver',
+          serviceType: 'Moving',
+          url: `${SITE_URL}/pricing/moving`,
+          provider: providerLd,
+          offers: [
+            hourlyOfferLd('2 movers with a truck', 130),
+            hourlyOfferLd("3 movers with a 16' truck", 170),
+          ],
+        },
+        breadcrumbLd(crumbs),
+        faqLd(c.faqs),
+      ]} />
+      <Navbar />
+
+      <main className="flex-1">
+
+        {/* Hero: the two rates, big */}
+        <section style={{ backgroundColor: CREAM }}>
+          <div className={`${sectionWrap} pt-4 sm:pt-8 pb-4`}>
+          {/* Below lg the left column dissolves so its parts and the price cards can be ordered: headline, intro, prices, buttons */}
+          <div className="relative rounded-[32px] px-5 sm:px-10 lg:px-12 pt-8 pb-8 sm:pt-12 sm:pb-12 grid lg:grid-cols-[1fr_1.15fr] gap-6 sm:gap-8 lg:gap-12 items-center" style={{ backgroundColor: GREEN }}>
+            <div className="contents lg:block">
+              <GoogleStars className="order-1 lg:mb-4" />
+              <div className="order-1 flex items-center justify-between gap-4 lg:mb-5">
+              <h1 className="flex flex-col leading-[1.02] w-fit" style={{ fontSize: 'clamp(2.4rem, 6vw, 4rem)' }}>
+                <span style={{ color: CREAM }}>Moving</span>
+                {' '}
+                <span className="flex items-center gap-2 text-[clamp(0.95rem,1.8vw,1.2rem)] font-bold tracking-normal my-1.5" style={{ color: '#E2D6C6' }}>
+                  Simple Hourly
+                </span>
+                {' '}
+                <span style={{ color: CLAY }}>Prices</span>
+              </h1>
+              {/* Below 1600px there is no side space for it, so the mascot sits beside the headline */}
+              <div className="relative shrink-0 w-[118px] sm:w-[180px] lg:w-[170px] aspect-square">
+                <Image src={MASCOT} alt="Stonegate mascot giving a thumbs up and holding a moving box" fill priority sizes="180px" className="object-contain" />
+              </div>
+              </div>
+              <p className="order-2 text-[17px] sm:text-[20px] leading-snug max-w-[480px] lg:mb-7" style={{ color: '#E2D6C6' }}>
+                {c.intro}
+              </p>
+              <div className="order-4 flex flex-col sm:flex-row gap-3" id="pricing-cta">
+                <a href="#estimate" className="flex items-center justify-center gap-2 sg-btn min-h-[52px] px-7 font-extrabold hover:bg-[#C5A26A]" style={{ backgroundColor: CLAY, color: GREEN }}>
+                  Estimate My Move <ArrowRight size={18} aria-hidden />
+                </a>
+                <PhoneLink className="flex items-center justify-center gap-2 sg-btn min-h-[52px] px-6 font-bold border-2 hover:bg-white/10" style={{ color: CREAM, borderColor: 'rgba(255,255,255,0.6)', fontVariantNumeric: 'lining-nums tabular-nums' }}>
+                  Call <PhoneNumber />
+                </PhoneLink>
+              </div>
+            </div>
+
+            {/* Both tiers side by side at every width, so phones see both options without scrolling */}
+            <div className="order-3 flex flex-col gap-3 sm:gap-4">
+              <ul className="grid grid-cols-2 gap-2.5 sm:gap-4 items-stretch">
+                {tiers.map(({ name, fit, price, movers, crew, featured }, i) => (
+                  <li key={name}>
+                    <FadeIn delay={i * 100} className="h-full">
+                      {/* The featured tier sits in an amber frame, like a highlighted plan */}
+                      <div className="h-full rounded-[22px] sm:rounded-[26px] p-[3px] sm:p-1 transition-transform duration-300 hover:-translate-y-1" style={{ background: featured ? `linear-gradient(135deg, ${CLAY}, #F7EFDD)` : 'transparent' }}>
+                        <div className="h-full rounded-[19px] sm:rounded-[22px] p-3.5 sm:p-5 flex flex-col text-center" style={{ backgroundColor: CREAM }}>
+                          <p className="font-display text-[15px] sm:text-[18px]" style={{ color: featured ? '#351247' : GREEN }}>{name}</p>
+                          <p className="text-[12px] sm:text-[13px] font-semibold mt-1 leading-snug min-h-[2.5em]" style={{ color: MUTED }}>{fit}</p>
+                          <p className="mt-2.5 sm:mt-3 flex items-end justify-center gap-1">
+                            <span className="font-display text-[2.3rem] sm:text-[3rem] leading-none" style={{ color: featured ? '#351247' : GREEN }}>{price}</span>
+                            <span className="text-[13px] sm:text-[15px] font-bold mb-1" style={{ color: MUTED }}>/hr</span>
+                          </p>
+                          {/* Crew and truck, with one figure per mover */}
+                          <div className="mt-3 pt-3 flex flex-col items-center gap-1.5" style={{ backgroundColor: CREAM }}>
+                            <span className="flex items-end" aria-hidden>
+                              {Array.from({ length: movers }, (_, n) => <User key={n} size={18} strokeWidth={2.5} className="-mr-0.5" style={{ color: INK }} />)}
+                              <Truck size={24} strokeWidth={2} className="ml-1.5" style={{ color: INK }} />
+                            </span>
+                            <p className="text-[12.5px] sm:text-[14px] font-bold leading-snug" style={{ color: INK }}>{crew}</p>
+                          </div>
+                          <Link href={MOVE_BOOK_HREF} className="mt-3 sm:mt-4 flex items-center justify-center gap-1.5 sg-btn min-h-[44px] sm:min-h-[50px] px-3 text-[13px] sm:text-[15px] hover:bg-[#270D36]" style={{ backgroundColor: GREEN, color: '#FFFFFF' }}>
+                            Book Now <ArrowRight size={15} className="hidden min-[400px]:block" aria-hidden />
+                          </Link>
+                        </div>
+                      </div>
+                    </FadeIn>
+                  </li>
+                ))}
+              </ul>
+              {/* What both rates include: insurance and wrapping first, then the rest, then the terms */}
+              <div className="rounded-[22px] px-4 py-4 sm:px-5" style={{ backgroundColor: 'rgba(250,247,242,0.08)', border: '1px solid rgba(250,247,242,0.18)' }}>
+                <p className="text-[14px] font-bold mb-3" style={{ color: '#E2D6C6' }}>Included in both rates</p>
+                <ul className="grid sm:grid-cols-2 gap-2.5 mb-3">
+                  {keyIncluded.map(({ Icon, title }) => (
+                    <li key={title} className="flex items-center gap-2.5 text-[14px] sm:text-[15px] font-extrabold leading-snug" style={{ color: CREAM }}>
+                      <span className="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: CLAY }}>
+                        <Icon size={16} style={{ color: GREEN }} aria-hidden />
+                      </span>
+                      {title}
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-[13px] sm:text-[14px] leading-relaxed" style={{ color: '#E2D6C6' }}>
+                  Truck, dollies and straps, furniture disassembly and floor protection. 3-hour minimum, plus GST and a one-time travel fee for the truck&apos;s drive to you and back.
+                </p>
+              </div>
+            </div>
+          </div>
+          </div>
+        </section>
+
+        {/* Trust, right under the prices: the real crew, the Google rating with a real review, insurance */}
+        <section style={{ backgroundColor: CREAM }}>
+          <div className={`${sectionWrap} py-8 sm:py-10`}>
+            <FadeIn>
+              <div className="rounded-[28px] overflow-hidden grid md:grid-cols-[0.9fr_1.4fr]" style={{ backgroundColor: '#F7EFDD' }}>
+                <div className="relative mx-3 mt-3 md:m-0 rounded-[16px] md:rounded-none overflow-hidden h-52 sm:h-64 md:h-auto md:min-h-[300px]" style={{ backgroundColor: LINE }}>
+                  <Image src="/about/photo-3.jpg" alt="The Stonegate moving crew in front of their truck" fill sizes="(max-width: 768px) 100vw, 40vw" className="object-cover" style={{ objectPosition: 'center 85%' }} />
+                </div>
+                <div className="p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
+                  <h2 className="sr-only">Why customers trust Stonegate</h2>
+                  <a href={GOOGLE_REVIEWS} target="_blank" rel="noopener noreferrer" className="group flex flex-wrap items-center gap-x-3 gap-y-1 mb-4 w-fit">
+                    <span className="text-4xl font-extrabold leading-none" style={{ color: INK }}>4.8</span>
+                    <span className="flex gap-0.5" aria-hidden>
+                      {Array.from({ length: 5 }, (_, i) => <Star key={i} size={20} fill="#F5B301" style={{ color: '#F5B301' }} />)}
+                    </span>
+                    <span className="flex items-center gap-1.5 text-[15px] font-semibold underline underline-offset-4 decoration-[#EBE2D6] group-hover:decoration-current" style={{ color: MUTED }}><GoogleLogo size={16} /> Google reviews</span>
+                  </a>
+                  <blockquote className="text-lg sm:text-xl font-semibold leading-snug mb-2" style={{ color: INK }}>
+                    &ldquo;The guys were on time, worked quickly, and took good care of my stuff.&rdquo;
+                  </blockquote>
+                  <p className="flex items-center gap-1.5 text-sm mb-6" style={{ color: MUTED }}><GoogleLogo size={14} /> Aryan Kapoor, Google review</p>
+                  <ul className="flex flex-wrap gap-2">
+                    {([
+                      { Icon: ShieldCheck, label: 'Property damage insurance included' },
+                      { Icon: Users, label: 'Uniformed movers' },
+                      { Icon: MapPin, label: 'Based in Burnaby' },
+                    ] as const).map(({ Icon, label }) => (
+                      <li key={label} className="flex items-center gap-2 rounded-full px-4 py-2 text-[15px] font-semibold" style={{ backgroundColor: '#EDE0C6', color: GREEN }}>
+                        <Icon size={16} aria-hidden /> {label}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-4 flex items-start gap-2 text-[14px] leading-snug" style={{ color: MUTED }}>
+                    <HardHat size={16} className="shrink-0 mt-0.5" style={{ color: GREEN }} aria-hidden /> {WORKSAFEBC_STATEMENT}
+                  </p>
+                </div>
+              </div>
+            </FadeIn>
+          </div>
+        </section>
+
+        {/* Estimator */}
+        <section id="estimate" style={{ backgroundColor: CREAM, scrollMarginTop: '80px' }}>
+          <div className={`${sectionWrap} py-10 lg:py-14`}>
+            <FadeIn>
+              <p className={`${eyebrow} text-center`} style={{ color: GREEN }}>{c.estimate.eyebrow}</p>
+              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-center mb-10" style={{ color: INK }}>{c.estimate.heading}</h2>
+            </FadeIn>
+            <FadeIn delay={80}>
+              <PriceEstimator />
+            </FadeIn>
+            <p className="mt-6 text-center text-[15px]" style={{ color: MUTED }}>
+              How long will your move take?{' '}
+              <Link href="/guides/how-long-does-it-take-to-move-a-house" className="font-bold underline underline-offset-2" style={{ color: GREEN }}>See average moving times by home size</Link>
+            </p>
+            <p className="mt-2 text-center text-[15px]" style={{ color: MUTED }}>
+              Comparing quotes?{' '}
+              <Link href="/guides/cheap-movers-vancouver" className="font-bold underline underline-offset-2" style={{ color: GREEN }}>What to check before booking cheap movers</Link>
+            </p>
+          </div>
+        </section>
+
+        {/* How the bill works */}
+        <section style={{ backgroundColor: CREAM }}>
+          <div className={`${sectionWrap} py-10 lg:py-14`}>
+            <FadeIn>
+              <p className={eyebrow} style={{ color: GREEN }}>{c.bill.eyebrow}</p>
+              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-10" style={{ color: INK }}>{c.bill.heading}</h2>
+            </FadeIn>
+            <FadeIn delay={80}>
+              <div className="flex flex-col lg:flex-row lg:items-stretch gap-3">
+                {bill.map((b, i) =>
+                  'op' in b ? (
+                    <span key={i} className="self-center text-3xl font-extrabold leading-none" style={{ color: GREEN }} aria-hidden>{b.op}</span>
+                  ) : (
+                    <div key={i} className="flex-1 rounded-[22px] px-5 py-5 text-center" style={{ backgroundColor: '#F7EFDD' }}>
+                      <p className="text-xl font-extrabold" style={{ color: INK }}>{b.top}</p>
+                      <p className="text-sm mt-1" style={{ color: MUTED }}>{b.bottom}</p>
+                    </div>
+                  ),
+                )}
+                <span className="self-center text-3xl font-extrabold leading-none" style={{ color: GREEN }} aria-hidden>=</span>
+                <div className="flex-1 rounded-[22px] px-5 py-5 text-center" style={{ backgroundColor: GREEN }}>
+                  <p className="text-xl font-extrabold" style={{ color: CREAM }}>Your total</p>
+                  <p className="text-sm mt-1" style={{ color: '#DCCBB5' }}>paid after the job</p>
+                </div>
+              </div>
+            </FadeIn>
+            <FadeIn delay={140}>
+              <div className="mt-8 grid sm:grid-cols-2 gap-4">
+                <div className="flex gap-3 rounded-[22px] p-5" style={{ backgroundColor: '#F7EFDD' }}>
+                  <Clock size={22} className="shrink-0 mt-0.5" style={{ color: GREEN }} aria-hidden />
+                  <p className="text-base leading-relaxed" style={{ color: INK }}>
+                    <span className="font-bold">The clock starts</span> when the crew arrives at your pickup address.
+                  </p>
+                </div>
+                <div className="flex gap-3 rounded-[22px] p-5" style={{ backgroundColor: '#F7EFDD' }}>
+                  <Flag size={22} className="shrink-0 mt-0.5" style={{ color: GREEN }} aria-hidden />
+                  <p className="text-base leading-relaxed" style={{ color: INK }}>
+                    <span className="font-bold">It stops</span> once everything is in place at your new home.
+                  </p>
+                </div>
+              </div>
+            </FadeIn>
+          </div>
+        </section>
+
+        {/* What's included */}
+        <section style={{ backgroundColor: CREAM }}>
+          <div className={`${sectionWrap} py-10 lg:py-14 grid md:grid-cols-2 gap-12 items-center`}>
+            <FadeIn className="order-2 md:order-1">
+              <div className="relative rounded-[28px] overflow-hidden h-[420px] md:h-[520px]" style={{ backgroundColor: LINE }}>
+                <Image src="/about/photo-4-warm.png" alt="Two Stonegate movers lifting a box into the moving truck" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" style={{ objectPosition: 'center 60%' }} />
+              </div>
+            </FadeIn>
+            <FadeIn delay={120} className="order-1 md:order-2">
+              <div>
+                <p className={eyebrow} style={{ color: GREEN }}>{c.includedSection.eyebrow}</p>
+                <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-8" style={{ color: INK }}>{c.includedSection.heading}</h2>
+                <ul className="grid sm:grid-cols-2 gap-3 mb-7">
+                  {keyIncluded.map(({ Icon, title, text }) => (
+                    <li key={title} className="rounded-[22px] p-5" style={{ backgroundColor: '#EDE0C6' }}>
+                      <span className="w-10 h-10 rounded-full flex items-center justify-center mb-3" style={{ backgroundColor: GREEN }}>
+                        <Icon size={19} style={{ color: CREAM }} aria-hidden />
+                      </span>
+                      <p className="text-lg font-extrabold leading-snug mb-1" style={{ color: INK }}>{title}</p>
+                      <p className="text-[15px] leading-relaxed" style={{ color: MUTED }}>{text}</p>
+                    </li>
+                  ))}
+                </ul>
+                <ul className="mb-7">
+                  {c.includedSection.items.map((item, n) => (
+                    <li key={item} className="py-3 text-[17px] font-semibold" style={{ color: INK, borderTop: n ? `1px solid ${LINE}` : undefined }}>{item}</li>
+                  ))}
+                </ul>
+                {/* The one thing that is not included */}
+                <p className="flex items-start gap-3 rounded-[22px] px-4 py-3.5 mb-9 text-[15px] leading-relaxed" style={{ backgroundColor: '#F7EFDD', color: MUTED }}>
+                  <PackageX size={20} className="shrink-0 mt-0.5" style={{ color: GREEN }} aria-hidden />
+                  <span><span className="font-bold" style={{ color: INK }}>Not included: packing service.</span> If you want us to pack your home for you, boxes and packing materials are charged separately. Wrapping your furniture is always included. See <Link href="/packing-services" className="font-semibold underline" style={{ color: GREEN }}>packing services</Link>.</span>
+                </p>
+                <Link href={MOVE_BOOK_HREF} className="inline-flex items-center justify-center gap-2 sg-btn min-h-[52px] px-7 font-extrabold hover:bg-[#270D36]" style={{ backgroundColor: GREEN, color: CREAM }}>
+                  Check Moving Availability <ArrowRight size={18} aria-hidden />
+                </Link>
+              </div>
+            </FadeIn>
+          </div>
+        </section>
+
+        <MovingReviews />
+
+        <MovingFaq heading={c.faqHeading} faqs={c.faqs} />
+
+        <MovingClose
+          heading={c.close.heading}
+          text={c.close.text}
+        />
+      </main>
+
+      <Footer />
+      <StickyCallBar watchId="pricing-cta" quoteHref={MOVE_BOOK_HREF} />
+    </div>
+  )
+}

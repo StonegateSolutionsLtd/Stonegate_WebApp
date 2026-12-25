@@ -5,10 +5,13 @@ import ServicePage from '@/components/moving/ServicePage'
 import CityPage from '@/components/moving/CityPage'
 import GuidePage from '@/components/guides/GuidePage'
 import BurnabyPage from '@/components/pages/BurnabyPage'
+import AboutPage from '@/components/pages/AboutPage'
+import PricingPage from '@/components/pages/PricingPage'
+import ReviewsPage from '@/components/pages/ReviewsPage'
 import { SERVICE_PATHS, serviceFromStored, type MovingService, type StoredService } from '@/lib/moving-services'
 import { cityFromStored, type StoredCity } from '@/lib/seo/cities'
 import { guideFromStored, type StoredGuide } from '@/lib/guides'
-import type { BurnabyContent } from '@/lib/pages'
+import type { AboutContent, BurnabyContent, PricingContent, ReviewsContent } from '@/lib/pages'
 import type { CmsCollection } from './queries'
 
 /**
@@ -70,6 +73,9 @@ function toStored(kind: CmsCollection, doc: Record<string, unknown>): Record<str
 function renderPage(name: string, stored: Record<string, unknown>): ReactNode {
   switch (name) {
     case 'burnaby': return <BurnabyPage content={stored as unknown as BurnabyContent} />
+    case 'about': return <AboutPage content={stored as unknown as AboutContent} />
+    case 'pricing': return <PricingPage content={stored as unknown as PricingContent} />
+    case 'reviews': return <ReviewsPage content={stored as unknown as ReviewsContent} />
     default: return null
   }
 }

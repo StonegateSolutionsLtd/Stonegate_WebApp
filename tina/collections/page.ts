@@ -5,11 +5,15 @@ import { faqField, inlineText, photoField, validateHref } from './shared'
  * One-off pages. Each page has its own file in content/pages/<name>.json and its own template (its own set of
  * fields), because every one of these pages has a different layout. The layouts live in components/pages/.
  * Pages are edited here but not created or deleted: each one has its own route in app/.
+ * Prices, credentials (insurance, WorkSafeBC, the Google rating) and the Google reviews stay in code on purpose.
  */
 
 /** Site paths of the one-off pages, for "open this page" in the editor */
 const PAGE_PATHS: Record<string, string> = {
   burnaby: '/burnaby-movers',
+  about: '/about',
+  pricing: '/pricing/moving',
+  reviews: '/reviews',
 }
 
 const text = (name: string, label: string, required = true): TinaField => ({ type: 'string', name, label, required })
@@ -19,6 +23,11 @@ const seo: TinaField[] = [
   text('metaTitle', 'SEO title'),
   { ...area('metaDescription', 'Meta description') },
 ]
+const photoList = (name: string, label: string, extra: TinaField[] = []): TinaField => ({
+  type: 'object', name, label, list: true,
+  ui: { itemProps: (item: { alt?: string; caption?: string }) => ({ label: item?.caption || item?.alt || 'Photo' }) },
+  fields: [...(photoField('photo', 'Photo') as { fields: TinaField[] }).fields, ...extra],
+})
 const section = (name: string, label: string, fields: TinaField[]): TinaField => ({ type: 'object', name, label, required: true, fields })
 
 const burnaby: Template = {
@@ -87,6 +96,85 @@ const burnaby: Template = {
   ],
 }
 
+const about: Template = {
+  name: 'about',
+  label: 'About page',
+  fields: [
+    ...seo,
+    section('hero', 'Hero', [
+      text('eyebrow', 'Small label above the headline'),
+      text('line1', 'Headline (H1), first part'),
+      text('highlight', 'Headline (H1), highlighted part'),
+      area('intro', 'Intro'),
+      photoField('photo', 'Crew photo', { required: true }),
+    ]),
+    section('story', 'Our story', [
+      text('eyebrow', 'Small label'),
+      text('heading', 'Heading'),
+      text('highlight', 'Heading, highlighted part'),
+      { type: 'string', name: 'paragraphs', label: 'Paragraphs', list: true, ui: { component: 'textarea' } } as TinaField,
+      photoField('photo', 'Photo', { required: true }),
+    ]),
+    section('values', 'How we work on every move', [
+      ...heading(),
+      {
+        type: 'object', name: 'items', label: 'Cards', list: true,
+        ui: { itemProps: (item: { title?: string }) => ({ label: item?.title || 'Card' }) },
+        fields: [
+          {
+            type: 'string', name: 'icon', label: 'Icon', required: true,
+            options: [{ value: 'clock', label: 'Clock' }, { value: 'package', label: 'Package' }, { value: 'receipt', label: 'Receipt' }],
+          },
+          text('title', 'Title'),
+          area('text', 'Text'),
+          photoField('photo', 'Photo', { required: true }),
+        ],
+      },
+    ]),
+    section('process', 'How a move works', [
+      ...heading(),
+      area('intro', 'Intro'),
+      { type: 'string', name: 'included', label: 'Included in the hourly rate', list: true },
+      {
+        type: 'object', name: 'steps', label: 'Steps', list: true,
+        ui: { itemProps: (item: { title?: string }) => ({ label: item?.title || 'Step' }) },
+        fields: [text('title', 'Title'), area('text', 'Text')],
+      },
+    ]),
+    section('gallery', 'The team in action', [...heading(), photoList('photos', 'Photos', [text('caption', 'Caption', false)])]),
+    section('close', 'Closing call to action', [text('heading', 'Heading'), area('text', 'Text')]),
+  ],
+}
+
+const pricing: Template = {
+  name: 'pricing',
+  label: 'Moving prices page',
+  fields: [
+    ...seo,
+    { type: 'string', name: 'keywords', label: 'Target search phrases', list: true },
+    area('intro', 'Intro under the headline'),
+    section('estimate', '"What will my move cost" section', heading()),
+    section('bill', '"How your bill works" section', heading()),
+    section('includedSection', 'Included in the rate', [...heading(), { type: 'string', name: 'items', label: 'Included items', list: true }]),
+    text('faqHeading', 'FAQ heading'),
+    faqField,
+    section('close', 'Closing call to action', [text('heading', 'Heading'), area('text', 'Text')]),
+  ],
+}
+
+const reviews: Template = {
+  name: 'reviews',
+  label: 'Reviews page',
+  fields: [
+    ...seo,
+    text('eyebrow', 'Small label above the headline'),
+    text('line1', 'Headline (H1), first part'),
+    text('highlight', 'Headline (H1), highlighted part'),
+    area('intro', 'Intro'),
+    section('ask', '"Leave a review" section', [text('heading', 'Heading'), area('text', 'Text')]),
+  ],
+}
+
 export const pageCollection: Collection = {
   name: 'page',
   label: 'Pages',
@@ -96,5 +184,5 @@ export const pageCollection: Collection = {
     allowedActions: { create: false, delete: false },
     router: ({ document }) => PAGE_PATHS[document._sys.filename],
   },
-  templates: [burnaby],
+  templates: [burnaby, about, pricing, reviews],
 }
