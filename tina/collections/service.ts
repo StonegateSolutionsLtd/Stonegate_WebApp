@@ -48,6 +48,7 @@ export const serviceCollection: Collection = {
   fields: [
     {
       type: 'string', name: 'name', label: 'Service name (links and service lists)', required: true, isTitle: true,
+      description: 'Fill this in first: the other sections (H1, photos...) open only once it is set. For a new service it also makes the URL.',
       ui: { validate: validateTopLevelName },
     },
     {

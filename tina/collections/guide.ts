@@ -145,7 +145,10 @@ export const guideCollection: Collection = {
     }
   },
   fields: [
-    { type: 'string', name: 'title', label: 'H1 (one customer question or topic)', required: true, isTitle: true },
+    {
+      type: 'string', name: 'title', label: 'H1 (one customer question or topic)', required: true, isTitle: true,
+      description: 'Fill this in first: the other sections open only once it is set. It also makes the URL.',
+    },
     {
       type: 'string', name: 'metaTitle', label: 'SEO title', required: true,
       description: 'Used as is, no brand suffix. About 60 characters.',

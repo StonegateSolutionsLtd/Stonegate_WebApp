@@ -27,7 +27,10 @@ export const cityCollection: Collection = {
     localTip: { title: todo('local tip title'), text: todo('local tip text') },
   }),
   fields: [
-    { type: 'string', name: 'name', label: 'City name', required: true, isTitle: true },
+    {
+      type: 'string', name: 'name', label: 'City name', required: true, isTitle: true,
+      description: 'Fill this in first: the other sections open only once it is set. It also makes the URL.',
+    },
     { type: 'string', name: 'title', label: 'SEO title', required: true },
     { type: 'string', name: 'description', label: 'Meta description', required: true, ui: { component: 'textarea' } },
     { type: 'string', name: 'keywords', label: 'Target search phrases', list: true, required: true },

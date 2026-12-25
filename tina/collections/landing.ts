@@ -84,6 +84,7 @@ export const landingCollection: Collection = {
   fields: [
     {
       type: 'string', name: 'title', label: 'Page name (e.g. Piano movers in Vancouver)', required: true, isTitle: true,
+      description: 'Fill this in first: the other sections open only once it is set. It also makes the URL.',
       ui: { validate: validateTopLevelName },
     },
     { type: 'string', name: 'metaTitle', label: 'SEO title', required: true },
