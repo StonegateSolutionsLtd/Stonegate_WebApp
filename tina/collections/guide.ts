@@ -171,7 +171,7 @@ export const guideCollection: Collection = {
       description: 'Main target first. Commercial "movers in <city>" phrases belong to the service and city pages, not guides.',
     },
     inlineText('answer', 'Direct answer (under the H1)', { required: true }),
-    { type: 'string', name: 'takeaways', label: 'Key takeaways (3-5 one-line facts)', list: true, required: true },
+    { type: 'string', name: 'takeaways', label: 'Key takeaways (3-5 one-line facts)', list: true, description: 'Shown under the answer when there are any.' },
     {
       type: 'object', name: 'hero', label: 'Hero photo', required: true, fields: [
         { type: 'image', name: 'src', label: 'Image', required: true },

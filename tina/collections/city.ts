@@ -45,14 +45,14 @@ export const cityCollection: Collection = {
         { type: 'string', name: 'line2', label: 'Second line', required: true },
       ],
     },
-    inlineText('lead', 'Lead paragraph', { required: true }),
+    inlineText('lead', 'Lead paragraph', { description: 'Needed unless the city has its own page (Own page above). Links: [link text](/path).' }),
     { type: 'string', name: 'movingHeading', label: '"Moving in this city" heading', description: 'Different on every page.' },
-    inlineText('moving', '"Moving in this city" text', { required: true }),
+    inlineText('moving', '"Moving in this city" text', { description: 'Needed unless the city has its own page (Own page above). Links: [link text](/path).' }),
     refList('services', 'Most relevant services (3-4)', 'service'),
     {
-      type: 'object', name: 'localTip', label: 'Local tip', required: true, fields: [
-        { type: 'string', name: 'title', label: 'Title', required: true },
-        inlineText('text', 'Text', { required: true }),
+      type: 'object', name: 'localTip', label: 'Local tip', description: 'Needed unless the city has its own page.', fields: [
+        { type: 'string', name: 'title', label: 'Title' },
+        inlineText('text', 'Text'),
       ],
     },
     { type: 'string', name: 'neighbourhoods', label: 'Neighbourhoods', list: true },
