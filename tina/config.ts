@@ -18,8 +18,10 @@ export default defineConfig({
   // /admin is the Supabase dispatch admin, so the CMS editor lives at /cms
   build: { outputFolder: 'cms', publicFolder: 'public' },
 
-  // Git-backed media: uploads are committed to public/uploads through the same pull request as the edit
-  media: { tina: { publicFolder: 'public', mediaRoot: 'uploads' } },
+  // Git-backed media rooted at public/ itself, so existing paths like /apartment/photo.png round-trip unchanged.
+  // (A mediaRoot such as 'uploads' makes Tina rewrite every saved image path to /uploads/..., breaking them.)
+  // New uploads go wherever the editor puts them in the media manager; ask the agency to use the uploads/ folder.
+  media: { tina: { publicFolder: 'public', mediaRoot: '' } },
 
   schema: {
     collections: [serviceCollection, cityCollection, guideCollection],
