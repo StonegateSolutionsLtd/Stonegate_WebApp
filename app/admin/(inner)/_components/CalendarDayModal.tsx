@@ -1,4 +1,5 @@
 'use client'
+import Link from 'next/link'
 import type { CalendarJob } from '@/lib/types'
 import { SIZE_SHORT, TYPE_STYLE, formatTime } from './calendarJobDisplay'
 
@@ -27,7 +28,12 @@ export default function CalendarDayModal({ date, jobs, onClose, onSelectJob }: P
       <div style={{ background: 'white', borderRadius: '16px', width: '100%', maxWidth: '480px', overflow: 'hidden', boxShadow: '0 20px 60px rgba(0,0,0,0.2)' }}>
         <div style={{ background: '#431858', padding: '16px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span style={{ color: 'white', fontWeight: 700, fontSize: '15px' }}>{formatDateLabel(date)}</span>
+          <span style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          {jobs.length > 0 && (
+            <Link href={`/admin/dispatch/${date}`} style={{ background: 'white', color: '#431858', borderRadius: '8px', padding: '6px 12px', fontSize: '13px', fontWeight: 700, textDecoration: 'none' }}>Dispatch this day</Link>
+          )}
           <button onClick={onClose} style={{ background: 'transparent', border: 'none', color: 'rgba(255,255,255,0.7)', fontSize: '20px', cursor: 'pointer', lineHeight: 1 }}>×</button>
+          </span>
         </div>
 
         <div style={{ padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: '8px', maxHeight: '70vh', overflowY: 'auto' }}>

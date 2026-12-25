@@ -188,6 +188,12 @@ export interface CalendarJob {
   customer_phone: string | null
   /** When the crew must be at the truck, set by hand ("HH:MM:SS"); null = worked out from the drive time */
   truck_time: string | null
+  /** The earlier job the same day whose crew comes straight to this one */
+  previous_job_id: string | null
+  /** '16 ft' or '26 ft' */
+  truck: string | null
+  /** What the customer wrote when booking, copied from the order and editable here; shown to the crew */
+  customer_notes: string | null
   size: ApartmentSize | null
   customer_name: string | null
   notes: string | null

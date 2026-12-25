@@ -314,16 +314,41 @@ function mapsLink(query: string) {
   return `https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(query)}`
 }
 
+/**
+ * The crew message as it reads in WhatsApp. Line breaks are real <br>s: phone mail apps ignore `white-space: pre-wrap`
+ * and would run the lines together, so copying it on a phone would lose them.
+ */
 function dispatchBlock(text: string) {
-  return `<div style="white-space: pre-wrap; font-size: 15px; line-height: 1.55; color: #111827; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; margin-top: 16px;">${esc(text)}</div>`
+  return `<div style="font-size: 15px; line-height: 1.55; color: #111827; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; margin-top: 16px;">${esc(text).split('\n').join('<br>')}</div>`
 }
 
-function directions(details: DispatchDetails) {
+/** Opens WhatsApp with the message typed in, to pick the crew group and send: the easy way on a phone */
+function whatsAppButton(text: string) {
+  return `
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top: 12px;">
+        <tr><td style="border-radius: 8px; background: #25D366;">
+          <a href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" style="display: block; padding: 14px 16px; color: #ffffff; font-size: 16px; font-weight: 700; text-decoration: none; text-align: center; border-radius: 8px;">Open in WhatsApp</a>
+        </td></tr>
+      </table>`
+}
+
+/** Map buttons for the day: where the crew starts, then each job's pickup and drop-off */
+function directions(run: DispatchDetails[]) {
+  const several = run.length > 1
+  const first = run[0]
   const stops = [
-    // The parking lot's exact spot: a search for its name and address can land on the wrong place
-    { label: 'Truck location', address: `${DEPOT.coords[1]},${DEPOT.coords[0]}` },
-    { label: details.jobType === 'junk_removal' ? 'Job address' : 'Pickup address', address: details.pickupAddress },
-    { label: 'Drop-off address', address: details.dropoffAddress },
+    // A crew coming from an earlier job starts at its drop-off. The parking lot by its exact spot: a search for its
+    // name and address can land on the wrong place.
+    first.chain
+      ? { label: 'previous job drop-off', address: first.chain.fromAddress }
+      : { label: 'Truck location', address: `${DEPOT.coords[1]},${DEPOT.coords[0]}` },
+    ...run.flatMap((d, i) => {
+      const job = several ? `Job ${i + 1} ` : ''
+      return [
+        { label: `${job}${d.jobType === 'junk_removal' ? 'address' : 'pickup'}`, address: d.pickupAddress },
+        { label: `${job}drop-off`, address: d.dropoffAddress },
+      ]
+    }),
   ].filter((s): s is { label: string; address: string } => !!s.address)
   // One full-width button per stop, big enough to tap on a phone. Tables, since email apps ignore most layout CSS.
   return `
@@ -339,21 +364,23 @@ function directions(details: DispatchDetails) {
  * To a mover: `assigned` when they are put on a job (or made its lead), `reminder` at 9 AM the day before.
  * Everyone gets the same crew message as the WhatsApp group.
  */
-export async function sendMoverJobEmail({ to, name, details, isLead, kind, today }: {
+export async function sendMoverJobEmail({ to, name, run, isLead, kind, today }: {
   to: string
   name: string
-  details: DispatchDetails
+  /** The jobs this crew does that day, in order; usually one. Several go out as one email. */
+  run: DispatchDetails[]
   isLead: boolean
   kind: 'assigned' | 'reminder'
   today: string
 }) {
   const resend = new Resend(process.env.RESEND_API_KEY)
-  const word = jobWord(details.jobType)
+  const details = run[0]
+  const word = run.length > 1 ? `${run.length} jobs` : jobWord(details.jobType)
   const day = dayLabel(details.date)
-  const truck = details.truck ? `, be at the truck at ${timeLabel(details.truck.time)}` : ''
+  const truck = details.truck && !details.chain ? `, be at the truck at ${timeLabel(details.truck.time)}` : ''
   const heading = kind === 'reminder'
-    ? `Reminder: your ${word} is tomorrow`
-    : isLead ? `You're the team lead for a ${word} on ${day}` : `You're on a ${word} on ${day}`
+    ? `Reminder: ${run.length > 1 ? `your ${word} are` : `your ${word} is`} tomorrow`
+    : isLead ? `You're the team lead for ${run.length > 1 ? word : `a ${word}`} on ${day}` : `You're on ${run.length > 1 ? word : `a ${word}`} on ${day}`
   const subject = kind === 'reminder'
     ? `Reminder: ${word} tomorrow${truck}`
     : `${isLead ? 'Team lead: ' : ''}${word.charAt(0).toUpperCase() + word.slice(1)} on ${day}${truck}`
@@ -362,8 +389,8 @@ export async function sendMoverJobEmail({ to, name, details, isLead, kind, today
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px;">
       <h2 style="color: #1a1a1a; border-bottom: 2px solid #e5e7eb; padding-bottom: 12px;">${esc(heading)}</h2>
       <p style="color: #374151; margin-top: 16px;">Hi ${esc(name)},</p>
-      ${dispatchBlock(dispatchText(details, { today }))}
-      ${directions(details)}
+      ${dispatchBlock(dispatchText(run, { today }))}
+      ${directions(run)}
       <p style="color: #374151; margin-top: 20px;">If you can't make it, call or text ${CONTACT_PHONES[0]} as soon as possible.</p>
       ${EMAIL_FOOTER}
     </div>
@@ -378,35 +405,40 @@ export async function sendMoverJobEmail({ to, name, details, isLead, kind, today
 }
 
 export interface DispatchReminderJob {
-  details: DispatchDetails
+  /** The jobs one crew does back to back, in order; usually one */
+  run: DispatchDetails[]
   crewText: string
   issues: string[]
   /** Crew members with no email on file, so the WhatsApp message is their only notice */
   noEmail: string[]
-  jobId: string
 }
 
 /** To orders@ at 9 AM the day before: send tomorrow's crew messages, with each one ready to copy */
 export async function sendDispatchReminder(jobs: DispatchReminderJob[]) {
   const resend = new Resend(process.env.RESEND_API_KEY)
   const cards = jobs.map(j => {
+    const first = j.run[0]
+    const names = j.run.map(d => d.customerName || 'Job').join(' + ')
+    const what = j.run.length > 1 ? `${j.run.length} jobs, same crew` : jobWord(first.jobType)
     return `
       <div style="border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px 16px; margin-top: 16px;">
-        <div style="font-size: 16px; font-weight: 700; color: #111827;">${esc(j.details.customerName || 'Job')}
-          <span style="font-weight: 400; color: #6b7280; font-size: 13px;">&nbsp;${esc(jobWord(j.details.jobType))}${j.details.startTime ? `, starts ${timeLabel(j.details.startTime)}` : ''}</span></div>
+        <div style="font-size: 16px; font-weight: 700; color: #111827;">${esc(names)}
+          <span style="font-weight: 400; color: #6b7280; font-size: 13px;">&nbsp;${esc(what)}${first.startTime ? `, starts ${timeLabel(first.startTime)}` : ''}</span></div>
         ${j.issues.length ? `<p style="margin: 10px 0 0; padding: 8px 12px; background: #fef2f2; color: #991b1b; border-radius: 6px; font-size: 13px;">Fix before sending: ${esc(j.issues.join('. '))}.</p>` : ''}
         ${j.noEmail.length ? `<p style="margin: 10px 0 0; font-size: 13px; color: #6b7280;">No email on file for ${esc(j.noEmail.join(', '))}, so they only get the WhatsApp message.</p>` : ''}
         ${dispatchBlock(j.crewText)}
+        ${whatsAppButton(j.crewText)}
         <a href="${SITE_URL}/admin/calendar" style="display: inline-block; margin-top: 12px; font-size: 13px; color: #431858; font-weight: 600;">Open the calendar</a>
       </div>`
   }).join('')
 
+  const total = jobs.reduce((n, j) => n + j.run.length, 0)
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px;">
       <h2 style="color: #1a1a1a; border-bottom: 2px solid #e5e7eb; padding-bottom: 12px;">Send tomorrow's crew messages</h2>
       <p style="color: #374151; margin-top: 16px;">
-        ${jobs.length === 1 ? 'There is 1 job' : `There are ${jobs.length} jobs`} tomorrow, ${esc(dayLabel(jobs[0].details.date))}.
-        Copy each message below into the crew's WhatsApp group. Movers with an email on file also got their reminder by email this morning.
+        ${total === 1 ? 'There is 1 job' : `There are ${total} jobs`} tomorrow, ${esc(dayLabel(jobs[0].run[0].date))}${jobs.length < total ? `, in ${jobs.length} message${jobs.length === 1 ? '' : 's'} (jobs one crew does back to back are in one message)` : ''}.
+        Tap Open in WhatsApp under each message and pick the crew group, or copy the message. Movers with an email on file also got their reminder by email this morning.
       </p>
       ${cards}
       ${EMAIL_FOOTER}
@@ -415,7 +447,7 @@ export async function sendDispatchReminder(jobs: DispatchReminderJob[]) {
   return resend.emails.send({
     from: process.env.RESEND_FROM_EMAIL!,
     to: FOLLOW_UP_INBOX,
-    subject: `Send the crew messages for tomorrow (${jobs.length} job${jobs.length === 1 ? '' : 's'})`,
+    subject: `Send the crew messages for tomorrow (${total} job${total === 1 ? '' : 's'})`,
     html,
   })
 }

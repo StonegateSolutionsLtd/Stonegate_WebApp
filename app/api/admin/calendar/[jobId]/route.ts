@@ -11,11 +11,6 @@ function normalizeDuration(value: unknown): number | null {
   return Math.round(mins)
 }
 
-/** "HH:MM" or "HH:MM:SS", else null */
-function normalizeTime(value: unknown): string | null {
-  return typeof value === 'string' && /^\d{2}:\d{2}(:\d{2})?$/.test(value) ? value.slice(0, 5) : null
-}
-
 export async function PATCH(
   request: NextRequest,
   { params }: { params: Promise<{ jobId: string }> }
@@ -30,7 +25,7 @@ export async function PATCH(
 
   const {
     job_type, event_date, event_time, is_subcontract, company_name,
-    pickup_address, dropoff_address, customer_phone, truck_time, size, customer_name, notes, lead_source, amount_paid, duration_minutes,
+    pickup_address, dropoff_address, customer_phone, customer_notes, size, customer_name, notes, lead_source, amount_paid, duration_minutes,
   } = body
 
   if (!VALID_JOB_TYPES.includes(job_type as CalendarJobType)) {
@@ -41,9 +36,14 @@ export async function PATCH(
   }
 
   const supabase = createServiceClient()
+  // Crews are set per day (Dispatch); a job moved to another day leaves its crew there
+  const { data: before } = await supabase.from('calendar_jobs').select('event_date').eq('id', jobId).maybeSingle()
+  const movedDay = !!before && before.event_date !== event_date
+
   const { error } = await supabase
     .from('calendar_jobs')
     .update({
+      ...(movedDay ? { previous_job_id: null, truck_time: null } : {}),
       job_type,
       event_date,
       event_time: event_time || null,
@@ -52,7 +52,7 @@ export async function PATCH(
       pickup_address: pickup_address || null,
       dropoff_address: job_type === 'moving' ? (dropoff_address || null) : null,
       customer_phone: customer_phone || null,
-      truck_time: normalizeTime(truck_time),
+      customer_notes: typeof customer_notes === 'string' && customer_notes.trim() ? customer_notes.trim() : null,
       size: size || null,
       customer_name: customer_name || null,
       notes: notes || null,
@@ -65,6 +65,10 @@ export async function PATCH(
   if (error) {
     console.error('Calendar job update error:', error)
     return NextResponse.json({ error: 'Failed to update calendar job' }, { status: 500 })
+  }
+  if (movedDay) {
+    const { error: unlink } = await supabase.from('calendar_jobs').update({ previous_job_id: null }).eq('previous_job_id', jobId)
+    if (unlink) console.error('Crew unlink error:', unlink)
   }
 
   return NextResponse.json({ ok: true })

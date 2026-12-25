@@ -11,9 +11,21 @@ function normalizeDuration(value: unknown): number | null {
   return Math.round(mins)
 }
 
-/** "HH:MM" or "HH:MM:SS", else null */
-function normalizeTime(value: unknown): string | null {
-  return typeof value === 'string' && /^\d{2}:\d{2}(:\d{2})?$/.test(value) ? value.slice(0, 5) : null
+/** The jobs on one day (`?date=YYYY-MM-DD`), earliest first: the choices for "same crew as an earlier job" */
+export async function GET(request: NextRequest) {
+  const date = request.nextUrl.searchParams.get('date') ?? ''
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return NextResponse.json({ error: 'Invalid date' }, { status: 400 })
+  const supabase = createServiceClient()
+  const { data, error } = await supabase
+    .from('calendar_jobs')
+    .select('id, job_type, event_time, customer_name, pickup_address, dropoff_address, truck')
+    .eq('event_date', date)
+    .order('event_time', { ascending: true, nullsFirst: false })
+  if (error) {
+    console.error('Calendar day list error:', error)
+    return NextResponse.json({ error: 'Failed to load the day' }, { status: 500 })
+  }
+  return NextResponse.json({ jobs: data ?? [] })
 }
 
 export async function POST(request: NextRequest) {
@@ -26,7 +38,7 @@ export async function POST(request: NextRequest) {
 
   const {
     job_type, event_date, event_time, is_subcontract, company_name,
-    pickup_address, dropoff_address, customer_phone, truck_time, size, customer_name, notes, lead_source, amount_paid, order_id, service_order_id, duration_minutes,
+    pickup_address, dropoff_address, customer_phone, customer_notes, size, customer_name, notes, lead_source, amount_paid, order_id, service_order_id, duration_minutes,
   } = body
 
   if (!VALID_JOB_TYPES.includes(job_type as CalendarJobType)) {
@@ -49,7 +61,7 @@ export async function POST(request: NextRequest) {
       pickup_address: pickup_address || null,
       dropoff_address: job_type === 'moving' ? (dropoff_address || null) : null,
       customer_phone: customer_phone || null,
-      truck_time: normalizeTime(truck_time),
+      customer_notes: typeof customer_notes === 'string' && customer_notes.trim() ? customer_notes.trim() : null,
       size: size || null,
       customer_name: customer_name || null,
       notes: notes || null,
