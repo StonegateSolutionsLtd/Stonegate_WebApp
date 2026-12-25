@@ -9,9 +9,15 @@
   "lead": "",
   "moving": "",
   "services": [
-    "apartment",
-    "residential",
-    "packing"
+    {
+      "service": "content/services/apartment.json"
+    },
+    {
+      "service": "content/services/residential.json"
+    },
+    {
+      "service": "content/services/packing.json"
+    }
   ],
   "localTip": {
     "title": "",
@@ -29,10 +35,18 @@
   ],
   "faqs": [],
   "nearby": [
-    "vancouver",
-    "new-westminster",
-    "coquitlam",
-    "richmond"
+    {
+      "city": "content/cities/vancouver.json"
+    },
+    {
+      "city": "content/cities/new-westminster.json"
+    },
+    {
+      "city": "content/cities/coquitlam.json"
+    },
+    {
+      "city": "content/cities/richmond.json"
+    }
   ],
   "order": 30
 }

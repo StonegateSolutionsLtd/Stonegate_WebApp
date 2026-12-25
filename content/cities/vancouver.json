@@ -14,10 +14,18 @@
   "movingHeading": "In Vancouver, the Building Sets the Schedule",
   "moving": "Towers in Downtown, Yaletown and the West End book elevators and loading bays in fixed windows, so we plan the crew around your slot rather than the other way round. Kitsilano and East Van character houses bring a different puzzle: narrow front stairs, basement suites and street-only parking. Condo moves follow our [apartment and condo moving](/apartment-moving) process, and the [Vancouver condo moving checklist](/guides/vancouver-condo-moving-checklist) covers what to book with your strata first. Moving a whole house? See [how long a house move takes](/guides/how-long-does-it-take-to-move-a-house).",
   "services": [
-    "apartment",
-    "residential",
-    "office",
-    "packing"
+    {
+      "service": "content/services/apartment.json"
+    },
+    {
+      "service": "content/services/residential.json"
+    },
+    {
+      "service": "content/services/office.json"
+    },
+    {
+      "service": "content/services/packing.json"
+    }
   ],
   "localTip": {
     "title": "Moving in or out of a Vancouver high-rise?",
@@ -54,10 +62,18 @@
     }
   ],
   "nearby": [
-    "burnaby",
-    "north-vancouver",
-    "richmond",
-    "new-westminster"
+    {
+      "city": "content/cities/burnaby.json"
+    },
+    {
+      "city": "content/cities/north-vancouver.json"
+    },
+    {
+      "city": "content/cities/richmond.json"
+    },
+    {
+      "city": "content/cities/new-westminster.json"
+    }
   ],
   "photo": {
     "src": "/guides/vancouver-west-end-condo-towers.jpg",

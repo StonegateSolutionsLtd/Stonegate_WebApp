@@ -1,4 +1,4 @@
-import { cachedCollection, readCollection } from './content'
+import { cachedCollection, linkedSlugs, readCollection } from './content'
 import type { Faq, SeoImage } from './seo/site'
 
 /**
@@ -32,7 +32,13 @@ export interface LandingContent {
 
 /** Turns a stored landing page into what the page renders (also used by the CMS live preview) */
 export function landingFromStored(slug: string, stored: Omit<LandingContent, 'slug'>): LandingContent {
-  return { ...stored, slug, sections: stored.sections ?? [] }
+  // Service and city links are stored as [{ service: 'content/services/x.json' }]: the sections only need the slugs
+  const sections = (stored.sections ?? []).map(block => {
+    if (block._template === 'services') return { ...block, services: linkedSlugs(block.services, 'service') }
+    if (block._template === 'cities') return { ...block, cities: linkedSlugs(block.cities, 'city') }
+    return block
+  })
+  return { ...stored, slug, sections }
 }
 
 export const getLandingPages = cachedCollection('landing', (): LandingContent[] =>

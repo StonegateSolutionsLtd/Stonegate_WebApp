@@ -103,17 +103,35 @@
     "text": "Packing runs at the same hourly rate as the move, with materials extra; see the [moving rates](/pricing/moving). It is most often added to a [residential move](/residential-moving) or an [apartment move](/apartment-moving), and it is a big part of a [senior move](/senior-moving) when someone is downsizing. Moving out of the region? Pair it with [long-distance moving](/long-distance-moving) so everything is boxed before the truck leaves. Packed boxes also make the move itself faster; see [what makes a move take longer](/guides/how-long-does-it-take-to-move-a-house)."
   },
   "relatedServices": [
-    "residential",
-    "apartment",
-    "senior",
-    "long-distance"
+    {
+      "service": "content/services/residential.json"
+    },
+    {
+      "service": "content/services/apartment.json"
+    },
+    {
+      "service": "content/services/senior.json"
+    },
+    {
+      "service": "content/services/long-distance.json"
+    }
   ],
   "cities": [
-    "vancouver",
-    "burnaby",
-    "north-vancouver",
-    "west-vancouver",
-    "richmond"
+    {
+      "city": "content/cities/vancouver.json"
+    },
+    {
+      "city": "content/cities/burnaby.json"
+    },
+    {
+      "city": "content/cities/north-vancouver.json"
+    },
+    {
+      "city": "content/cities/west-vancouver.json"
+    },
+    {
+      "city": "content/cities/richmond.json"
+    }
   ],
   "heading": {
     "line1": "Packing",

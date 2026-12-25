@@ -13,9 +13,15 @@
   "movingHeading": "West Van: Long Driveways, Fine Furniture, a Long Drive Back",
   "moving": "West Vancouver is one of our longest regular drives, and the afternoon trip back over the bridge is the slowest leg we plan for. The homes make the planning worth it: British Properties and Caulfeild houses with long, steep driveways, Ambleside and Dundarave condos, and downsizing moves from a family house to something smaller. Downsizing? See [senior moving](/senior-moving). Art, antiques and pianos come under [specialty moving](/specialty-moving), and [moving prices](/pricing/moving) explains how the travel fee is added.",
   "services": [
-    "senior",
-    "specialty",
-    "packing"
+    {
+      "service": "content/services/senior.json"
+    },
+    {
+      "service": "content/services/specialty.json"
+    },
+    {
+      "service": "content/services/packing.json"
+    }
   ],
   "localTip": {
     "title": "Downsizing?",
@@ -42,9 +48,15 @@
     }
   ],
   "nearby": [
-    "north-vancouver",
-    "vancouver",
-    "lions-bay"
+    {
+      "city": "content/cities/north-vancouver.json"
+    },
+    {
+      "city": "content/cities/vancouver.json"
+    },
+    {
+      "city": "content/cities/lions-bay.json"
+    }
   ],
   "photo": {
     "src": "/locations/west-vancouver.jpg",

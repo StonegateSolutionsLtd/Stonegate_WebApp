@@ -1,18 +1,11 @@
 import type { Collection, Template } from 'tinacms'
-import { CITY_OPTIONS } from './cities-options'
-import { faqField, inlineText, photoField, pickList, SERVICE_OPTIONS } from './shared'
+import { slugify, validateTopLevelName } from './paths'
+import { faqField, inlineText, photoField, refList } from './shared'
 
 /**
  * Landing pages editors create themselves, served at /<file-name>. A hero plus sections picked from the site's
  * existing designs (components/pages/LandingPage.tsx), so new pages always match the rest of the site.
  */
-
-/** Top-level paths that already belong to the site: a landing page must not take one */
-const RESERVED = new Set([
-  'about', 'admin', 'agent', 'api', 'apartment-moving', 'blog', 'burnaby-movers', 'cms', 'commercial-moving',
-  'font-preview', 'guides', 'junk-removal', 'locations', 'long-distance-moving', 'moving', 'office-moving', 'order',
-  'packing-services', 'pricing', 'residential-moving', 'reviews', 'senior-moving', 'specialty-moving', 'uploads',
-])
 
 const isoDate = (value?: string) => (value && !/^\d{4}-\d{2}-\d{2}$/.test(value) ? 'Use YYYY-MM-DD' : undefined)
 
@@ -32,7 +25,7 @@ const sections: Template[] = [
     ui: { itemProps: (item: { heading?: string }) => ({ label: `Services: ${item?.heading ?? ''}` }) },
     fields: [
       { type: 'string', name: 'heading', label: 'Heading (H2)', required: true },
-      pickList('services', 'Services to show', SERVICE_OPTIONS),
+      refList('services', 'Services to show', 'service'),
     ],
   },
   {
@@ -55,7 +48,7 @@ const sections: Template[] = [
     ui: { itemProps: (item: { heading?: string }) => ({ label: `Cities: ${item?.heading ?? ''}` }) },
     fields: [
       { type: 'string', name: 'heading', label: 'Heading (H2)', required: true },
-      pickList('cities', 'Cities to link', CITY_OPTIONS),
+      refList('cities', 'Cities to link', 'city'),
     ],
   },
   {
@@ -76,7 +69,7 @@ export const landingCollection: Collection = {
   ui: {
     router: ({ document }) => `/${document._sys.filename}`,
     filename: {
-      slugify: (values: { title?: string }) => (values?.title ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+      slugify: (values: { title?: string }) => slugify(values?.title),
       description: 'The file name is the URL: /<file-name>, e.g. piano-movers-vancouver. Do not rename a published page.',
     },
   },
@@ -84,12 +77,7 @@ export const landingCollection: Collection = {
   fields: [
     {
       type: 'string', name: 'title', label: 'Page name (e.g. Piano movers in Vancouver)', required: true, isTitle: true,
-      ui: {
-        validate: (value?: string) => {
-          const slug = (value ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
-          return RESERVED.has(slug) ? `"/${slug}" is already a page on the site: choose another name` : undefined
-        },
-      },
+      ui: { validate: validateTopLevelName },
     },
     { type: 'string', name: 'metaTitle', label: 'SEO title', required: true },
     { type: 'string', name: 'metaDescription', label: 'Meta description', required: true, ui: { component: 'textarea' } },

@@ -111,16 +111,32 @@
     "text": "Long-distance moves are quoted as one flat price for the route, so send us both addresses and your dates. Only moving across the region? A [local move](/moving) billed by the hour is usually the better fit; see the [moving rates](/pricing/moving). Want everything boxed before the truck leaves? Add [packing services](/packing-services). Bringing a piano or a safe? See [specialty moving](/specialty-moving)."
   },
   "relatedServices": [
-    "packing",
-    "specialty",
-    "residential",
-    "local"
+    {
+      "service": "content/services/packing.json"
+    },
+    {
+      "service": "content/services/specialty.json"
+    },
+    {
+      "service": "content/services/residential.json"
+    },
+    {
+      "service": "content/services/local.json"
+    }
   ],
   "cities": [
-    "vancouver",
-    "burnaby",
-    "surrey",
-    "coquitlam"
+    {
+      "city": "content/cities/vancouver.json"
+    },
+    {
+      "city": "content/cities/burnaby.json"
+    },
+    {
+      "city": "content/cities/surrey.json"
+    },
+    {
+      "city": "content/cities/coquitlam.json"
+    }
   ],
   "heading": {
     "line1": "Long-Distance",

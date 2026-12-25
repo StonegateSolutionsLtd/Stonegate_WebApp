@@ -1,6 +1,6 @@
 import type { Faq, SeoImage } from './site'
 import { TRAVEL_RATE_PER_HOUR } from '@/lib/travel-fee-info'
-import { cachedCollection, readCollection } from '@/lib/content'
+import { cachedCollection, linkedSlugs, readCollection } from '@/lib/content'
 
 export interface PhotoCredit {
   /** e.g. 'Leoboudv / Wikimedia Commons' */
@@ -48,7 +48,7 @@ export interface City {
   /** Links to related pages are written inline as [text](/path) */
   moving: string
   /** The 3-4 moving services most relevant here, as service slugs */
-  services: ('local' | 'residential' | 'commercial' | 'office' | 'packing' | 'apartment' | 'long-distance' | 'senior' | 'specialty')[]
+  services: string[]
   localTip: { title: string; text: string }
   neighbourhoods: string[]
   faqs: Faq[]
@@ -82,13 +82,24 @@ const HERO_PHOTOS: SeoImage[] = [
 
 /** City content lives in content/cities/<slug>.json (edited by hand or in TinaCMS); the file name is the slug */
 /** A city as stored in content/cities/<slug>.json */
-export type StoredCity = Omit<City, 'slug' | 'heading'> & { heading?: { line1: string; line2: string }; order?: number }
+export type StoredCity = Omit<City, 'slug' | 'heading' | 'services' | 'nearby'> & {
+  heading?: { line1: string; line2: string }
+  services?: unknown
+  nearby?: unknown
+  order?: number
+}
 
 /** Turns a stored city into what the page renders (also used by the CMS live preview for unsaved edits) */
 export function cityFromStored(slug: string, stored: StoredCity): City {
-  const { heading, ...rest } = stored
+  const { heading, services, nearby, ...rest } = stored
   delete rest.order
-  return { ...rest, slug, ...(heading ? { heading: [heading.line1, heading.line2] } : {}) } as City
+  return {
+    ...rest,
+    slug,
+    ...(heading ? { heading: [heading.line1, heading.line2] } : {}),
+    services: linkedSlugs(services, 'service'),
+    nearby: linkedSlugs(nearby, 'city'),
+  } as City
 }
 
 /** All cities, in their display order */

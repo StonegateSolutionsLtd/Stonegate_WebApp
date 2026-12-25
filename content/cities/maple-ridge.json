@@ -13,9 +13,15 @@
   "movingHeading": "Maple Ridge Is One of Our Regular Runs",
   "moving": "Maple Ridge is about half an hour from our truck. Moves here run from Town Centre apartments and Albion townhouses to Silver Valley homes and rural lots out toward Whonnock and Websters Corners, where garages, sheds and patio sets are part of the load. Houses follow our [residential moving](/residential-moving) process, [what size moving truck you need](/guides/what-size-moving-truck-do-i-need) helps you size the job, and [long-distance moving](/long-distance-moving) covers moves on to Mission, Abbotsford and beyond.",
   "services": [
-    "residential",
-    "packing",
-    "long-distance"
+    {
+      "service": "content/services/residential.json"
+    },
+    {
+      "service": "content/services/packing.json"
+    },
+    {
+      "service": "content/services/long-distance.json"
+    }
   ],
   "localTip": {
     "title": "Garage and patio too?",
@@ -43,9 +49,15 @@
     }
   ],
   "nearby": [
-    "pitt-meadows",
-    "port-coquitlam",
-    "langley"
+    {
+      "city": "content/cities/pitt-meadows.json"
+    },
+    {
+      "city": "content/cities/port-coquitlam.json"
+    },
+    {
+      "city": "content/cities/langley.json"
+    }
   ],
   "photo": {
     "src": "/locations/maple-ridge.jpg",

@@ -13,9 +13,15 @@
   "movingHeading": "Three Delta Communities, Three Different Drives",
   "moving": "Delta is really three towns. North Delta sits right beside Surrey, about 12 minutes from our truck. Ladner and Tsawwassen are across the farmland to the south, closer to half an hour, and moves from there to Richmond or Vancouver go through the George Massey Tunnel. Delta housing is mostly detached homes and townhouses, which our [residential moving](/residential-moving) page covers; our guide to [how long a house move takes](/guides/how-long-does-it-take-to-move-a-house) helps you plan the day.",
   "services": [
-    "residential",
-    "packing",
-    "apartment"
+    {
+      "service": "content/services/residential.json"
+    },
+    {
+      "service": "content/services/packing.json"
+    },
+    {
+      "service": "content/services/apartment.json"
+    }
   ],
   "localTip": {
     "title": "Ladner or Tsawwassen to Richmond?",
@@ -41,9 +47,15 @@
     }
   ],
   "nearby": [
-    "richmond",
-    "surrey",
-    "white-rock"
+    {
+      "city": "content/cities/richmond.json"
+    },
+    {
+      "city": "content/cities/surrey.json"
+    },
+    {
+      "city": "content/cities/white-rock.json"
+    }
   ],
   "photo": {
     "src": "/locations/delta.jpg",

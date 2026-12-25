@@ -1,24 +1,38 @@
 import type { Collection } from 'tinacms'
-import { SERVICE_PATHS_FOR_CMS } from './paths'
-import { CITY_OPTIONS } from './cities-options'
-import { faqField, inlineText, photoField, pickList, SERVICE_OPTIONS } from './shared'
+import { servicePath, slugify, validateTopLevelName } from './paths'
+import { faqField, inlineText, photoField, refList } from './shared'
 
 /**
- * The moving service pages (/moving, /residential-moving, ...). Every page uses the same template,
- * components/moving/ServicePage.tsx; this file only describes its content. Each page has its own route,
- * so service pages are edited here but not created or deleted (new pages use the Landing pages collection).
+ * The moving service pages. Every page uses the same template, components/moving/ServicePage.tsx; this file only
+ * describes its content. The 9 original services keep their addresses (/moving, /residential-moving, ...);
+ * services created here are served at /<file-name>. Services are not deleted here: other pages link to them.
  */
+const isoDate = (value?: string) => (value && !/^\d{4}-\d{2}-\d{2}$/.test(value) ? 'Use YYYY-MM-DD' : undefined)
+
 export const serviceCollection: Collection = {
   name: 'service',
   label: 'Service pages',
   path: 'content/services',
   format: 'json',
   ui: {
-    allowedActions: { create: false, delete: false },
-    router: ({ document }) => SERVICE_PATHS_FOR_CMS[document._sys.filename],
+    allowedActions: { create: true, delete: false },
+    router: ({ document }) => servicePath(document._sys.filename),
+    filename: {
+      slugify: (values: { name?: string }) => slugify(values?.name),
+      description: 'For a new service the file name is its URL: /<file-name>, e.g. piano-moving. Never rename an existing one.',
+    },
   },
+  defaultItem: () => ({ order: 1000, updated: new Date().toISOString().slice(0, 10) }),
   fields: [
-    { type: 'string', name: 'name', label: 'Service name (links and service lists)', required: true, isTitle: true },
+    {
+      type: 'string', name: 'name', label: 'Service name (links and service lists)', required: true, isTitle: true,
+      ui: { validate: validateTopLevelName },
+    },
+    {
+      type: 'string', name: 'updated', label: 'Last substantive update (YYYY-MM-DD)',
+      description: 'Used in the sitemap for services created here. Change it when the content changes in a way readers would notice.',
+      ui: { validate: isoDate },
+    },
     { type: 'string', name: 'metaTitle', label: 'SEO title', required: true },
     { type: 'string', name: 'metaDescription', label: 'Meta description', required: true, ui: { component: 'textarea' } },
     {
@@ -69,8 +83,8 @@ export const serviceCollection: Collection = {
         inlineText('text', 'Text with inline links', { required: true }),
       ],
     },
-    pickList('relatedServices', '"We can also help with" (3-4 services)', SERVICE_OPTIONS),
-    pickList('cities', 'Most relevant cities (4-5)', CITY_OPTIONS),
+    refList('relatedServices', '"We can also help with" (3-4 services)', 'service'),
+    refList('cities', 'Most relevant cities (4-5)', 'city'),
     { type: 'number', name: 'order', label: 'Order in service lists', description: 'Lower numbers come first.' },
   ],
 }

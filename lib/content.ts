@@ -42,6 +42,18 @@ export function cachedCollection<T>(collection: string, load: () => T): () => T 
   }
 }
 
+/**
+ * Links to other documents are stored as [{ service: 'content/services/residential.json' }, ...] so the CMS can
+ * offer every existing service or city to pick from. The pages only need the slugs.
+ */
+export function linkedSlugs(list: unknown, key: 'service' | 'city'): string[] {
+  if (!Array.isArray(list)) return []
+  return list
+    .map(item => (typeof item === 'string' ? item : (item as Record<string, unknown> | null)?.[key]))
+    .filter((v): v is string => typeof v === 'string' && v.length > 0)
+    .map(v => path.basename(v, '.json'))
+}
+
 /** Tina stores the block type of a list item as `_template`; the components use `type` */
 export function fromTemplate<B extends { type: string }>(item: { _template: string } & Record<string, unknown>): B {
   const { _template, ...rest } = item

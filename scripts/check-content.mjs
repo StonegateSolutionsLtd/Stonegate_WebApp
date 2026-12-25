@@ -37,13 +37,37 @@ function knownPaths() {
   for (const s of slugs('guides')) paths.add(`/guides/${s}`)
   for (const s of slugs('cities')) paths.add(`/locations/${s}`)
   for (const s of slugs('landing')) paths.add(`/${s}`)
+  for (const s of slugs('services')) if (!BUILT_IN_SERVICES.has(s)) paths.add(`/${s}`)
   // Redirects in next.config.ts
   paths.add('/pricing').add('/blog')
   return paths
 }
 
+/** The 9 original services have route files of their own (lib/moving-services.ts SERVICE_PATHS); others live at /<slug> */
+const BUILT_IN_SERVICES = new Set(['local', 'residential', 'commercial', 'office', 'packing', 'apartment', 'long-distance', 'senior', 'specialty'])
+
+const fileSlugs = dir => fs.existsSync(path.join(CONTENT, dir))
+  ? fs.readdirSync(path.join(CONTENT, dir)).filter(f => f.endsWith('.json')).map(f => f.replace(/\.json$/, ''))
+  : []
+
 const pages = knownPaths()
 const problems = []
+
+// New services and landing pages share the top-level /<name> addresses: a name may be used once, and never
+// by an existing page (top-level folders in app/)
+const topLevelRoutes = new Set(fs.readdirSync(APP, { withFileTypes: true }).filter(d => d.isDirectory() && !d.name.startsWith('[') && !d.name.startsWith('(')).map(d => d.name))
+const customServices = fileSlugs('services').filter(s => !BUILT_IN_SERVICES.has(s))
+for (const s of [...customServices, ...fileSlugs('landing')]) {
+  if (topLevelRoutes.has(s)) problems.push(`/${s}: this name belongs to an existing page; rename the content file`)
+}
+for (const s of customServices) {
+  if (fileSlugs('landing').includes(s)) problems.push(`/${s}: used by both content/services/${s}.json and content/landing/${s}.json`)
+}
+
+// Links to other documents ({ service: 'content/services/x.json' }, { city: ... }) must point to a file that exists
+function checkRef(ref, where) {
+  if (!fs.existsSync(path.join(ROOT, ref))) problems.push(`${where}: links to ${ref}, which does not exist`)
+}
 
 const isInternal = href => href.startsWith('/') && !href.startsWith('//')
 const pagePath = href => href.split(/[?#]/)[0].replace(/\/$/, '') || '/'
@@ -71,6 +95,7 @@ function visit(value, where, key) {
   }
   if (typeof value !== 'string') return
   if (key === 'src') checkImage(value, where)
+  if ((key === 'service' || key === 'city') && value.startsWith('content/')) checkRef(value, where)
   if (key === 'href' || key === 'movingHref') checkLink(value, where)
   for (const m of value.matchAll(INLINE_LINK)) checkLink(m[1], where)
 }

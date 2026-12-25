@@ -117,17 +117,35 @@
     "text": "A commercial move is planned around your trading hours, so tell us when the space can close and when it has to reopen. Moving desks, workstations and a boardroom? See [office moving](/office-moving). Relocating an employee into a new home? That runs as a [residential move](/residential-moving) with the same crew. Heavy pieces such as a safe or gym equipment are covered by [specialty moving](/specialty-moving). We move businesses across [Vancouver](/locations/vancouver), [Burnaby](/burnaby-movers), [Richmond](/locations/richmond) and [Surrey](/locations/surrey), at the hourly [moving rates](/pricing/moving). For the planning side, see our [office relocation checklist](/guides/office-relocation-checklist)."
   },
   "relatedServices": [
-    "office",
-    "packing",
-    "specialty",
-    "residential"
+    {
+      "service": "content/services/office.json"
+    },
+    {
+      "service": "content/services/packing.json"
+    },
+    {
+      "service": "content/services/specialty.json"
+    },
+    {
+      "service": "content/services/residential.json"
+    }
   ],
   "cities": [
-    "vancouver",
-    "burnaby",
-    "richmond",
-    "surrey",
-    "coquitlam"
+    {
+      "city": "content/cities/vancouver.json"
+    },
+    {
+      "city": "content/cities/burnaby.json"
+    },
+    {
+      "city": "content/cities/richmond.json"
+    },
+    {
+      "city": "content/cities/surrey.json"
+    },
+    {
+      "city": "content/cities/coquitlam.json"
+    }
   ],
   "heading": {
     "line1": "Commercial",

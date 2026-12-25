@@ -17,6 +17,9 @@ export default defineConfig({
   clientId: process.env.NEXT_PUBLIC_TINA_CLIENT_ID,
   token: process.env.TINA_TOKEN,
 
+  // Linked services and cities only need their path in the editor's queries (keeps the live preview light)
+  client: { referenceDepth: 1 },
+
   // /admin is the Supabase dispatch admin, so the CMS editor lives at /cms
   build: { outputFolder: 'cms', publicFolder: 'public' },
 

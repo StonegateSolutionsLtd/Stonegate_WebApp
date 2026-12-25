@@ -10,7 +10,7 @@ import { MovingHero, MovingPriceBlock, MovingReviews, MovingFaq, MovingClose, Ci
 import { CARD, h2Size } from '@/components/brand'
 import { SITE_URL, MOVE_BOOK_HREF, providerLd, faqLd, type Faq } from '@/lib/seo/site'
 import { getCity, cityHref } from '@/lib/seo/cities'
-import { movingServiceCards, RATE_TEXT, type MovingService } from '@/lib/moving-services'
+import { movingServiceCards, RATE_TEXT } from '@/lib/moving-services'
 import type { LandingBlock, LandingContent } from '@/lib/landing'
 
 /**
@@ -43,7 +43,7 @@ function TextSection({ block }: { block: Extract<LandingBlock, { _template: 'tex
 }
 
 function ServicesSection({ block }: { block: Extract<LandingBlock, { _template: 'services' }> }) {
-  const cards = movingServiceCards(undefined, (block.services ?? []) as MovingService['slug'][])
+  const cards = movingServiceCards(undefined, block.services ?? [])
   if (!cards.length) return null
   return (
     <section style={{ backgroundColor: CREAM }}>

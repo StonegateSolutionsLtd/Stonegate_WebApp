@@ -12,9 +12,15 @@
   "movingHeading": "Lions Bay: Our Longest Drive, Our Most Careful Plan",
   "moving": "Lions Bay is the far edge of our area: a village of hillside homes off the Sea-to-Sky Highway, about an hour each way from our truck, on steep, winding streets with little room to park. Because the drive is long, its travel fee is the highest of any city we list, and a well-planned day matters even more. Tell us about stairs, the driveway and where a truck can stop, and see [residential moving](/residential-moving) and [specialty moving](/specialty-moving) for heavy pieces.",
   "services": [
-    "residential",
-    "specialty",
-    "packing"
+    {
+      "service": "content/services/residential.json"
+    },
+    {
+      "service": "content/services/specialty.json"
+    },
+    {
+      "service": "content/services/packing.json"
+    }
   ],
   "localTip": {
     "title": "Steep and narrow",
@@ -36,8 +42,12 @@
     }
   ],
   "nearby": [
-    "west-vancouver",
-    "north-vancouver"
+    {
+      "city": "content/cities/west-vancouver.json"
+    },
+    {
+      "city": "content/cities/north-vancouver.json"
+    }
   ],
   "photo": {
     "src": "/locations/lions-bay.jpg",

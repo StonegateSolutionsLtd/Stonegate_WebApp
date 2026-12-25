@@ -12,9 +12,15 @@
   "movingHeading": "Belcarra: One Road In, a Permit for Every Vehicle",
   "moving": "Belcarra is a small village at the end of one winding road, Bedwell Bay Road, with homes tucked into forest and waterfront lots. It is about 45 minutes from our truck each way, past Sasamat Lake and the regional park. Plan for two things: a parking permit for the truck (see below) and the carry, since many driveways are steep or narrow. See [residential moving](/residential-moving) for how a full home is moved, and [packing services](/packing-services) if you want it all boxed before we arrive.",
   "services": [
-    "residential",
-    "packing",
-    "specialty"
+    {
+      "service": "content/services/residential.json"
+    },
+    {
+      "service": "content/services/packing.json"
+    },
+    {
+      "service": "content/services/specialty.json"
+    }
   ],
   "localTip": {
     "title": "Access first",
@@ -36,8 +42,12 @@
     }
   ],
   "nearby": [
-    "anmore",
-    "port-moody"
+    {
+      "city": "content/cities/anmore.json"
+    },
+    {
+      "city": "content/cities/port-moody.json"
+    }
   ],
   "photo": {
     "src": "/locations/belcarra.jpg",

@@ -12,9 +12,15 @@
   "movingHeading": "In Anmore, the Plan Matters More Than the Muscle",
   "moving": "Anmore is a rural village above Port Moody, zoned for about one home per acre. Two roads lead in, Sunnyside Road and East Road, and the houses off them are large, with long or steep driveways. That makes the plan matter: where the truck stops, how long the carry is, and which pieces need a dolly on gravel. See [residential moving](/residential-moving) for a full home, [specialty moving](/specialty-moving) for gym equipment, safes and pianos, and [how long a house move takes](/guides/how-long-does-it-take-to-move-a-house) to plan the day.",
   "services": [
-    "residential",
-    "specialty",
-    "packing"
+    {
+      "service": "content/services/residential.json"
+    },
+    {
+      "service": "content/services/specialty.json"
+    },
+    {
+      "service": "content/services/packing.json"
+    }
   ],
   "localTip": {
     "title": "Long driveway?",
@@ -36,9 +42,15 @@
     }
   ],
   "nearby": [
-    "port-moody",
-    "belcarra",
-    "coquitlam"
+    {
+      "city": "content/cities/port-moody.json"
+    },
+    {
+      "city": "content/cities/belcarra.json"
+    },
+    {
+      "city": "content/cities/coquitlam.json"
+    }
   ],
   "photo": {
     "src": "/locations/anmore.jpg",

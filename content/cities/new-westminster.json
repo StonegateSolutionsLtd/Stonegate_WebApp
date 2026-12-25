@@ -13,9 +13,15 @@
   "movingHeading": "New West: Hills, Walk-Ups and a 10-Minute Drive",
   "moving": "New Westminster is built on the hillside above the Fraser, and it shows on moving day: Brow of the Hill and Uptown walk-ups with no elevator, Queens Park heritage houses with tight staircases, and newer towers down at the Quay. We take apart what will not fit the stairwell and rebuild it in your new place. Walk-ups follow our [apartment and condo moving](/apartment-moving) process, pianos and heavy pieces on narrow stairs come under [specialty moving](/specialty-moving), and [moving prices](/pricing/moving) shows what a short local move costs.",
   "services": [
-    "apartment",
-    "residential",
-    "specialty"
+    {
+      "service": "content/services/apartment.json"
+    },
+    {
+      "service": "content/services/residential.json"
+    },
+    {
+      "service": "content/services/specialty.json"
+    }
   ],
   "localTip": {
     "title": "Walk-up apartment?",
@@ -44,10 +50,18 @@
     }
   ],
   "nearby": [
-    "burnaby",
-    "coquitlam",
-    "surrey",
-    "richmond"
+    {
+      "city": "content/cities/burnaby.json"
+    },
+    {
+      "city": "content/cities/coquitlam.json"
+    },
+    {
+      "city": "content/cities/surrey.json"
+    },
+    {
+      "city": "content/cities/richmond.json"
+    }
   ],
   "photo": {
     "src": "/locations/new-westminster.jpg",

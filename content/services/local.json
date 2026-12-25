@@ -111,17 +111,35 @@
     "text": "Most local moves fit one of a few types. Moving a family home? See [residential moving](/residential-moving). Leaving a condo, tower or walk-up? [Apartment and condo moving](/apartment-moving) covers elevator bookings and loading bays. Want everything boxed before moving day? Add [packing services](/packing-services). Every local move is billed by the hour, so check the [moving rates](/pricing/moving) for a 2- or 3-mover crew, or find your city in our [service areas](/locations). Wondering how long it will take? See [how long it takes to move a house](/guides/how-long-does-it-take-to-move-a-house)."
   },
   "relatedServices": [
-    "residential",
-    "apartment",
-    "packing",
-    "long-distance"
+    {
+      "service": "content/services/residential.json"
+    },
+    {
+      "service": "content/services/apartment.json"
+    },
+    {
+      "service": "content/services/packing.json"
+    },
+    {
+      "service": "content/services/long-distance.json"
+    }
   ],
   "cities": [
-    "vancouver",
-    "burnaby",
-    "surrey",
-    "richmond",
-    "coquitlam"
+    {
+      "city": "content/cities/vancouver.json"
+    },
+    {
+      "city": "content/cities/burnaby.json"
+    },
+    {
+      "city": "content/cities/surrey.json"
+    },
+    {
+      "city": "content/cities/richmond.json"
+    },
+    {
+      "city": "content/cities/coquitlam.json"
+    }
   ],
   "heading": {
     "line1": "Local Moving",

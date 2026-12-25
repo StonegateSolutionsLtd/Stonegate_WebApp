@@ -115,18 +115,38 @@
     "text": "House moves are where crew size matters most: for anything bigger than a 2-bedroom apartment we recommend 3 movers and our 26 ft truck, and the move takes from about 6 hours to a full day. See [how long a move takes](/guides/how-long-does-it-take-to-move-a-house) for what changes it. Compare both crews on the [moving rates](/pricing/moving) page. Want the kitchen and fragile items boxed before we arrive? Add [packing services](/packing-services). We move family homes from [Burnaby](/burnaby-movers) and [Vancouver](/locations/vancouver) to the larger houses in [Surrey](/locations/surrey) and [Langley](/locations/langley). Moving into a condo instead? See [apartment and condo moving](/apartment-moving)."
   },
   "relatedServices": [
-    "packing",
-    "apartment",
-    "senior",
-    "specialty"
+    {
+      "service": "content/services/packing.json"
+    },
+    {
+      "service": "content/services/apartment.json"
+    },
+    {
+      "service": "content/services/senior.json"
+    },
+    {
+      "service": "content/services/specialty.json"
+    }
   ],
   "cities": [
-    "vancouver",
-    "burnaby",
-    "surrey",
-    "coquitlam",
-    "langley",
-    "delta"
+    {
+      "city": "content/cities/vancouver.json"
+    },
+    {
+      "city": "content/cities/burnaby.json"
+    },
+    {
+      "city": "content/cities/surrey.json"
+    },
+    {
+      "city": "content/cities/coquitlam.json"
+    },
+    {
+      "city": "content/cities/langley.json"
+    },
+    {
+      "city": "content/cities/delta.json"
+    }
   ],
   "heading": {
     "line1": "House",

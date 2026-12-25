@@ -1,4 +1,4 @@
-import { cachedCollection, readDoc } from './content'
+import { cachedCollection, linkedSlugs, readCollection } from './content'
 
 export interface ServicePhoto {
   src: string
@@ -12,7 +12,8 @@ export interface ServicePhoto {
 }
 
 export interface MovingService {
-  slug: 'local' | 'residential' | 'commercial' | 'office' | 'packing' | 'apartment' | 'long-distance' | 'senior' | 'specialty'
+  /** The content file's name: content/services/<slug>.json */
+  slug: string
   path: string
   /** Short name used in links and the services list */
   name: string
@@ -46,15 +47,20 @@ export interface MovingService {
   /** A short section that links to the most related pages in context; links are written inline as [text](/path) */
   related: { heading: string; text: string }
   /** The 3-4 other services shown under "We can also help with" */
-  relatedServices: MovingService['slug'][]
+  relatedServices: string[]
   /** The 4-5 most relevant city slugs; every city stays linked from the menu, the footer and /locations */
   cities: string[]
+  /** YYYY-MM-DD of the last substantive edit; set on services created in the CMS (their sitemap date) */
+  updated?: string
 }
 
 export const RATE_TEXT = '3-hour minimum. A one-time flat travel fee, explained before you book. Prices plus GST.'
 
-/** Each service has its own route file, so the set of services is fixed here; their content is in content/services/<slug>.json */
-export const SERVICE_PATHS: Record<MovingService['slug'], string> = {
+/**
+ * The 9 original services, each with its own route file and address. Services created in the CMS are served at
+ * /<slug> by app/[landing]/page.tsx. All content is in content/services/<slug>.json.
+ */
+export const SERVICE_PATHS: Record<string, string> = {
   local: '/moving',
   residential: '/residential-moving',
   commercial: '/commercial-moving',
@@ -66,30 +72,54 @@ export const SERVICE_PATHS: Record<MovingService['slug'], string> = {
   specialty: '/specialty-moving',
 }
 
-/** A service as stored in content/services/<slug>.json */
-export type StoredService = Omit<MovingService, 'slug' | 'path' | 'heading'> & { heading: { line1: string; line2: string }; order?: number }
-
-/** Turns a stored service into what the page renders (also used by the CMS live preview for unsaved edits) */
-export function serviceFromStored(slug: MovingService['slug'], stored: StoredService): MovingService {
-  const { heading, ...rest } = stored
-  delete rest.order
-  return { slug, path: SERVICE_PATHS[slug], ...rest, heading: [heading?.line1 ?? '', heading?.line2 ?? ''] } as MovingService
+/** A service's address: its own route for the 9 originals, /<slug> for services created in the CMS */
+export function servicePath(slug: string) {
+  return SERVICE_PATHS[slug] ?? `/${slug}`
 }
 
-function loadService(slug: MovingService['slug']) {
-  const stored = readDoc<StoredService>('services', slug)
-  return { order: stored.order ?? 1000, service: serviceFromStored(slug, stored) }
+/** Services created in the CMS (served by the shared top-level route rather than a route file of their own) */
+export function isCustomService(slug: string) {
+  return !(slug in SERVICE_PATHS)
+}
+
+/** A service as stored in content/services/<slug>.json (links to services and cities as { service } / { city }) */
+export type StoredService = Omit<MovingService, 'slug' | 'path' | 'heading' | 'relatedServices' | 'cities'> & {
+  heading: { line1: string; line2: string }
+  relatedServices?: unknown
+  cities?: unknown
+  order?: number
+}
+
+/** Turns a stored service into what the page renders (also used by the CMS live preview for unsaved edits) */
+export function serviceFromStored(slug: string, stored: StoredService): MovingService {
+  const { heading, relatedServices, cities, ...rest } = stored
+  delete rest.order
+  return {
+    slug,
+    path: servicePath(slug),
+    ...rest,
+    heading: [heading?.line1 ?? '', heading?.line2 ?? ''],
+    relatedServices: linkedSlugs(relatedServices, 'service'),
+    cities: linkedSlugs(cities, 'city'),
+  } as MovingService
 }
 
 /** All moving services, in their display order */
 export const getServices = cachedCollection('services', (): MovingService[] =>
-  (Object.keys(SERVICE_PATHS) as MovingService['slug'][])
-    .map(loadService)
+  readCollection<StoredService>('services')
+    .map(stored => ({ order: stored.order ?? 1000, service: serviceFromStored(stored.slug, stored) }))
     .sort((a, b) => a.order - b.order)
     .map(x => x.service))
 
-export function getService(slug: MovingService['slug']): MovingService {
-  return getServices().find(s => s.slug === slug)!
+export function getService(slug: string): MovingService {
+  const service = getServices().find(s => s.slug === slug)
+  if (!service) throw new Error(`Missing content file content/services/${slug}.json`)
+  return service
+}
+
+/** A service if it exists (pick lists may still name a service that was removed) */
+export function findService(slug: string): MovingService | undefined {
+  return getServices().find(s => s.slug === slug)
 }
 
 /** Real Google reviews about moves, newest first. The homepage, Burnaby page, service pages and /order all use this list */
@@ -133,8 +163,8 @@ export const MOVING_REVIEWS = [
 ]
 
 /** The moving services as cards, linking to their pages: all of them (minus `except`), or only `only`, in that order */
-export function movingServiceCards(except?: MovingService['slug'], only?: MovingService['slug'][]) {
-  const list = only ? only.map(getService) : getServices().filter(o => o.slug !== except)
+export function movingServiceCards(except?: string, only?: string[]) {
+  const list = only ? only.map(findService).filter((s): s is MovingService => s !== undefined) : getServices().filter(o => o.slug !== except)
   return list.map(o => ({
     href: o.path,
     kind: 'Moving' as const,
