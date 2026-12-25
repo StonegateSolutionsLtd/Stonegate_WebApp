@@ -64,6 +64,14 @@ for (const s of customServices) {
   if (fileSlugs('landing').includes(s)) problems.push(`/${s}: used by both content/services/${s}.json and content/landing/${s}.json`)
 }
 
+// City pages on the template need their main text (a city with its own page, like Burnaby, does not)
+for (const slug of fileSlugs('cities')) {
+  const city = JSON.parse(fs.readFileSync(path.join(CONTENT, 'cities', `${slug}.json`), 'utf8'))
+  if (city.movingHref) continue
+  for (const key of ['lead', 'moving']) if (!city[key]) problems.push(`content/cities/${slug}.json: "${key}" is empty`)
+  if (!city.localTip?.title || !city.localTip?.text) problems.push(`content/cities/${slug}.json: the local tip is empty`)
+}
+
 // Links to other documents ({ service: 'content/services/x.json' }, { city: ... }) must point to a file that exists
 function checkRef(ref, where) {
   if (!fs.existsSync(path.join(ROOT, ref))) problems.push(`${where}: links to ${ref}, which does not exist`)
