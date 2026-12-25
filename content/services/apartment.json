@@ -9,12 +9,12 @@
   "divider": "Movers in",
   "dividerInH1": true,
   "heroPhoto": {
-    "src": "/uploads/apartment/apartment-truck-street.png",
+    "src": "/apartment/apartment-truck-street.png",
     "alt": "A Stonegate mover walking a dolly along the sidewalk beside the Stonegate truck",
     "pos": "60% center"
   },
   "heroPhotoDesktop": {
-    "src": "/uploads/apartment/apartment-truck-street-desktop.png",
+    "src": "/apartment/apartment-truck-street-desktop.png",
     "alt": "A Stonegate mover walking a dolly along a sunny sidewalk beside the Stonegate truck",
     "pos": "center 40%",
     "bright": true
@@ -22,7 +22,7 @@
   "intro": "Apartment movers and condo movers for Vancouver, Burnaby, Surrey, Coquitlam and all of Metro Vancouver. From studios to three-bedroom suites, we move you in and out of any building, on time for your elevator booking.",
   "cardText": "Studios to three-bedroom suites, moved around elevator bookings and building rules.",
   "cardPhoto": {
-    "src": "/uploads/burnaby/burnaby-move-truck-loaded.jpg",
+    "src": "/burnaby/burnaby-move-truck-loaded.jpg",
     "alt": "The Stonegate truck loaded with bins, boxes and a wrapped mattress",
     "pos": "center 55%"
   },
@@ -46,7 +46,7 @@
       "verb": "Wrap",
       "text": "Every piece goes into blankets before it leaves the suite.",
       "photo": {
-        "src": "/uploads/moving/protect-wrapped-furniture.png",
+        "src": "/moving/protect-wrapped-furniture.png",
         "alt": "A Stonegate mover wrapping furniture in a moving blanket inside the home",
         "pos": "center 55%"
       }
@@ -55,7 +55,7 @@
       "verb": "Carry",
       "text": "Down the elevator or the stairs on dollies, without scuffing the halls.",
       "photo": {
-        "src": "/uploads/crew-walking-truck.jpg",
+        "src": "/crew-walking-truck.jpg",
         "alt": "A Stonegate mover walking a dolly beside the truck",
         "pos": "center 55%"
       }
@@ -64,7 +64,7 @@
       "verb": "Load",
       "text": "Up the ramp and strapped in, packed tight so nothing shifts.",
       "photo": {
-        "src": "/uploads/burnaby/burnaby-move-truck-loading-bright.png",
+        "src": "/burnaby/burnaby-move-truck-loading-bright.png",
         "alt": "A Stonegate mover carrying wrapped furniture up the ramp into the truck",
         "pos": "center 45%"
       }
@@ -73,7 +73,7 @@
       "verb": "Set up",
       "text": "Carried into the new suite and put back together where you want it.",
       "photo": {
-        "src": "/uploads/moving/rebuild-wrapped-sofas.png",
+        "src": "/moving/rebuild-wrapped-sofas.png",
         "alt": "Blanket-wrapped sofas placed in the living room of the new home, ready to unwrap",
         "pos": "center 65%"
       }
@@ -112,7 +112,7 @@
     }
   ],
   "listPhoto": {
-    "src": "/uploads/burnaby/burnaby-move-crew-loading.jpg",
+    "src": "/burnaby/burnaby-move-crew-loading.jpg",
     "alt": "A Stonegate mover loading boxes into the truck",
     "pos": "center 45%"
   },
