@@ -1,6 +1,7 @@
 import { defineConfig } from 'tinacms'
 import { cityCollection } from './collections/city'
 import { guideCollection } from './collections/guide'
+import { landingCollection } from './collections/landing'
 import { pageCollection } from './collections/page'
 import { serviceCollection } from './collections/service'
 
@@ -25,6 +26,6 @@ export default defineConfig({
   media: { tina: { publicFolder: 'public', mediaRoot: '' } },
 
   schema: {
-    collections: [pageCollection, serviceCollection, cityCollection, guideCollection],
+    collections: [pageCollection, serviceCollection, cityCollection, landingCollection, guideCollection],
   },
 })

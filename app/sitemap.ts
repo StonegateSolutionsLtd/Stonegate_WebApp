@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { SITE_URL } from '@/lib/seo/site'
 import { templateCities } from '@/lib/seo/cities'
 import { publishedGuides, guidePath } from '@/lib/guides'
+import { getLandingPages } from '@/lib/landing'
 
 /**
  * The date each page's content last changed in a way a reader would notice (YYYY-MM-DD).
@@ -41,5 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // The guides index changes when a guide is added or updated; each guide carries its own last substantive update; drafts stay out
     ...(guidesUpdated ? [{ url: `${SITE_URL}/guides`, lastModified: guidesUpdated }] : []),
     ...guides.map(g => ({ url: `${SITE_URL}${guidePath(g)}`, lastModified: g.updated })),
+    // Landing pages made in the CMS, each with its own last substantive update; drafts stay out
+    ...getLandingPages().filter(p => !p.draft).map(p => ({ url: `${SITE_URL}/${p.slug}`, lastModified: p.updated })),
   ]
 }

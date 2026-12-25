@@ -9,6 +9,8 @@ import AboutPage from '@/components/pages/AboutPage'
 import PricingPage from '@/components/pages/PricingPage'
 import ReviewsPage from '@/components/pages/ReviewsPage'
 import Hero from '@/components/landing/Hero'
+import LandingPage from '@/components/pages/LandingPage'
+import { landingFromStored, type LandingContent } from '@/lib/landing'
 import { SERVICE_PATHS, serviceFromStored, type MovingService, type StoredService } from '@/lib/moving-services'
 import { cityFromStored, type StoredCity } from '@/lib/seo/cities'
 import { guideFromStored, type StoredGuide } from '@/lib/guides'
@@ -28,6 +30,7 @@ const SLUG = /^[a-z0-9-]+$/
 /** List fields whose items use templates: GraphQL names each item's type <Collection><Field><Template> */
 const TEMPLATED_LISTS: Partial<Record<CmsCollection, Record<string, string>>> = {
   guide: { body: 'GuideBody' },
+  landing: { sections: 'LandingSections' },
 }
 
 const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1)
@@ -97,6 +100,8 @@ export async function renderPreview(kind: CmsCollection, slug: string, doc: unkn
       return <GuidePage guide={guideFromStored(slug, stored as unknown as StoredGuide)} />
     case 'page':
       return renderPage(slug, stored)
+    case 'landing':
+      return <LandingPage page={landingFromStored(slug, stored as unknown as Omit<LandingContent, 'slug'>)} />
     default:
       return null
   }
