@@ -56,12 +56,25 @@ export interface ReviewsContent {
   ask: { heading: string; text: string }
 }
 
+export interface HomeContent {
+  metaTitle: string
+  metaDescription: string
+  hero: { line1: string; highlight: string; intro: string }
+  crew: { heading: string; text: string }
+  services: { heading: string; text: string }
+  price: { headingLine1: string; headingLine2: string; text: string }
+  steps: { heading: string; items: { title: string; text: string }[] }
+  areas: { heading: string }
+  close: { heading: string; highlight: string; text: string }
+}
+
 /** Every one-off page's content, by page name, with the layout it uses */
 export interface PageContents {
   burnaby: BurnabyContent
   about: AboutContent
   pricing: PricingContent
   reviews: ReviewsContent
+  home: HomeContent
 }
 
 export type PageName = keyof PageContents

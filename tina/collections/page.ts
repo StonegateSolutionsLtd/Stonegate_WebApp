@@ -10,6 +10,7 @@ import { faqField, inlineText, photoField, validateHref } from './shared'
 
 /** Site paths of the one-off pages, for "open this page" in the editor */
 const PAGE_PATHS: Record<string, string> = {
+  home: '/',
   burnaby: '/burnaby-movers',
   about: '/about',
   pricing: '/pricing/moving',
@@ -175,6 +176,40 @@ const reviews: Template = {
   ],
 }
 
+const home: Template = {
+  name: 'home',
+  label: 'Homepage',
+  fields: [
+    ...seo,
+    section('hero', 'Hero', [
+      text('line1', 'Headline (H1), first part'),
+      text('highlight', 'Headline (H1), purple last part'),
+      area('intro', 'Intro under the headline'),
+    ]),
+    section('crew', '"We handle the heavy lifting" panel', [text('heading', 'Heading'), area('text', 'Text')]),
+    section('services', 'Services', [text('heading', 'Heading'), area('text', 'Text')]),
+    section('price', 'Prices', [
+      text('headingLine1', 'Heading, first line'),
+      text('headingLine2', 'Heading, second line'),
+      area('text', 'Text (the rates themselves stay in code)'),
+    ]),
+    section('steps', 'How it works', [
+      text('heading', 'Heading'),
+      {
+        type: 'object', name: 'items', label: 'Steps', list: true,
+        ui: { itemProps: (item: { title?: string }) => ({ label: item?.title || 'Step' }) },
+        fields: [text('title', 'Title'), area('text', 'Text')],
+      },
+    ]),
+    section('areas', 'Service areas', [text('heading', 'Heading')]),
+    section('close', 'Closing call to action', [
+      text('heading', 'Heading'),
+      text('highlight', 'Heading, highlighted last part'),
+      area('text', 'Text'),
+    ]),
+  ],
+}
+
 export const pageCollection: Collection = {
   name: 'page',
   label: 'Pages',
@@ -184,5 +219,5 @@ export const pageCollection: Collection = {
     allowedActions: { create: false, delete: false },
     router: ({ document }) => PAGE_PATHS[document._sys.filename],
   },
-  templates: [burnaby, about, pricing, reviews],
+  templates: [home, burnaby, about, pricing, reviews],
 }
