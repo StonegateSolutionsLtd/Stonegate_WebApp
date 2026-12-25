@@ -12,9 +12,13 @@ if (missing.length) {
   process.exit(0)
 }
 
-const result = spawnSync('npx', ['tinacms', 'build', '--noTelemetry'], { stdio: 'inherit' })
+// tinacms build waits for TinaCloud to index the branch; never let that hold a deploy for long
+const TIMEOUT_MS = 5 * 60 * 1000
+const result = spawnSync('npx', ['tinacms', 'build', '--noTelemetry'], { stdio: 'inherit', timeout: TIMEOUT_MS, killSignal: 'SIGKILL' })
 
-if (result.status !== 0) {
+if (result.error?.code === 'ETIMEDOUT') {
+  console.warn(`\n⚠ TinaCMS editor build gave up after ${TIMEOUT_MS / 60000} minutes (is the branch indexed in TinaCloud?). The site builds without /cms.\n`)
+} else if (result.status !== 0) {
   console.warn('\n⚠ TinaCMS editor build failed (see above). The site builds without /cms on this deployment.\n')
 }
 process.exit(0)
