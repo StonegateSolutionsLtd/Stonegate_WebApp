@@ -112,43 +112,9 @@ export function leadOf(details: Pick<DispatchDetails, 'crew'>): CrewMember | und
   return details.crew.find(c => c.isLead)
 }
 
-/**
- * The crew message: the one text pasted into the crew's WhatsApp group, and the body of every mover's email.
- * `today`: YYYY-MM-DD, so a job tomorrow reads "Tomorrow".
- */
-export function dispatchText(details: DispatchDetails, { today }: { today?: string } = {}): string {
-  const word = jobWord(details.jobType)
-  const tomorrow = today ? nextDay(today) === details.date : false
+/** The job's addresses, size, notes and customer contact */
+function jobLines(details: DispatchDetails): string[] {
   const lines: string[] = []
-
-  lines.push(tomorrow
-    ? `Tomorrow ${word} details (${dayLabel(details.date)}):`
-    : `${capitalize(word)} details for ${dayLabel(details.date)}:`)
-  lines.push('')
-
-  if (details.crew.length) {
-    lines.push('Assigned movers:')
-    details.crew.forEach((c, i) => lines.push(`${i + 1}) ${c.name}${c.isLead ? ' (team lead)' : ''}`))
-    lines.push('')
-  }
-
-  const truckName = details.truckName ? `${details.truckName} truck` : null
-  if (details.chain) {
-    const c = details.chain
-    lines.push(`🔁 Same crew, straight from ${c.fromLabel}.`)
-    lines.push(details.truck
-      ? `Leave ${c.fromAddress || 'the previous job'} at ${timeLabel(details.truck.time)}${c.arriveBy ? ` to be at the pickup by ${timeLabel(c.arriveBy)}` : ''}.`
-      : 'Leave time: not set yet.')
-    lines.push(`🚚 Truck: ${truckName ? `the same ${truckName}` : 'the same truck'}`)
-  } else {
-    lines.push(details.truck
-      ? `Be at the truck pick location at ${timeLabel(details.truck.time)}.`
-      : 'Truck time: not set yet.')
-    lines.push(`🚚 Truck: ${truckName ? `${truckName}, at ` : ''}${TRUCK_LOCATION}`)
-  }
-  if (details.startTime) lines.push(`🕘 Start at the ${details.jobType === 'junk_removal' ? 'address' : 'pickup'}: ${timeLabel(details.startTime)}`)
-  lines.push('')
-
   if (details.jobType === 'junk_removal') {
     lines.push(`📍 Address: ${details.pickupAddress || 'Not set'}`)
   } else {
@@ -158,13 +124,89 @@ export function dispatchText(details: DispatchDetails, { today }: { today?: stri
   if (details.size) lines.push(`📦 Size: ${details.size}`)
   if (details.notes) lines.push(`📝 Notes: ${details.notes}`)
   if (details.customerNotes) lines.push(`📝 Customer notes: ${details.customerNotes}`)
-
   if (details.customerName || details.customerPhone) {
     lines.push('Contact Information')
     if (details.customerName) lines.push(`📞 Customer: ${details.customerName}`)
     if (details.customerPhone) lines.push(`Phone: ${details.customerPhone}`)
   }
+  return lines
+}
 
+function crewLines(crew: CrewMember[]): string[] {
+  if (!crew.length) return []
+  return ['Assigned movers:', ...crew.map((c, i) => `${i + 1}) ${c.name}${c.isLead ? ' (team lead)' : ''}`), '']
+}
+
+function truckLabel(details: DispatchDetails): string | null {
+  return details.truckName ? `${details.truckName} truck` : null
+}
+
+/** "Be at the truck at 8:15 am" and which truck, for a crew starting the day at the parking lot */
+function startLines(details: DispatchDetails): string[] {
+  const truck = truckLabel(details)
+  return [
+    details.truck ? `Be at the truck pick location at ${timeLabel(details.truck.time)}.` : 'Truck time: not set yet.',
+    `🚚 Truck: ${truck ? `${truck}, at ` : ''}${TRUCK_LOCATION}`,
+  ]
+}
+
+/** When to leave the earlier job, for a crew coming straight from it */
+function leaveLine(details: DispatchDetails): string {
+  const c = details.chain!
+  return details.truck
+    ? `Leave ${c.fromAddress || 'the previous job'} at ${timeLabel(details.truck.time)}${c.arriveBy ? ` to be at the pickup by ${timeLabel(c.arriveBy)}` : ''}.`
+    : 'Leave time: not set yet.'
+}
+
+const sameCrew = (a: CrewMember[], b: CrewMember[]) =>
+  a.length === b.length && a.every(m => b.some(x => x.name === m.name))
+
+/**
+ * The crew message: the one text pasted into the crew's WhatsApp group, and the body of every mover's email.
+ * `run`: the jobs one crew does that day, in order (a crew on the Dispatch screen); one job reads as before, several
+ * read as one message: the crew and truck once, then each job, the later ones with when to leave the job before.
+ * `today`: YYYY-MM-DD, so a day tomorrow reads "Tomorrow".
+ */
+export function dispatchText(run: DispatchDetails | DispatchDetails[], { today }: { today?: string } = {}): string {
+  const jobs = Array.isArray(run) ? run : [run]
+  const first = jobs[0]
+  const tomorrow = today ? nextDay(today) === first.date : false
+  const lines: string[] = []
+
+  if (jobs.length === 1) {
+    const details = first
+    const word = jobWord(details.jobType)
+    lines.push(tomorrow
+      ? `Tomorrow ${word} details (${dayLabel(details.date)}):`
+      : `${capitalize(word)} details for ${dayLabel(details.date)}:`)
+    lines.push('', ...crewLines(details.crew))
+    if (details.chain) {
+      const truck = truckLabel(details)
+      lines.push(`🔁 Same crew, straight from ${details.chain.fromLabel}.`, leaveLine(details))
+      lines.push(`🚚 Truck: ${truck ? `the same ${truck}` : 'the same truck'}`)
+    } else {
+      lines.push(...startLines(details))
+    }
+    if (details.startTime) lines.push(`🕘 Start at the ${details.jobType === 'junk_removal' ? 'address' : 'pickup'}: ${timeLabel(details.startTime)}`)
+    lines.push('', ...jobLines(details))
+    return lines.join('\n')
+  }
+
+  lines.push(`${tomorrow ? 'Tomorrow' : dayLabel(first.date)}: ${jobs.length} jobs, same crew${tomorrow ? ` (${dayLabel(first.date)})` : ''}`)
+  lines.push('', ...crewLines(first.crew))
+  // The day starts at the truck, unless even the first job continues from one this crew is not on
+  if (first.chain) lines.push(`🔁 Starting straight from ${first.chain.fromLabel}.`, leaveLine(first))
+  else lines.push(...startLines(first))
+
+  jobs.forEach((details, i) => {
+    lines.push('', `━━ Job ${i + 1}: ${capitalize(jobWord(details.jobType))}${details.startTime ? `, ${timeLabel(details.startTime)}` : ''} ━━`)
+    if (i > 0) {
+      lines.push(details.chain ? leaveLine(details) : 'Leave time: not set yet.')
+      if (!sameCrew(details.crew, first.crew)) lines.push(`👷 Movers: ${details.crew.map(c => c.name).join(', ') || 'none assigned'}`)
+      if (details.truckName && details.truckName !== first.truckName) lines.push(`🚚 Truck: ${truckLabel(details)}`)
+    }
+    lines.push(...jobLines(details))
+  })
   return lines.join('\n')
 }
 
@@ -183,6 +225,15 @@ export function dispatchIssues(details: DispatchDetails): string[] {
   if (details.jobType === 'moving' && !details.dropoffAddress) issues.push('No drop-off address')
   if (!details.customerPhone) issues.push('No customer phone')
   return issues
+}
+
+/** The issues of every job in a run, each prefixed with its job number when there are several */
+export function runIssues(run: DispatchDetails[]): string[] {
+  if (run.length === 1) return dispatchIssues(run[0])
+  return run.flatMap((d, i) => dispatchIssues(d)
+    // Later jobs take the crew from the first; a missing lead is only worth saying once
+    .filter(issue => i === 0 || (issue !== 'No team lead chosen' && issue !== 'No truck chosen'))
+    .map(issue => `Job ${i + 1}: ${issue}`))
 }
 
 function nextDay(date: string): string {

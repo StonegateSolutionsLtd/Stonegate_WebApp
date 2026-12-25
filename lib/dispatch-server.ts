@@ -2,8 +2,6 @@ import type { createServiceClient } from '@/lib/supabase/server'
 import { APARTMENT_SIZE_LABELS, moveSummary, type ApartmentSize, type CalendarJob } from '@/lib/types'
 import { arriveByFor, jobWord, leaveByFor, timeLabel, truckTimeFor, type CrewChain, type DispatchDetails, type TruckTime } from '@/lib/dispatch'
 import { driveFromDepot, driveTo } from '@/lib/travel-fee'
-import { sendMoverJobEmail } from '@/lib/email'
-import { localDate } from '@/lib/reminders'
 
 type Supabase = ReturnType<typeof createServiceClient>
 
@@ -24,7 +22,7 @@ export interface Dispatch {
   movers: DispatchMover[]
 }
 
-interface JobRow extends CalendarJob {
+export interface JobRow extends CalendarJob {
   dropoff_address: string | null
   customer_phone: string | null
   truck_time: string | null
@@ -46,7 +44,7 @@ interface AssignmentRow {
   movers: { name: string; email: string | null } | null
 }
 
-const JOB_COLUMNS = '*, orders(pickup_address, dropoff_address, phone, moving_time, move_type, move_size, apartment_size, special_notes), service_orders(address, phone, service_time, notes)'
+export const JOB_COLUMNS = '*, orders(pickup_address, dropoff_address, phone, moving_time, move_type, move_size, apartment_size, special_notes), service_orders(address, phone, service_time, notes)'
 
 async function truckTime(manualTime: string | null, date: string, startTime: string | null, pickup: string | null): Promise<TruckTime | null> {
   if (manualTime) return { time: manualTime.slice(0, 5), manual: true, driveMinutes: null }
@@ -105,7 +103,7 @@ async function leaveTime(manualTime: string | null, chain: CrewChain, date: stri
   return minutes == null ? null : { time: leaveByFor(startTime, minutes), manual: false, driveMinutes: minutes }
 }
 
-type OrderFallback = Pick<JobRow, 'orders' | 'service_orders'>
+export type OrderFallback = Pick<JobRow, 'orders' | 'service_orders'>
 
 /** The message details. The job's own fields come first; a job added from an order falls back to the order. */
 export async function buildDetails(supabase: Supabase, input: DispatchInput, crew: DispatchDetails['crew'], from: OrderFallback | null): Promise<DispatchDetails> {
@@ -190,31 +188,31 @@ export async function loadDispatch(supabase: Supabase, jobId: string): Promise<D
 }
 
 /**
- * Emails each mover on the job who has not been told yet (a new lead counts, since their email carries the customer's
- * contact). Nothing goes out for a job that already happened, e.g. when movers are added afterwards for payroll.
- * Each email is claimed before it is sent, so two saves at once never send it twice; a failed send gives the claim back.
+ * Groups a day's jobs into runs: a job, and the later jobs whose crew comes straight from it (previous_job_id), and so on.
+ * Returns each run's job ids, the first job of the day first. A job pointing at one not in `rows` starts its own run.
  */
-export async function sendAssignmentEmails(supabase: Supabase, jobId: string): Promise<{ sent: string[]; failed: string[] }> {
-  const result = { sent: [] as string[], failed: [] as string[] }
-  const dispatch = await loadDispatch(supabase, jobId)
-  if (!dispatch) return result
-  const today = localDate(new Date())
-  if (dispatch.details.date < today) return result
-
-  for (const m of dispatch.movers) {
-    if (!m.email || m.assignedEmailSentAt) continue
-    const { data } = await supabase.from('mover_assignments').update({ assigned_email_sent_at: new Date().toISOString() })
-      .eq('id', m.assignmentId).is('assigned_email_sent_at', null).select('id')
-    if (!data?.length) continue
-    const { error } = await sendMoverJobEmail({ to: m.email, name: m.name, details: dispatch.details, isLead: m.isLead, kind: 'assigned', today })
-      .catch(e => ({ error: e }))
-    if (error) {
-      console.error(`Assignment email failed for ${m.name} on job ${jobId}:`, error)
-      await supabase.from('mover_assignments').update({ assigned_email_sent_at: null }).eq('id', m.assignmentId)
-      result.failed.push(m.name)
-    } else {
-      result.sent.push(m.name)
-    }
+export function groupRuns(rows: { id: string; previous_job_id: string | null }[]): string[][] {
+  const ids = new Set(rows.map(r => r.id))
+  const parent = new Map(rows.map(r => [r.id, r.previous_job_id && ids.has(r.previous_job_id) ? r.previous_job_id : null]))
+  const rootOf = (id: string) => {
+    const seen = new Set<string>()
+    let at = id
+    while (parent.get(at) && !seen.has(at)) { seen.add(at); at = parent.get(at)! }
+    return at
   }
-  return result
+  const runs = new Map<string, string[]>()
+  for (const r of rows) {
+    const root = rootOf(r.id)
+    const run = runs.get(root) ?? [root]
+    if (r.id !== root) run.push(r.id)
+    runs.set(root, run)
+  }
+  return [...runs.values()]
+}
+
+/** A run in the order the crew does it: the first job, then the rest by start time */
+export function orderRun<T extends { id: string; details: DispatchDetails }>(jobs: T[], rootId: string): T[] {
+  const start = (d: DispatchDetails) => d.startTime ?? '99:99'
+  return [...jobs].sort((a, b) =>
+    Number(b.id === rootId) - Number(a.id === rootId) || start(a.details).localeCompare(start(b.details)))
 }

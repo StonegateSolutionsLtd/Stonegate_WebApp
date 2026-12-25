@@ -8,6 +8,7 @@ const NAV = [
   { label: 'Follow-ups', href: '/admin/follow-ups', icon: '📞' },
   { label: 'Junk Removal', href: '/admin/junk-removal', icon: '🗑️' },
   { label: 'Calendar', href: '/admin/calendar', icon: '📅' },
+  { label: 'Dispatch', href: '/admin/dispatch', icon: '🧭' },
   { label: 'Movers', href: '/admin/movers', icon: '👷' },
   { label: 'Statistics', href: '/admin/statistics', icon: '📊' },
 ]
@@ -69,7 +70,7 @@ export default function AdminSidebar() {
         <div className="adm-sidebar-nav">
           <div style={{ fontSize: '10px', fontWeight: 700, color: 'rgba(255,255,255,0.35)', letterSpacing: '1px', padding: '0 8px 8px' }}>ORDERS</div>
           {NAV.map(item => {
-            const active = pathname === item.href
+            const active = pathname === item.href || pathname.startsWith(`${item.href}/`)
             return (
               <Link
                 key={item.href}
@@ -110,7 +111,7 @@ export default function AdminSidebar() {
       <div className="adm-mobile-bar">
         <Image src="/logo.png" alt="Stonegate" width={22} height={22} style={{ objectFit: 'contain', filter: 'brightness(0) invert(1)', flexShrink: 0 }} />
         {NAV.map(item => {
-          const active = pathname === item.href
+          const active = pathname === item.href || pathname.startsWith(`${item.href}/`)
           return (
             <Link
               key={item.href}

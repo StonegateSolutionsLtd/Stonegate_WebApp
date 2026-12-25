@@ -128,7 +128,7 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
   }
 
   // Keep the order's calendar job on the same day and time
-  const jobUpdate: Record<string, string> = {}
+  const jobUpdate: Record<string, string | null> = {}
   if (changed('moving_date')) jobUpdate.event_date = next.moving_date
   if (changed('moving_time') && next.moving_time) jobUpdate.event_time = next.moving_time
   if (changed('customer_name')) jobUpdate.customer_name = next.customer_name
@@ -136,8 +136,14 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
   if (changed('dropoff_address')) jobUpdate.dropoff_address = next.dropoff_address
   if (changed('phone')) jobUpdate.customer_phone = next.phone
   if (Object.keys(jobUpdate).length) {
-    const { error: jobError } = await supabase.from('calendar_jobs').update(jobUpdate).eq('order_id', orderId)
+    // A move on another day leaves its crew (set per day in Dispatch) behind
+    const moved = changed('moving_date') ? { previous_job_id: null, truck_time: null } : {}
+    const { data: jobs, error: jobError } = await supabase.from('calendar_jobs').update({ ...jobUpdate, ...moved }).eq('order_id', orderId).select('id')
     if (jobError) console.error('Calendar sync error:', jobError)
+    if (changed('moving_date') && jobs?.length) {
+      const { error: unlink } = await supabase.from('calendar_jobs').update({ previous_job_id: null }).in('previous_job_id', jobs.map(j => j.id))
+      if (unlink) console.error('Crew unlink error:', unlink)
+    }
   }
 
   return NextResponse.json({

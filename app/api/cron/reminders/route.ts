@@ -3,8 +3,8 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/server'
 import { sendDispatchReminder, sendFollowUpDigest, sendMoveReminder, sendMoverJobEmail, type DispatchReminderJob, type MoveEmailOrder } from '@/lib/email'
 import { addDays, followUpDue, localDate, localHour, MOVE_REMINDER_HOUR, moveReminderDue, POST_MOVE_CATCH_UP_DAYS, postMoveFollowUpDue, zonedTime, type ReminderOrder } from '@/lib/reminders'
-import { loadDispatch, type Dispatch } from '@/lib/dispatch-server'
-import { dispatchIssues, dispatchText } from '@/lib/dispatch'
+import { groupRuns, loadDispatch, orderRun, type Dispatch } from '@/lib/dispatch-server'
+import { dispatchText, runIssues } from '@/lib/dispatch'
 
 /**
  * Sends whatever reminders are due; all of them go out at 9 AM Vancouver time. Besides the order emails, for each calendar
@@ -74,12 +74,26 @@ async function run(request: NextRequest) {
     const d = await loadDispatch(supabase, j.id).catch(e => { console.error(`Dispatch load failed for job ${j.id}:`, e); return null })
     if (d) dispatches.push(d)
   }
-  // Assigned after 9 AM the day before: the assignment email has only just gone out
+  // Jobs one crew does back to back go out as one message (a "run")
+  const byId = new Map(dispatches.map(d => [d.job.id, d]))
+  const runs: Dispatch[][] = groupRuns(dispatches.map(d => ({ id: d.job.id, previous_job_id: d.job.previous_job_id })))
+    .map(ids => orderRun(ids.map(id => ({ id, details: byId.get(id)!.details, dispatch: byId.get(id)! })), ids[0]).map(j => j.dispatch))
+
+  // One reminder per mover per run. Assigned after 9 AM the day before: the assignment email has only just gone out.
   const reminderFrom = zonedTime(today, `${MOVE_REMINDER_HOUR}:00`)
-  const dueCrew = dispatches.flatMap(d => d.movers
-    .filter(m => m.email && !m.reminderEmailSentAt && !(m.assignedEmailSentAt && new Date(m.assignedEmailSentAt) >= reminderFrom))
-    .map(m => ({ dispatch: d, mover: m })))
-  const dueDispatch = dispatches.filter(d => !crewJobs.find(j => j.id === d.job.id)?.dispatch_reminder_sent_at)
+  const dueCrew = runs.flatMap(run => {
+    const moverIds = [...new Set(run.flatMap(d => d.movers.map(m => m.moverId)))]
+    return moverIds.flatMap(moverId => {
+      const mine = run.flatMap(d => d.movers.filter(m => m.moverId === moverId))
+      const mover = mine.find(m => m.email)
+      if (!mover) return []
+      if (mine.some(m => m.assignedEmailSentAt && new Date(m.assignedEmailSentAt) >= reminderFrom)) return []
+      const pending = mine.filter(m => !m.reminderEmailSentAt).map(m => m.assignmentId)
+      return pending.length ? [{ run, mover: { ...mover, isLead: mine.some(m => m.isLead) }, assignmentIds: pending }] : []
+    })
+  })
+  const sentAt = new Map(crewJobs.map(j => [j.id, j.dispatch_reminder_sent_at]))
+  const dueDispatch = runs.filter(run => run.some(d => !sentAt.get(d.job.id)))
 
   if (dry) {
     return NextResponse.json({
@@ -87,8 +101,8 @@ async function run(request: NextRequest) {
       followUps: dueLeads.map(o => o.id),
       afterMove: dueMoved.map(o => o.id),
       moveReminders: dueMoves.map(o => o.id),
-      crewReminders: dueCrew.map(c => `${c.mover.name} (job ${c.dispatch.job.id})`),
-      dispatchReminders: dueDispatch.map(d => d.job.id),
+      crewReminders: dueCrew.map(c => `${c.mover.name} (jobs ${c.run.map(d => d.job.id).join(', ')})`),
+      dispatchReminders: dueDispatch.map(run => run.map(d => d.job.id)),
     })
   }
 
@@ -140,41 +154,44 @@ async function run(request: NextRequest) {
 
   // ---- Reminders to movers on tomorrow's jobs ----
   const crewReminded: string[] = []
-  for (const { dispatch, mover } of dueCrew) {
+  for (const { run, mover, assignmentIds } of dueCrew) {
     const { data } = await supabase.from('mover_assignments').update({ reminder_email_sent_at: nowIso })
-      .eq('id', mover.assignmentId).is('reminder_email_sent_at', null).select('id')
-    if (!data?.length) continue
+      .in('id', assignmentIds).is('reminder_email_sent_at', null).select('id')
+    const claimed = (data ?? []).map(r => r.id)
+    if (!claimed.length) continue
     const { error } = await sendMoverJobEmail({
-      to: mover.email!, name: mover.name, details: dispatch.details, isLead: mover.isLead, kind: 'reminder', today,
+      to: mover.email!, name: mover.name, run: run.map(d => d.details), isLead: mover.isLead, kind: 'reminder', today,
     }).catch(e => ({ error: e }))
     if (error) {
-      console.error(`Crew reminder failed for ${mover.name} on job ${dispatch.job.id}:`, error)
-      await supabase.from('mover_assignments').update({ reminder_email_sent_at: null }).eq('id', mover.assignmentId)
+      console.error(`Crew reminder failed for ${mover.name} on jobs ${run.map(d => d.job.id).join(', ')}:`, error)
+      await supabase.from('mover_assignments').update({ reminder_email_sent_at: null }).in('id', claimed)
     } else {
-      crewReminded.push(mover.assignmentId)
+      crewReminded.push(mover.moverId)
     }
   }
 
   // ---- "Send the crew messages" to orders@ ----
-  const toDispatch: Dispatch[] = []
-  for (const d of dueDispatch) {
+  const toDispatch: { run: Dispatch[]; claimed: string[] }[] = []
+  for (const run of dueDispatch) {
     const { data } = await supabase.from('calendar_jobs').update({ dispatch_reminder_sent_at: nowIso })
-      .eq('id', d.job.id).is('dispatch_reminder_sent_at', null).select('id')
-    if (data?.length) toDispatch.push(d)
+      .in('id', run.map(d => d.job.id)).is('dispatch_reminder_sent_at', null).select('id')
+    if (data?.length) toDispatch.push({ run, claimed: data.map(r => r.id) })
   }
   let dispatchSent = false
   if (toDispatch.length) {
-    const jobs: DispatchReminderJob[] = toDispatch.map(d => ({
-      jobId: d.job.id,
-      details: d.details,
-      crewText: dispatchText(d.details, { today }),
-      issues: dispatchIssues(d.details),
-      noEmail: d.movers.filter(m => !m.email).map(m => m.name),
-    }))
+    const jobs: DispatchReminderJob[] = toDispatch.map(({ run }) => {
+      const details = run.map(d => d.details)
+      return {
+        run: details,
+        crewText: dispatchText(details, { today }),
+        issues: runIssues(details),
+        noEmail: [...new Set(run.flatMap(d => d.movers.filter(m => !m.email).map(m => m.name)))],
+      }
+    })
     const { error } = await sendDispatchReminder(jobs).catch(e => ({ error: e }))
     if (error) {
       console.error('Dispatch reminder failed:', error)
-      await Promise.all(toDispatch.map(d => supabase.from('calendar_jobs').update({ dispatch_reminder_sent_at: null }).eq('id', d.job.id)))
+      await supabase.from('calendar_jobs').update({ dispatch_reminder_sent_at: null }).in('id', toDispatch.flatMap(t => t.claimed))
     } else {
       dispatchSent = true
     }
@@ -186,7 +203,7 @@ async function run(request: NextRequest) {
     afterMove: digestSent ? moved.length : 0,
     moveReminders: reminded.length,
     crewReminders: crewReminded.length,
-    dispatchReminders: dispatchSent ? toDispatch.length : 0,
+    dispatchReminders: dispatchSent ? toDispatch.flatMap(t => t.run).length : 0,
   })
 }
 
