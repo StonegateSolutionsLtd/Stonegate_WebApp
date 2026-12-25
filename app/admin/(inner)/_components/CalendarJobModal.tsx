@@ -43,6 +43,7 @@ interface FormState {
   truckTime: string
   truck: string
   previousJobId: string
+  customerNotes: string
   size: string
   customerName: string
   notes: string
@@ -64,6 +65,7 @@ function emptyForm(defaultDate?: string): FormState {
     truckTime: '',
     truck: '',
     previousJobId: '',
+    customerNotes: '',
     size: '',
     customerName: '',
     notes: '',
@@ -87,6 +89,7 @@ function formFromJob(job: CalendarJob): FormState {
     truckTime: job.truck_time ? job.truck_time.slice(0, 5) : '',
     truck: job.truck ?? '',
     previousJobId: job.previous_job_id ?? '',
+    customerNotes: job.customer_notes ?? '',
     size: job.size ?? '',
     customerName: job.customer_name ?? '',
     notes: job.notes ?? '',
@@ -148,7 +151,7 @@ export default function CalendarJobModal({ open, job, defaultDate, onClose, onSa
   // The crew message follows the form as it is edited, saved or not. Waits for typing to pause; a newer edit wins.
   const previewKey = JSON.stringify([
     job?.id, form.jobType, form.eventDate, form.eventTime, form.pickupAddress, form.dropoffAddress,
-    form.customerName, form.customerPhone, form.truckTime, form.truck, form.previousJobId, form.size, form.notes, selectedMoverIds, leadMoverId,
+    form.customerName, form.customerPhone, form.truckTime, form.truck, form.previousJobId, form.size, form.notes, form.customerNotes, selectedMoverIds, leadMoverId,
   ])
   useEffect(() => {
     if (!open || !form.eventDate) return
@@ -170,6 +173,7 @@ export default function CalendarJobModal({ open, job, defaultDate, onClose, onSa
           truck_time: form.truckTime || null,
           truck: form.truck || null,
           previous_job_id: form.previousJobId || null,
+          customer_notes: form.customerNotes,
           size: form.jobType === 'moving' ? form.size : '',
           notes: form.notes,
           mover_ids: selectedMoverIds,
@@ -244,6 +248,7 @@ export default function CalendarJobModal({ open, job, defaultDate, onClose, onSa
       truck_time: form.truckTime || null,
       truck: form.truck || null,
       previous_job_id: form.previousJobId || null,
+      customer_notes: form.customerNotes,
       size: form.jobType === 'moving' ? form.size : '',
       customer_name: form.customerName,
       notes: form.notes,
@@ -525,6 +530,14 @@ export default function CalendarJobModal({ open, job, defaultDate, onClose, onSa
             <label style={lbl}>Notes</label>
             <textarea style={{ ...inp, minHeight: '64px', resize: 'vertical' }} value={form.notes} onChange={e => set('notes', e.target.value)} placeholder="Stairs, heavy items, parking, anything the crew should know..." />
             <p style={{ fontSize: '11.5px', color: '#958690', margin: '5px 0 0' }}>Goes to the movers in the crew message and emails.</p>
+          </div>
+
+          <div style={{ marginBottom: '16px' }}>
+            <label style={lbl}>Customer Notes</label>
+            <textarea style={{ ...inp, minHeight: '64px', resize: 'vertical' }} value={form.customerNotes} onChange={e => set('customerNotes', e.target.value)} placeholder="What the customer wrote when booking" />
+            <p style={{ fontSize: '11.5px', color: '#958690', margin: '5px 0 0' }}>
+              Copied from the booking. Edit it to what the crew needs to know; clear it to leave it out of the crew message.
+            </p>
           </div>
 
           {error && <p style={{ color: '#ef4444', fontSize: '13px', marginBottom: '12px' }}>{error}</p>}

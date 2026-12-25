@@ -73,6 +73,7 @@ export interface DispatchInput {
   notes: string | null
   truck: string | null
   previous_job_id: string | null
+  customer_notes: string | null
 }
 
 /** Where the crew leaves an earlier job from, and how to name it in the message */
@@ -112,7 +113,8 @@ export async function buildDetails(supabase: Supabase, input: DispatchInput, cre
   const pickup = input.pickup_address || from?.orders?.pickup_address || from?.service_orders?.address || null
   const size = sizeOf(input, from)
   const notes = input.notes?.trim() || null
-  const customerNotes = (from?.orders?.special_notes || from?.service_orders?.notes || '').trim() || null
+  // The job's own copy, editable in admin; the order's notes are copied onto the job when it is added
+  const customerNotes = input.customer_notes?.trim() || null
   const { chain, issue: chainIssue } = input.previous_job_id
     ? await loadChain(supabase, input.previous_job_id, input.event_date)
     : { chain: null, issue: null }

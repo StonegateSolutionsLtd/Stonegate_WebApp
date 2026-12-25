@@ -192,6 +192,8 @@ export interface CalendarJob {
   previous_job_id: string | null
   /** '16 ft' or '26 ft' */
   truck: string | null
+  /** What the customer wrote when booking, copied from the order and editable here; shown to the crew */
+  customer_notes: string | null
   size: ApartmentSize | null
   customer_name: string | null
   notes: string | null

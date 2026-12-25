@@ -55,6 +55,7 @@ export async function POST(request: NextRequest) {
       size: str(body.size),
       notes: str(body.notes),
       truck: str(body.truck),
+      customer_notes: str(body.customer_notes),
       previous_job_id: jobId && str(body.previous_job_id) === jobId ? null : str(body.previous_job_id),
     }, crew.map(m => ({ name: m.name, isLead: m.id === leadId })), fallback)
 
