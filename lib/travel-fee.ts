@@ -50,22 +50,27 @@ function addMinutes(date: string, time: string, minutes: number): string {
 }
 
 /**
- * Minutes to drive from the depot to `address` so as to arrive at `arriveBy` ("HH:MM") on `date`, with the
- * traffic expected then. The departure for the traffic prediction is settled in two passes.
- * Returns null when Mapbox is not configured, the address cannot be found, or no route comes back.
+ * Minutes to drive from `from` (an address, or the depot when null) to `to` so as to arrive at `arriveBy` ("HH:MM")
+ * on `date`, with the traffic expected then. The departure for the traffic prediction is settled in two passes.
+ * Returns null when Mapbox is not configured, an address cannot be found, or no route comes back.
  */
-export async function driveFromDepot(address: string, date: string, arriveBy: string): Promise<number | null> {
-  if (!token() || !address.trim()) return null
-  const place = await geocode(address)
-  if (!place) return null
+export async function driveTo(from: string | null, to: string, date: string, arriveBy: string): Promise<number | null> {
+  if (!token() || !to.trim() || (from !== null && !from.trim())) return null
+  const [start, place] = await Promise.all([from === null ? { coords: DEPOT.coords } : geocode(from), geocode(to)])
+  if (!start || !place) return null
   const day = futureDate(date)
   let minutes = 30
   for (let pass = 0; pass < 2; pass++) {
-    const leg = await drive(DEPOT.coords, place.coords, addMinutes(day, arriveBy.slice(0, 5), -minutes))
+    const leg = await drive(start.coords, place.coords, addMinutes(day, arriveBy.slice(0, 5), -minutes))
     if (!leg) return null
     minutes = leg.minutes
   }
   return minutes
+}
+
+/** driveTo from the depot */
+export function driveFromDepot(address: string, date: string, arriveBy: string): Promise<number | null> {
+  return driveTo(null, address, date, arriveBy)
 }
 
 /**

@@ -43,7 +43,7 @@ export async function POST(request: NextRequest) {
       .filter((m): m is { id: string; name: string; email: string | null } => !!m)
       .sort((a, b) => Number(b.id === leadId) - Number(a.id === leadId))
 
-    const details = await buildDetails({
+    const details = await buildDetails(supabase, {
       job_type: jobType,
       event_date: date,
       event_time: str(body.event_time),
@@ -54,6 +54,8 @@ export async function POST(request: NextRequest) {
       truck_time: str(body.truck_time),
       size: str(body.size),
       notes: str(body.notes),
+      truck: str(body.truck),
+      previous_job_id: jobId && str(body.previous_job_id) === jobId ? null : str(body.previous_job_id),
     }, crew.map(m => ({ name: m.name, isLead: m.id === leadId })), fallback)
 
     const today = localDate(new Date())

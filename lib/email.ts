@@ -314,14 +314,31 @@ function mapsLink(query: string) {
   return `https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(query)}`
 }
 
+/**
+ * The crew message as it reads in WhatsApp. Line breaks are real <br>s: phone mail apps ignore `white-space: pre-wrap`
+ * and would run the lines together, so copying it on a phone would lose them.
+ */
 function dispatchBlock(text: string) {
-  return `<div style="white-space: pre-wrap; font-size: 15px; line-height: 1.55; color: #111827; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; margin-top: 16px;">${esc(text)}</div>`
+  return `<div style="font-size: 15px; line-height: 1.55; color: #111827; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; margin-top: 16px;">${esc(text).split('\n').join('<br>')}</div>`
+}
+
+/** Opens WhatsApp with the message typed in, to pick the crew group and send: the easy way on a phone */
+function whatsAppButton(text: string) {
+  return `
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top: 12px;">
+        <tr><td style="border-radius: 8px; background: #25D366;">
+          <a href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" style="display: block; padding: 14px 16px; color: #ffffff; font-size: 16px; font-weight: 700; text-decoration: none; text-align: center; border-radius: 8px;">Open in WhatsApp</a>
+        </td></tr>
+      </table>`
 }
 
 function directions(details: DispatchDetails) {
   const stops = [
-    // The parking lot's exact spot: a search for its name and address can land on the wrong place
-    { label: 'Truck location', address: `${DEPOT.coords[1]},${DEPOT.coords[0]}` },
+    // A crew coming from an earlier job starts at its drop-off. The parking lot by its exact spot: a search for its
+    // name and address can land on the wrong place.
+    details.chain
+      ? { label: 'previous job drop-off', address: details.chain.fromAddress }
+      : { label: 'Truck location', address: `${DEPOT.coords[1]},${DEPOT.coords[0]}` },
     { label: details.jobType === 'junk_removal' ? 'Job address' : 'Pickup address', address: details.pickupAddress },
     { label: 'Drop-off address', address: details.dropoffAddress },
   ].filter((s): s is { label: string; address: string } => !!s.address)
@@ -397,6 +414,7 @@ export async function sendDispatchReminder(jobs: DispatchReminderJob[]) {
         ${j.issues.length ? `<p style="margin: 10px 0 0; padding: 8px 12px; background: #fef2f2; color: #991b1b; border-radius: 6px; font-size: 13px;">Fix before sending: ${esc(j.issues.join('. '))}.</p>` : ''}
         ${j.noEmail.length ? `<p style="margin: 10px 0 0; font-size: 13px; color: #6b7280;">No email on file for ${esc(j.noEmail.join(', '))}, so they only get the WhatsApp message.</p>` : ''}
         ${dispatchBlock(j.crewText)}
+        ${whatsAppButton(j.crewText)}
         <a href="${SITE_URL}/admin/calendar" style="display: inline-block; margin-top: 12px; font-size: 13px; color: #431858; font-weight: 600;">Open the calendar</a>
       </div>`
   }).join('')
@@ -406,7 +424,7 @@ export async function sendDispatchReminder(jobs: DispatchReminderJob[]) {
       <h2 style="color: #1a1a1a; border-bottom: 2px solid #e5e7eb; padding-bottom: 12px;">Send tomorrow's crew messages</h2>
       <p style="color: #374151; margin-top: 16px;">
         ${jobs.length === 1 ? 'There is 1 job' : `There are ${jobs.length} jobs`} tomorrow, ${esc(dayLabel(jobs[0].details.date))}.
-        Copy each message below into the crew's WhatsApp group. Movers with an email on file also got their reminder by email this morning.
+        Tap Open in WhatsApp under each message and pick the crew group, or copy the message. Movers with an email on file also got their reminder by email this morning.
       </p>
       ${cards}
       ${EMAIL_FOOTER}

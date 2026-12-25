@@ -3,7 +3,8 @@ import { useEffect, useState } from 'react'
 import type { CalendarJob, CalendarJobType, LeadSource, Mover } from '@/lib/types'
 import LeadSourcePicker from './LeadSourcePicker'
 import { DEFAULT_DURATION_MIN, DURATION_OPTIONS_MIN, UNSCHEDULED_JOB_BLOCK_MIN, formatDuration, nowInBusinessZone } from '@/lib/scheduling'
-import { TRUCK_PREP_MIN, timeLabel, type TruckTime } from '@/lib/dispatch'
+import { CHAIN_ARRIVE_EARLY_MIN, TRUCK_PREP_MIN, jobWord, timeLabel, type TruckTime } from '@/lib/dispatch'
+import { TRUCK_SIZES } from '@/lib/move-confirmation'
 import CrewMessage, { type DispatchInfo } from './CrewMessage'
 
 const SIZES = [
@@ -40,6 +41,8 @@ interface FormState {
   dropoffAddress: string
   customerPhone: string
   truckTime: string
+  truck: string
+  previousJobId: string
   size: string
   customerName: string
   notes: string
@@ -59,6 +62,8 @@ function emptyForm(defaultDate?: string): FormState {
     dropoffAddress: '',
     customerPhone: '',
     truckTime: '',
+    truck: '',
+    previousJobId: '',
     size: '',
     customerName: '',
     notes: '',
@@ -80,6 +85,8 @@ function formFromJob(job: CalendarJob): FormState {
     dropoffAddress: job.dropoff_address ?? '',
     customerPhone: job.customer_phone ?? '',
     truckTime: job.truck_time ? job.truck_time.slice(0, 5) : '',
+    truck: job.truck ?? '',
+    previousJobId: job.previous_job_id ?? '',
     size: job.size ?? '',
     customerName: job.customer_name ?? '',
     notes: job.notes ?? '',
@@ -107,6 +114,18 @@ export default function CalendarJobModal({ open, job, defaultDate, onClose, onSa
   const [leadMoverId, setLeadMoverId] = useState<string>('')
   const [dispatch, setDispatch] = useState<DispatchInfo | null>(null)
   const [dispatchError, setDispatchError] = useState('')
+  const [dayJobs, setDayJobs] = useState<DayJob[]>([])
+
+  // The other jobs that day: a crew can come straight from one of them
+  useEffect(() => {
+    if (!open || !form.eventDate) return
+    let cancelled = false
+    fetch(`/api/admin/calendar?date=${form.eventDate}`)
+      .then(res => res.json())
+      .then(data => { if (!cancelled) setDayJobs(((data.jobs ?? []) as DayJob[]).filter(j => j.id !== job?.id)) })
+      .catch(() => {})
+    return () => { cancelled = true }
+  }, [open, form.eventDate, job?.id])
 
   useEffect(() => {
     if (!open) return
@@ -129,7 +148,7 @@ export default function CalendarJobModal({ open, job, defaultDate, onClose, onSa
   // The crew message follows the form as it is edited, saved or not. Waits for typing to pause; a newer edit wins.
   const previewKey = JSON.stringify([
     job?.id, form.jobType, form.eventDate, form.eventTime, form.pickupAddress, form.dropoffAddress,
-    form.customerName, form.customerPhone, form.truckTime, form.size, form.notes, selectedMoverIds, leadMoverId,
+    form.customerName, form.customerPhone, form.truckTime, form.truck, form.previousJobId, form.size, form.notes, selectedMoverIds, leadMoverId,
   ])
   useEffect(() => {
     if (!open || !form.eventDate) return
@@ -149,6 +168,8 @@ export default function CalendarJobModal({ open, job, defaultDate, onClose, onSa
           customer_name: form.customerName,
           customer_phone: form.customerPhone,
           truck_time: form.truckTime || null,
+          truck: form.truck || null,
+          previous_job_id: form.previousJobId || null,
           size: form.jobType === 'moving' ? form.size : '',
           notes: form.notes,
           mover_ids: selectedMoverIds,
@@ -179,6 +200,21 @@ export default function CalendarJobModal({ open, job, defaultDate, onClose, onSa
     if (removing && leadMoverId === id) setLeadMoverId('')
   }
 
+  /** Same crew as an earlier job: copies its movers, lead and truck when this job has none yet */
+  async function chooseEarlierJob(id: string) {
+    set('truckTime', '')
+    set('previousJobId', id)
+    if (!id) return
+    const earlier = dayJobs.find(j => j.id === id)
+    if (earlier?.truck && !form.truck) set('truck', earlier.truck)
+    if (selectedMoverIds.length) return
+    const data = await fetch(`/api/admin/calendar/${id}/movers`).then(res => res.json()).catch(() => null)
+    if (data?.moverIds?.length) {
+      setSelectedMoverIds(data.moverIds)
+      setLeadMoverId(data.leadMoverId ?? '')
+    }
+  }
+
   function set<K extends keyof FormState>(field: K, value: FormState[K]) {
     setForm(f => ({ ...f, [field]: value }))
   }
@@ -206,6 +242,8 @@ export default function CalendarJobModal({ open, job, defaultDate, onClose, onSa
       dropoff_address: form.jobType === 'moving' ? form.dropoffAddress : '',
       customer_phone: form.customerPhone,
       truck_time: form.truckTime || null,
+      truck: form.truck || null,
+      previous_job_id: form.previousJobId || null,
       size: form.jobType === 'moving' ? form.size : '',
       customer_name: form.customerName,
       notes: form.notes,
@@ -410,6 +448,26 @@ export default function CalendarJobModal({ open, job, defaultDate, onClose, onSa
           </div>
 
           <div style={{ marginBottom: '16px' }}>
+            <label style={lbl}>Crew Comes From</label>
+            <select style={inp} value={form.previousJobId} onChange={e => chooseEarlierJob(e.target.value)}>
+              <option value="">The truck at Ajay Parking</option>
+              {dayJobs.map(j => (
+                <option key={j.id} value={j.id}>
+                  Same crew as the {j.event_time ? `${timeLabel(j.event_time)} ` : ''}{jobWord(j.job_type)}{j.customer_name ? ` (${j.customer_name})` : ''}
+                </option>
+              ))}
+              {form.previousJobId && !dayJobs.some(j => j.id === form.previousJobId) && (
+                <option value={form.previousJobId}>An earlier job not on this day</option>
+              )}
+            </select>
+            {form.previousJobId && (
+              <p style={{ fontSize: '11.5px', color: '#958690', margin: '5px 0 0' }}>
+                The crew goes straight from that job&apos;s drop-off, to be at this pickup {CHAIN_ARRIVE_EARLY_MIN} min before the start.
+              </p>
+            )}
+          </div>
+
+          <div style={{ marginBottom: '16px' }}>
             <label style={lbl}>Assigned Movers</label>
             {movers.length === 0 ? (
               <p style={{ fontSize: '12px', color: '#958690', margin: '4px 0 0' }}>
@@ -444,11 +502,20 @@ export default function CalendarJobModal({ open, job, defaultDate, onClose, onSa
             )}
           </div>
 
-          <div style={{ marginBottom: '16px' }}>
-            <label style={lbl}>Truck Time</label>
-            <input style={inp} type="time" step={300} value={form.truckTime} onChange={e => set('truckTime', e.target.value)} />
-            <p style={{ fontSize: '11.5px', color: '#958690', margin: '5px 0 0' }}>{truckHint(form.truckTime, dispatch?.truck ?? null)}</p>
+          <div style={{ ...row, marginBottom: '16px' }}>
+            <div>
+              <label style={lbl}>Truck</label>
+              <select style={inp} value={form.truck} onChange={e => set('truck', e.target.value)}>
+                <option value="">Not set</option>
+                {TRUCK_SIZES.map(t => <option key={t} value={t}>{t} truck</option>)}
+              </select>
+            </div>
+            <div>
+              <label style={lbl}>{form.previousJobId ? 'Leave Earlier Job At' : 'Truck Time'}</label>
+              <input style={inp} type="time" step={300} value={form.truckTime} onChange={e => set('truckTime', e.target.value)} />
+            </div>
           </div>
+          <p style={{ fontSize: '11.5px', color: '#958690', margin: '-10px 0 16px' }}>{truckHint(form.truckTime, dispatch?.truck ?? null, !!form.previousJobId)}</p>
 
           {form.eventDate && (
             <CrewMessage info={dispatch} error={dispatchError} saved={!!job} />
@@ -489,7 +556,22 @@ export default function CalendarJobModal({ open, job, defaultDate, onClose, onSa
   )
 }
 
-function truckHint(manual: string, saved: TruckTime | null): string {
+/** A job on the same day, from GET /api/admin/calendar?date= */
+interface DayJob {
+  id: string
+  job_type: CalendarJobType
+  event_time: string | null
+  customer_name: string | null
+  truck: string | null
+}
+
+function truckHint(manual: string, saved: TruckTime | null, chained: boolean): string {
+  if (chained) {
+    const rule = `the drive from the earlier job's drop-off, to arrive ${CHAIN_ARRIVE_EARLY_MIN} min before the start`
+    if (manual) return `Leave time set by hand. Clear it to work it out from ${rule}.`
+    if (saved && !saved.manual) return `Leave at ${timeLabel(saved.time)}: ${saved.driveMinutes} min drive, arriving ${CHAIN_ARRIVE_EARLY_MIN} min early. Leave blank to keep it automatic.`
+    return `Leave blank to work it out from ${rule}.`
+  }
   const rule = `the drive from Ajay Parking to the pickup, plus ${TRUCK_PREP_MIN} min`
   if (manual) return `Set by hand. Clear it to work it out from ${rule}.`
   if (saved && !saved.manual) return `Worked out: ${timeLabel(saved.time)} (${saved.driveMinutes} min drive + ${TRUCK_PREP_MIN} min). Leave blank to keep it automatic.`

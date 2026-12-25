@@ -431,6 +431,8 @@ The same run handles crew dispatch (migration `021_add_mover_dispatch.sql`, rule
 tomorrow, every assigned mover with an email gets a reminder, and orders@ gets "Send the crew messages" with each job's WhatsApp
 message ready to copy. Movers are also emailed as soon as they are assigned to an upcoming job (or made its team lead). The truck
 time is the drive from Ajay Parking to the pickup (Mapbox, `MAPBOX_SERVER_TOKEN`) plus 15 minutes before the start, unless set by hand on the job.
+A job can take the same crew straight from an earlier job that day (migration `022_add_crew_chaining_and_truck.sql`): its message
+then says when to leave that job's drop-off to be at the pickup 15 minutes before the start, and which truck (16 ft or 26 ft) to take.
 
 Check it: `curl -H "Authorization: Bearer <secret>" "https://www.stonegatemoving.com/api/cron/reminders?dry=1"` lists what is due without sending.
 Runs are logged in `cron.job_run_details` and the responses in `net._http_response`. To stop it: `select cron.unschedule('stonegate-reminders');`

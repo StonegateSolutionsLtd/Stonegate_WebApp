@@ -1,7 +1,7 @@
 import type { createServiceClient } from '@/lib/supabase/server'
 import { APARTMENT_SIZE_LABELS, moveSummary, type ApartmentSize, type CalendarJob } from '@/lib/types'
-import { truckTimeFor, type DispatchDetails, type TruckTime } from '@/lib/dispatch'
-import { driveFromDepot } from '@/lib/travel-fee'
+import { arriveByFor, jobWord, leaveByFor, timeLabel, truckTimeFor, type CrewChain, type DispatchDetails, type TruckTime } from '@/lib/dispatch'
+import { driveFromDepot, driveTo } from '@/lib/travel-fee'
 import { sendMoverJobEmail } from '@/lib/email'
 import { localDate } from '@/lib/reminders'
 
@@ -71,17 +71,52 @@ export interface DispatchInput {
   /** calendar_jobs.size: studio, 1br ... 4br+ */
   size: string | null
   notes: string | null
+  truck: string | null
+  previous_job_id: string | null
+}
+
+/** Where the crew leaves an earlier job from, and how to name it in the message */
+async function loadChain(supabase: Supabase, previousJobId: string, date: string): Promise<{ chain: CrewChain | null; issue: string | null }> {
+  const { data, error } = await supabase.from('calendar_jobs').select(JOB_COLUMNS).eq('id', previousJobId).maybeSingle()
+  if (error) throw error
+  const prev = data as unknown as JobRow | null
+  if (!prev) return { chain: null, issue: 'The earlier job this crew comes from was removed. Choose it again or clear it' }
+  if (prev.event_date !== date) return { chain: null, issue: 'The earlier job this crew comes from is on another day. Choose one on the same day' }
+  const prevStart = (prev.event_time || prev.orders?.moving_time || prev.service_orders?.service_time || null)?.slice(0, 5) ?? null
+  const fromAddress = prev.job_type === 'moving'
+    ? prev.dropoff_address || prev.orders?.dropoff_address || null
+    : prev.pickup_address || prev.orders?.pickup_address || prev.service_orders?.address || null
+  const label = `the ${prevStart ? `${timeLabel(prevStart)} ` : ''}${jobWord(prev.job_type)}${prev.customer_name ? ` (${prev.customer_name})` : ''}`
+  return {
+    chain: { fromAddress, fromLabel: label, arriveBy: null },
+    issue: fromAddress ? null : `The earlier job has no ${prev.job_type === 'moving' ? 'drop-off ' : ''}address to leave from`,
+  }
+}
+
+/** Leaving an earlier job: aim to be at this pickup CHAIN_ARRIVE_EARLY_MIN before the start */
+async function leaveTime(manualTime: string | null, chain: CrewChain, date: string, startTime: string | null, pickup: string | null): Promise<TruckTime | null> {
+  if (manualTime) return { time: manualTime.slice(0, 5), manual: true, driveMinutes: null }
+  if (!startTime || !pickup || !chain.fromAddress || !chain.arriveBy) return null
+  const minutes = await driveTo(chain.fromAddress, pickup, date, chain.arriveBy).catch(e => {
+    console.error('Leave time drive lookup failed:', e)
+    return null
+  })
+  return minutes == null ? null : { time: leaveByFor(startTime, minutes), manual: false, driveMinutes: minutes }
 }
 
 type OrderFallback = Pick<JobRow, 'orders' | 'service_orders'>
 
 /** The message details. The job's own fields come first; a job added from an order falls back to the order. */
-export async function buildDetails(input: DispatchInput, crew: DispatchDetails['crew'], from: OrderFallback | null): Promise<DispatchDetails> {
+export async function buildDetails(supabase: Supabase, input: DispatchInput, crew: DispatchDetails['crew'], from: OrderFallback | null): Promise<DispatchDetails> {
   const startTime = (input.event_time || from?.orders?.moving_time || from?.service_orders?.service_time || null)?.slice(0, 5) ?? null
   const pickup = input.pickup_address || from?.orders?.pickup_address || from?.service_orders?.address || null
   const size = sizeOf(input, from)
   const notes = input.notes?.trim() || null
   const customerNotes = (from?.orders?.special_notes || from?.service_orders?.notes || '').trim() || null
+  const { chain, issue: chainIssue } = input.previous_job_id
+    ? await loadChain(supabase, input.previous_job_id, input.event_date)
+    : { chain: null, issue: null }
+  if (chain && startTime) chain.arriveBy = arriveByFor(startTime)
   return {
     jobType: input.job_type,
     date: input.event_date,
@@ -95,7 +130,12 @@ export async function buildDetails(input: DispatchInput, crew: DispatchDetails['
     notes: notes && notes !== size && !size?.endsWith(notes) ? notes : null,
     customerNotes: customerNotes && customerNotes !== notes ? customerNotes : null,
     crew,
-    truck: await truckTime(input.truck_time, input.event_date, startTime, pickup),
+    truckName: input.truck || null,
+    chain,
+    chainIssue,
+    truck: chain
+      ? await leaveTime(input.truck_time, chain, input.event_date, startTime, pickup)
+      : await truckTime(input.truck_time, input.event_date, startTime, pickup),
   }
 }
 
@@ -143,7 +183,7 @@ export async function loadDispatch(supabase: Supabase, jobId: string): Promise<D
   if (error) throw error
   if (!job) return null
   const j = job as unknown as JobRow
-  const details = await buildDetails(j, movers.map(m => ({ name: m.name, isLead: m.isLead })), j)
+  const details = await buildDetails(supabase, j, movers.map(m => ({ name: m.name, isLead: m.isLead })), j)
   return { job: j, details, movers }
 }
 
