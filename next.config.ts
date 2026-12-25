@@ -4,6 +4,10 @@ const nextConfig: NextConfig = {
   images: {
     qualities: [75, 90],
   },
+  // The TinaCMS editor is a static app built into public/cms
+  async rewrites() {
+    return [{ source: '/cms', destination: '/cms/index.html' }]
+  },
   async redirects() {
     return [
       // The site is moving only: the general pricing page is the moving prices

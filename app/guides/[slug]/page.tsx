@@ -11,13 +11,13 @@ import { PhoneLink, PhoneNumber } from '@/components/PhoneNumber'
 import LinkedText, { plainText } from '@/components/moving/LinkedText'
 import GuideBody, { Credit, PAPER, TEXT, SOFT, FAINT, RULE, ACCENT, TINT, serif, label } from '@/components/guides/GuideBody'
 import { ReadingProgress, CopyLink } from '@/components/guides/ArticleTools'
-import { GUIDES, GUIDE_BY_SLUG, PUBLISHED_GUIDES, guidePath, readingMinutes } from '@/lib/guides'
+import { getGuides, getGuide, publishedGuides, guidePath, readingMinutes } from '@/lib/guides'
 import { SITE_URL, BUSINESS_NAME, MOVE_BOOK_HREF, breadcrumbLd, faqLd } from '@/lib/seo/site'
 
 export const dynamicParams = false
 
 export function generateStaticParams() {
-  return GUIDES.map(g => ({ slug: g.slug }))
+  return getGuides().map(g => ({ slug: g.slug }))
 }
 
 const formatDate = (iso: string) =>
@@ -25,7 +25,7 @@ const formatDate = (iso: string) =>
 
 export async function generateMetadata({ params }: PageProps<'/guides/[slug]'>): Promise<Metadata> {
   const { slug } = await params
-  const guide = GUIDE_BY_SLUG.get(slug)
+  const guide = getGuide(slug)
   if (!guide) return {}
   const url = `${SITE_URL}${guidePath(guide)}`
   return {
@@ -49,11 +49,11 @@ export async function generateMetadata({ params }: PageProps<'/guides/[slug]'>):
 
 export default async function GuidePage({ params }: PageProps<'/guides/[slug]'>) {
   const { slug } = await params
-  const guide = GUIDE_BY_SLUG.get(slug)
+  const guide = getGuide(slug)
   if (!guide) notFound()
 
   const url = `${SITE_URL}${guidePath(guide)}`
-  const more = PUBLISHED_GUIDES.filter(g => g.slug !== guide.slug)
+  const more = publishedGuides().filter(g => g.slug !== guide.slug)
   const crumbs = [
     { name: 'Home', href: '/' },
     { name: 'Guides', href: '/guides' },

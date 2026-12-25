@@ -1,0 +1,97 @@
+{
+  "name": "North Vancouver",
+  "title": "North Vancouver Movers - Lonsdale, Lynn Valley & Deep Cove",
+  "description": "North Vancouver movers for Lonsdale condos and hillside homes in Lynn Valley, Edgemont and Deep Cove, City and District. From $130/hr + GST, travel fee about $160 to $170.",
+  "keywords": [
+    "North Vancouver movers",
+    "North Van movers",
+    "Lonsdale condo movers",
+    "Lynn Valley movers",
+    "Deep Cove movers",
+    "North Shore moving company"
+  ],
+  "lead": "Condo and house moves across the City and District of North Vancouver, from Lonsdale towers to Lynn Valley and Deep Cove homes.",
+  "movingHeading": "North Shore Moves Run on Bridge Time",
+  "moving": "Two things shape a North Vancouver move: the bridges and the slope. The drive in takes about 40 minutes and the afternoon trip back closer to an hour, so we start North Shore moves early. Then come the houses: split-levels and long stair runs in Lynn Valley, Edgemont and Upper Lonsdale, with the truck often parked on a grade. Lonsdale towers follow our [apartment and condo moving](/apartment-moving) process, hillside houses our [residential moving](/residential-moving) one, and [packing services](/packing-services) can take the boxing off your list.",
+  "services": [
+    "residential",
+    "apartment",
+    "packing"
+  ],
+  "localTip": {
+    "title": "Book a morning start",
+    "text": "A morning start keeps the drive back over the bridge out of the worst of the afternoon traffic, which keeps the travel fee down."
+  },
+  "neighbourhoods": [
+    "Lower Lonsdale",
+    "Central Lonsdale",
+    "Lynn Valley",
+    "Deep Cove",
+    "Edgemont",
+    "Capilano",
+    "Upper Lonsdale",
+    "Seymour",
+    "Norgate",
+    "Lynnmour",
+    "Blueridge"
+  ],
+  "faqs": [
+    {
+      "q": "Do you serve both the City and District of North Vancouver?",
+      "a": "Yes - from Lower Lonsdale to Deep Cove, Lynn Valley and Edgemont. They are separate municipalities, so street permits come from whichever one you live in."
+    },
+    {
+      "q": "Do I need a permit for the truck in the City of North Vancouver?",
+      "a": "Only if you want street parking reserved. The City issues a Temporary Street Use Permit; the application and payment are due 10 full business days before the move."
+    }
+  ],
+  "nearby": [
+    "west-vancouver",
+    "vancouver",
+    "burnaby"
+  ],
+  "photo": {
+    "src": "/locations/north-vancouver.jpg",
+    "alt": "Lonsdale Avenue in North Vancouver",
+    "credit": {
+      "author": "ChrisStubbs / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "href": "https://commons.wikimedia.org/wiki/File:Lonsdale_Avenue,_North_Vancouver_-_panoramio.jpg"
+    }
+  },
+  "trips": [
+    {
+      "area": "Lonsdale",
+      "out": 42,
+      "back": 55,
+      "km": 30
+    },
+    {
+      "area": "Lynn Valley",
+      "out": 40,
+      "back": 57,
+      "km": 29
+    },
+    {
+      "area": "Deep Cove",
+      "out": 45,
+      "back": 58,
+      "km": 32
+    }
+  ],
+  "access": [
+    {
+      "title": "Reserving the curb in the City of North Van",
+      "text": "The City of North Vancouver uses a Temporary Street Use Permit to reserve parking for a moving truck. The application and payment must be in 10 full business days before the move, and reserved parking carries a minimum $100 signage charge. Applications go to StreetUsePermit@cnv.org.",
+      "source": {
+        "label": "City of North Vancouver: Street use permits",
+        "href": "https://cnv.org/Streets-Transportation/Street-Use-Permits"
+      }
+    },
+    {
+      "title": "City or District?",
+      "text": "Lynn Valley, Deep Cove, Edgemont and Seymour are in the District of North Vancouver, a separate municipality from the City around Lonsdale. Ask the one you live in about street permits."
+    }
+  ],
+  "order": 70
+}

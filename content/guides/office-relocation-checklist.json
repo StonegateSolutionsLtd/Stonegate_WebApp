@@ -1,0 +1,299 @@
+{
+  "title": "Office Relocation Checklist: How to Plan an Office Move in Vancouver",
+  "metaTitle": "Office Relocation Checklist: How to Plan an Office Move",
+  "description": "Office relocation checklist for Vancouver businesses: moving timeline, labelling, IT, minimizing downtime and who to notify of your new address in BC.",
+  "keywords": [
+    "office relocation checklist",
+    "office move checklist",
+    "how to plan an office move",
+    "office relocation Vancouver",
+    "office moving timeline",
+    "business relocation checklist",
+    "how to minimize downtime during an office move",
+    "labelling for an office move",
+    "change business address BC",
+    "office IT relocation checklist"
+  ],
+  "takeaways": [
+    "Start 6 to 8 weeks ahead with the new floor plan and an inventory of everything that moves.",
+    "Book the freight elevators and loading docks at both buildings, and schedule the move after close or on a weekend.",
+    "Number every workstation on the floor plan and label each desk, chair, box and device with that number.",
+    "Disconnect IT the day before, set up to the plan, and test before staff arrive.",
+    "After the move, update your address with the CRA, BC Registries, your city business licence, Google Business Profile and your website."
+  ],
+  "short": "Office relocation checklist",
+  "answer": "Start with the new floor plan and an inventory of everything that moves. Book the elevators and loading docks at both buildings, schedule the move outside business hours, and give every desk, chair and box a label that matches a spot on the new plan. Disconnect IT the day before, move after close, set up to the plan and test before staff arrive the next morning.",
+  "hero": {
+    "src": "/guides/vancouver-downtown-office-tower.jpg",
+    "alt": "A glass office tower at Bentall Centre in downtown Vancouver",
+    "pos": "center 30%",
+    "credit": {
+      "author": "Bull-Doser / Wikimedia Commons",
+      "license": "Public domain",
+      "href": "https://commons.wikimedia.org/wiki/File:3_Bentall_Centre_(Vancouver_2010).jpg"
+    }
+  },
+  "published": "2026-11-08",
+  "updated": "2026-11-08",
+  "reviewed": "2026-11-08",
+  "faqs": [
+    {
+      "q": "How far in advance should you plan an office relocation?",
+      "a": "Six to eight weeks ahead is comfortable for a small office. It leaves time for building bookings, IT setup at the new address and telling staff and clients."
+    },
+    {
+      "q": "How do you minimize downtime during an office move?",
+      "a": "Move after close or over a weekend, pack desks on the last afternoon, disconnect IT at close, and have the movers set up to the new floor plan so you can reconnect and test before staff arrive."
+    },
+    {
+      "q": "Who do I notify when my business changes address in BC?",
+      "a": "The CRA (My Business Account), BC Registries for a BC company's registered and records office, your city's business licence office, your Google Business Profile and website, and your bank, insurer, suppliers and clients."
+    },
+    {
+      "q": "Do I need to update my business licence if I move my office in Vancouver?",
+      "a": "Yes. The address on a City of Vancouver business licence has to be updated, and the new location has to meet zoning, so check zoning before you sign the lease."
+    },
+    {
+      "q": "Can the move happen after business hours?",
+      "a": "Yes. Most office moves are scheduled after close or on a weekend so the business keeps working. Book the elevators and loading docks at both buildings for the same window."
+    },
+    {
+      "q": "Do movers set up the desks?",
+      "a": "We take apart, move and set up desks, chairs and boardroom tables to your new floor plan. Computers and network equipment should be disconnected and reconnected by your IT provider."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Canada Revenue Agency: Maintain your business (change a business address)",
+      "href": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/changes-your-business.html"
+    },
+    {
+      "label": "BC Registries: Corporate registry forms and fees (change of address)",
+      "href": "https://www2.gov.bc.ca/gov/content/employment-business/business/managing-a-business/permits-licences/businesses-incorporated-companies/corporate-forms"
+    },
+    {
+      "label": "City of Vancouver: Update information on your business licence account",
+      "href": "https://vancouver.ca/doing-business/update-information-on-your-business-licence-account.aspx"
+    }
+  ],
+  "related": [
+    {
+      "href": "/office-moving",
+      "label": "Office Moving",
+      "text": "Desks, workstations and boardrooms moved and set up to your floor plan."
+    },
+    {
+      "href": "/commercial-moving",
+      "label": "Commercial Moving",
+      "text": "Stores, showrooms, studios and employee relocation."
+    },
+    {
+      "href": "/pricing/moving",
+      "label": "Moving Rates",
+      "text": "Hourly rates for 2 and 3 movers, with a 3-hour minimum."
+    }
+  ],
+  "order": 20,
+  "body": [
+    {
+      "_template": "h2",
+      "id": "six-weeks",
+      "text": "Office relocation timeline: 6 to 8 weeks before"
+    },
+    {
+      "_template": "checklist",
+      "items": [
+        "Get the new floor plan and mark where every team, desk, cabinet and printer goes.",
+        "Make an inventory of what is moving, what is being replaced and what is being disposed of or donated.",
+        "Read the move rules for both buildings: elevator bookings, loading dock times, after-hours access and insurance requirements.",
+        "Ask both building managers whether movers must provide a certificate of insurance, and to whom.",
+        "Bring in your IT provider early: internet at the new address, phones, network cabling and when equipment can be disconnected.",
+        "Pick one person who makes decisions on moving day and give the movers their number."
+      ]
+    },
+    {
+      "_template": "h2",
+      "id": "four-weeks",
+      "text": "3 to 4 weeks before: book the movers, elevators and loading docks"
+    },
+    {
+      "_template": "checklist",
+      "items": [
+        "Book the movers for a time outside business hours, usually after close on a Friday or over a weekend.",
+        "Reserve the freight elevator and loading dock at both buildings for the same window.",
+        "Tell staff the timeline: when to pack their desk, what to take home, and when they start at the new office.",
+        "Tell clients and suppliers the new address and the date it takes effect, and arrange mail forwarding.",
+        "Order boxes, labels and crates. Book [packing services](/packing-services) if files, supplies or a kitchen need packing for you."
+      ]
+    },
+    {
+      "_template": "h2",
+      "id": "labelling",
+      "text": "How to label desks and equipment for an office move"
+    },
+    {
+      "_template": "p",
+      "text": "Labels are what let a crew set up a floor without asking where things go. Give every workstation a number on the new floor plan and use that number on everything that belongs to it."
+    },
+    {
+      "_template": "quote",
+      "text": "Labels are what let a crew set up a floor without asking where things go."
+    },
+    {
+      "_template": "table",
+      "head": [
+        "Item",
+        "Label with",
+        "Tip"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Desk",
+            "Workstation number, e.g. 2-14 (floor 2, desk 14)",
+            "Put the label on the top and the side, so it is visible when stacked."
+          ]
+        },
+        {
+          "cells": [
+            "Chair",
+            "Same workstation number",
+            "Chairs get mixed up first. Label the back of the seat."
+          ]
+        },
+        {
+          "cells": [
+            "Boxes from a desk",
+            "Workstation number and the person's name",
+            "One person, one colour of tape, if teams are large."
+          ]
+        },
+        {
+          "cells": [
+            "Monitors and computers",
+            "Workstation number, plus \"IT\"",
+            "Bag and label cables with the device they belong to."
+          ]
+        },
+        {
+          "cells": [
+            "Shared rooms",
+            "Room name from the new plan, e.g. \"Boardroom\" or \"Kitchen\"",
+            "Tape a copy of the plan at the new entrance and on each floor."
+          ]
+        },
+        {
+          "cells": [
+            "Do not move",
+            "A clear \"STAYS\" label",
+            "Anything left for the landlord or disposal is labelled, not assumed."
+          ]
+        }
+      ]
+    },
+    {
+      "_template": "h2",
+      "id": "downtime",
+      "text": "How to minimize downtime during an office move"
+    },
+    {
+      "_template": "list",
+      "items": [
+        "Pack desks on the last afternoon and keep one or two people working on laptops until close.",
+        "Disconnect and pack computers the evening before or at close, with cables bagged per device.",
+        "Move furniture first, then boxes, so desks are standing when the boxes arrive at each spot.",
+        "Have the crew set up to the floor plan: desks, chairs and boardroom tables placed, not just dropped.",
+        "Reconnect and test IT before anyone arrives the next morning."
+      ]
+    },
+    {
+      "_template": "image",
+      "src": "/burnaby/burnaby-move-crew-loading.jpg",
+      "alt": "Two Stonegate movers loading the truck in the evening, one inside the truck and one on the ramp with a hand truck",
+      "caption": "Evening loading. After-hours moves keep the office open during the working day.",
+      "portrait": true
+    },
+    {
+      "_template": "h2",
+      "id": "moving-day",
+      "text": "Office moving day checklist"
+    },
+    {
+      "_template": "checklist",
+      "items": [
+        "Confirm elevator and dock bookings with both buildings in the morning.",
+        "Walk the crew lead through the old office: what moves, what stays, what is fragile.",
+        "Have the decision maker at the new office with the floor plan when the first load arrives.",
+        "Check every workstation against the plan before the crew leaves.",
+        "Do a last walk-through of the old space so nothing is left behind."
+      ]
+    },
+    {
+      "_template": "h2",
+      "id": "notify",
+      "text": "Who to notify when your business moves in BC"
+    },
+    {
+      "_template": "p",
+      "text": "A new office means a new business address, and several records have to follow it. Most can be updated online."
+    },
+    {
+      "_template": "table",
+      "head": [
+        "Who",
+        "What to update",
+        "How"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Canada Revenue Agency",
+            "Mailing, physical and books-and-records addresses",
+            "Online in My Business Account, with the Manage address service."
+          ]
+        },
+        {
+          "cells": [
+            "BC Registries",
+            "Registered and records office addresses of a BC company",
+            "File a change of address for the company with BC Registries."
+          ]
+        },
+        {
+          "cells": [
+            "Your city's licence office",
+            "The address on your business licence",
+            "In Vancouver, update your business licence information with the City. Check zoning for the new space before you sign the lease."
+          ]
+        },
+        {
+          "cells": [
+            "Google Business Profile",
+            "Address, map pin and hours",
+            "Update it on the day you open, so customers and search results find the new office."
+          ]
+        },
+        {
+          "cells": [
+            "Your website and directories",
+            "Address in the footer, contact page and listings",
+            "Keep the name, address and phone identical everywhere."
+          ]
+        },
+        {
+          "cells": [
+            "Banks, insurers, suppliers and clients",
+            "Billing, delivery and policy addresses",
+            "Send one notice with the new address and the date it takes effect."
+          ]
+        }
+      ]
+    },
+    {
+      "_template": "callout",
+      "tone": "crew",
+      "title": "How we handle office moves",
+      "text": "We take desks, chairs, filing cabinets and boardroom tables apart where needed, wrap them, and set them up to your floor plan at the new space. Send us the plan before moving day and have one person on site who can answer \"where does this go?\"."
+    }
+  ]
+}

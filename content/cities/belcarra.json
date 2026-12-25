@@ -1,0 +1,78 @@
+{
+  "name": "Belcarra",
+  "title": "Belcarra Movers - Bedwell Bay and Waterfront Home Moves",
+  "description": "Movers for Belcarra, BC: waterfront and forested homes at the end of Bedwell Bay Road. Village-wide permit parking means the truck needs a guest permit. Travel fee about $150.",
+  "keywords": [
+    "Belcarra movers",
+    "movers Belcarra BC",
+    "Bedwell Bay movers",
+    "waterfront home movers Tri-Cities"
+  ],
+  "lead": "House moves in the Village of Belcarra, at the end of Bedwell Bay Road.",
+  "movingHeading": "Belcarra: One Road In, a Permit for Every Vehicle",
+  "moving": "Belcarra is a small village at the end of one winding road, Bedwell Bay Road, with homes tucked into forest and waterfront lots. It is about 45 minutes from our truck each way, past Sasamat Lake and the regional park. Plan for two things: a parking permit for the truck (see below) and the carry, since many driveways are steep or narrow. See [residential moving](/residential-moving) for how a full home is moved, and [packing services](/packing-services) if you want it all boxed before we arrive.",
+  "services": [
+    "residential",
+    "packing",
+    "specialty"
+  ],
+  "localTip": {
+    "title": "Access first",
+    "text": "Send us a photo of your driveway when you book so we can plan where the truck goes."
+  },
+  "neighbourhoods": [
+    "Belcarra Village",
+    "Bedwell Bay",
+    "Woodhaven"
+  ],
+  "faqs": [
+    {
+      "q": "Does the moving truck need a permit in Belcarra?",
+      "a": "Yes. Parking anywhere in the Village needs a resident decal or a guest parking permit, so ask the Village office for a guest permit for the truck before moving day."
+    },
+    {
+      "q": "Do you serve Belcarra?",
+      "a": "Yes, along with nearby Anmore and Port Moody. The travel fee is about $150."
+    }
+  ],
+  "nearby": [
+    "anmore",
+    "port-moody"
+  ],
+  "photo": {
+    "src": "/locations/belcarra.jpg",
+    "alt": "View over Indian Arm from the Belcarra lookout",
+    "credit": {
+      "author": "The Cosmonaut / Wikimedia Commons",
+      "license": "CC BY-SA 2.5 CA",
+      "href": "https://commons.wikimedia.org/wiki/File:View_from_the_Belcarra_Lookout.jpg"
+    }
+  },
+  "trips": [
+    {
+      "area": "Belcarra Village",
+      "out": 42,
+      "back": 48,
+      "km": 30
+    }
+  ],
+  "access": [
+    {
+      "title": "Guest permit for the truck",
+      "text": "All of Belcarra falls under its Parking Regulations Bylaw: a vehicle without a resident decal or guest parking permit can be ticketed or towed, and a few spots are no parking even with a decal. Ask the Village office (604-937-4100) for a guest permit for moving day.",
+      "source": {
+        "label": "Village of Belcarra: Parking Regulations Bylaw No. 518 reminder",
+        "href": "https://belcarra.ca/assets/media/2023/06/2023-06-26-REMINDER-Parking-Regulations-Bylaw-No-518-2018.pdf"
+      }
+    },
+    {
+      "title": "Summer on Bedwell Bay Road",
+      "text": "From April to the fall there is no parking on Bedwell Bay Road near Sasamat Lake, and the regional park draws heavy traffic on sunny days. Book a weekday or early start for a summer move.",
+      "source": {
+        "label": "Metro Vancouver: traffic and parking rules at Belcarra Regional Park and Buntzen Lake",
+        "href": "https://belcarra.ca/assets/media/2021/03/2021-03-31-Metro-Vancouver-Media-Advisory-re-New-Traffic-Parking-Rules-at-Belcarra-Regional-Park-Buntzen-Lake-Starting-April-1.pdf"
+      }
+    }
+  ],
+  "order": 170
+}

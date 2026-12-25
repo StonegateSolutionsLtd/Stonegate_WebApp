@@ -1,0 +1,131 @@
+{
+  "name": "Local moving",
+  "metaTitle": "Local Moving Services in Vancouver & Burnaby: How It Works & Rates",
+  "metaDescription": "How a local move with Stonegate works, from wrapping to setting up, what the hourly rate includes, and which moving service fits your home. From $130/hr + GST.",
+  "cardPhoto": {
+    "src": "/burnaby/burnaby-move-truck-loading-bright.png",
+    "alt": "A Stonegate mover carrying wrapped furniture up the ramp into the truck",
+    "pos": "center 40%"
+  },
+  "cardText": "Apartments, condos and houses moved anywhere in Metro Vancouver.",
+  "includedHeading": "Any home, any building",
+  "heroPhoto": {
+    "src": "/junk/driver-hero-4627.jpg",
+    "alt": "A Stonegate mover with arms crossed beside the branded moving truck",
+    "pos": "55% 40%"
+  },
+  "intro": "Local moving services across Vancouver, Burnaby and Metro Vancouver: apartments, condos, houses and storage units. Tell us where from and where to.",
+  "included": [
+    {
+      "id": "apartment-moving",
+      "title": "Condos and walk-ups",
+      "text": "Elevator bookings, loading bays, fourth-floor walk-ups. Tell us the building rules and we work inside them."
+    },
+    {
+      "title": "Houses and townhouses",
+      "text": "Family homes moved room by room: furniture taken apart, wrapped, carried out and set up again."
+    },
+    {
+      "title": "Storage unit pickups",
+      "text": "Moving the contents of a storage unit or locker, in or out. It is one more stop on the same hourly rate."
+    },
+    {
+      "id": "long-distance-moving",
+      "title": "Past the region",
+      "text": "Moving outside Metro Vancouver? Send us the route and the dates and we will confirm the move with you."
+    }
+  ],
+  "steps": [
+    {
+      "verb": "Wrap",
+      "text": "Every piece goes into blankets before it leaves the room.",
+      "photo": {
+        "src": "/moving/protect-wrapped-furniture.png",
+        "alt": "A Stonegate mover wrapping furniture in a moving blanket inside the home",
+        "pos": "center 55%"
+      }
+    },
+    {
+      "verb": "Load",
+      "text": "Up the ramp, strapped to the wall, packed tight so nothing shifts.",
+      "photo": {
+        "src": "/burnaby/burnaby-move-truck-loading-bright.png",
+        "alt": "A Stonegate mover carrying wrapped furniture up the ramp into the truck",
+        "pos": "center 45%"
+      }
+    },
+    {
+      "verb": "Drive",
+      "text": "One trip across the city, planned around bridges and traffic.",
+      "photo": {
+        "src": "/junk/driver-cab-4520-mobile.jpg",
+        "alt": "A Stonegate mover at the wheel of the moving truck",
+        "pos": "center 62%"
+      }
+    },
+    {
+      "verb": "Unload",
+      "text": "Carried to the room you want it in and put back together.",
+      "photo": {
+        "src": "/crew-loading-ramp.jpg",
+        "alt": "A Stonegate mover sliding out the truck ramp",
+        "pos": "center 45%"
+      }
+    }
+  ],
+  "priceNote": "3-hour minimum. A one-time flat travel fee, explained before you book. Prices plus GST.",
+  "faqHeading": "Before moving day",
+  "faqs": [
+    {
+      "q": "How is the price worked out?",
+      "a": "By the hour: $130 for 2 movers and a truck, or $170 for 3 movers with the 16' truck, plus GST. There is a 3-hour minimum and a one-time flat travel fee we explain before you book."
+    },
+    {
+      "q": "When does the clock start?",
+      "a": "When the crew arrives at your pickup address, and it stops when the last piece is in place at the new one."
+    },
+    {
+      "q": "What comes with the crew?",
+      "a": "The truck, moving blankets, straps, dollies and a ramp. Furniture is wrapped before it leaves the room, and anything that needs taking apart is put back together at the other end."
+    },
+    {
+      "q": "My building needs an elevator booking. Who arranges it?",
+      "a": "You book the elevator and loading bay with your building for the arrival window we give you. We work inside the building's rules from there."
+    },
+    {
+      "q": "Do 2 or 3 movers make more sense for me?",
+      "a": "Two movers suit studios, one- and two-bedroom apartments. For anything bigger, we recommend 3 movers with our 16' truck. Tell us your home size and we will suggest one."
+    },
+    {
+      "q": "How far ahead should I book?",
+      "a": "As early as you can for weekends and the end of the month. Pick a date online to see what is open."
+    }
+  ],
+  "listPhoto": {
+    "src": "/about/photo-2.jpg",
+    "alt": "A Stonegate mover standing on the truck ramp under the Moving made effortless sign",
+    "pos": "center 40%"
+  },
+  "related": {
+    "heading": "Not sure which kind of move you need?",
+    "text": "Most local moves fit one of a few types. Moving a family home? See [residential moving](/residential-moving). Leaving a condo, tower or walk-up? [Apartment and condo moving](/apartment-moving) covers elevator bookings and loading bays. Want everything boxed before moving day? Add [packing services](/packing-services). Every local move is billed by the hour, so check the [moving rates](/pricing/moving) for a 2- or 3-mover crew, or find your city in our [service areas](/locations). Wondering how long it will take? See [how long it takes to move a house](/guides/how-long-does-it-take-to-move-a-house)."
+  },
+  "relatedServices": [
+    "residential",
+    "apartment",
+    "packing",
+    "long-distance"
+  ],
+  "cities": [
+    "vancouver",
+    "burnaby",
+    "surrey",
+    "richmond",
+    "coquitlam"
+  ],
+  "heading": {
+    "line1": "Local Moving",
+    "line2": "Services"
+  },
+  "order": 10
+}

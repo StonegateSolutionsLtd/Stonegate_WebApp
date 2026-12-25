@@ -1,0 +1,130 @@
+{
+  "name": "Long-distance moving",
+  "metaTitle": "Long-Distance Movers from Vancouver to BC & Alberta | Stonegate",
+  "metaDescription": "Long-distance moves between Metro Vancouver and anywhere in BC or Alberta: Vancouver Island, the Okanagan, Kamloops, Calgary, Edmonton and more. One flat quote for your move.",
+  "divider": "BC & ALBERTA",
+  "areaServed": [
+    "British Columbia",
+    "Alberta"
+  ],
+  "cardPhoto": {
+    "src": "/junk/stonegate-truck-crew.jpg",
+    "alt": "Stonegate movers at the back of the branded truck",
+    "pos": "center 45%"
+  },
+  "cardText": "Moves between Metro Vancouver and anywhere in BC or Alberta, for one flat price.",
+  "includedHeading": "Across BC and into Alberta",
+  "heroPhoto": {
+    "src": "/hero-truck.jpg",
+    "alt": "The Stonegate moving truck parked on a residential street",
+    "pos": "center 60%"
+  },
+  "intro": "Moving to Vancouver Island, the Okanagan, Calgary or Edmonton? We load, drive and unload your home for one flat price.",
+  "included": [
+    {
+      "title": "Anywhere in BC and Alberta",
+      "text": "Vancouver Island, the Okanagan, Kamloops, the Kootenays, northern BC, Calgary, Edmonton and the towns in between."
+    },
+    {
+      "title": "One flat quote",
+      "text": "Send us both addresses, the size of your home and your dates. We quote one price for the whole move."
+    },
+    {
+      "title": "Packed for the highway",
+      "text": "Furniture wrapped in blankets, strapped to the truck walls and packed tight, so nothing shifts on a long drive."
+    }
+  ],
+  "steps": [
+    {
+      "verb": "Wrap",
+      "text": "Every piece wrapped in blankets and plastic before it leaves the room.",
+      "illustration": {
+        "src": "/moving/moving-day-step-1.png",
+        "alt": "A Stonegate mover wrapping an armchair in a moving blanket and plastic wrap"
+      }
+    },
+    {
+      "verb": "Load",
+      "text": "Strapped in and packed tight for the long drive.",
+      "illustration": {
+        "src": "/moving/moving-day-step-2.png",
+        "alt": "A Stonegate mover pushing a wrapped piece of furniture up the ramp into the truck"
+      }
+    },
+    {
+      "verb": "Drive",
+      "text": "Straight to your new town, on the dates we agreed.",
+      "illustration": {
+        "src": "/moving/moving-day-step-3.png",
+        "alt": "A Stonegate mover giving a thumbs up from the cab of the moving truck"
+      }
+    },
+    {
+      "verb": "Unload",
+      "text": "Carried in, unwrapped and put back together in the new home.",
+      "illustration": {
+        "src": "/moving/moving-day-step-4.png",
+        "alt": "A Stonegate mover carrying an armchair into the new home"
+      }
+    }
+  ],
+  "quotePoints": [
+    "One flat price for your route and your home",
+    "Loading, the drive and unloading in one quote",
+    "Confirmed with you before moving day"
+  ],
+  "priceNote": "Long-distance moves are quoted as one flat price, based on your route, the size of your home and your dates. Request a free estimate and we confirm the price before moving day. Prices plus GST.",
+  "faqHeading": "Moving out of town",
+  "faqs": [
+    {
+      "q": "Where do you move to?",
+      "a": "Anywhere in BC and Alberta, to or from Metro Vancouver: Vancouver Island, the Okanagan, Kamloops, the Kootenays, northern BC, Calgary, Edmonton and the towns along the way."
+    },
+    {
+      "q": "How is a long-distance move priced?",
+      "a": "With one flat quote for the whole move, based on the distance, the size of your home and your dates. Request a free estimate with both addresses and we send you the price."
+    },
+    {
+      "q": "Do you move to Vancouver Island?",
+      "a": "Yes. Tell us the town and we plan the ferry crossing into the move."
+    },
+    {
+      "q": "How far ahead should I book?",
+      "a": "As early as you can, especially for the end of the month. A few weeks' notice gives us the best chance to fit your dates."
+    },
+    {
+      "q": "Can you pack for a long-distance move?",
+      "a": "Yes, with our packing service. Tell us what you want packed when you request your estimate and we include it in the quote."
+    },
+    {
+      "q": "What comes with the crew?",
+      "a": "The truck, moving blankets, straps, dollies and a ramp. Furniture is wrapped before it leaves the room, and anything that needs taking apart is put back together at the other end."
+    }
+  ],
+  "listPhoto": {
+    "src": "/junk/crew-4539-cab.jpg",
+    "alt": "A Stonegate mover standing at the open cab door of the truck",
+    "pos": "center 40%"
+  },
+  "related": {
+    "heading": "Moving out of Metro Vancouver?",
+    "text": "Long-distance moves are quoted as one flat price for the route, so send us both addresses and your dates. Only moving across the region? A [local move](/moving) billed by the hour is usually the better fit; see the [moving rates](/pricing/moving). Want everything boxed before the truck leaves? Add [packing services](/packing-services). Bringing a piano or a safe? See [specialty moving](/specialty-moving)."
+  },
+  "relatedServices": [
+    "packing",
+    "specialty",
+    "residential",
+    "local"
+  ],
+  "cities": [
+    "vancouver",
+    "burnaby",
+    "surrey",
+    "coquitlam"
+  ],
+  "heading": {
+    "line1": "Long-Distance",
+    "line2": "Movers"
+  },
+  "order": 70
+}

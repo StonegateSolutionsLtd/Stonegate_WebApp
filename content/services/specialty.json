@@ -1,0 +1,134 @@
+{
+  "name": "Specialty moving",
+  "metaTitle": "Piano, Safe & Specialty Item Movers in Metro Vancouver | Stonegate",
+  "metaDescription": "Pianos, heavy safes, art, antiques, gym equipment and appliances moved across Metro Vancouver. Wrapped, strapped and carried with the right crew and gear.",
+  "cardPhoto": {
+    "src": "/junk/driver-standing-mobile-wide-3.jpg",
+    "alt": "A Stonegate mover with arms crossed beside the truck",
+    "pos": "center 30%"
+  },
+  "cardText": "Pianos, heavy safes, art and antiques, gym equipment and appliances.",
+  "includedHeading": "Heavy, fragile and one of a kind",
+  "heroPhoto": {
+    "src": "/specialty/specialty-truck-at-work.png",
+    "alt": "A Stonegate mover securing a wooden crate in the back of the truck",
+    "pos": "50% center",
+    "bright": true
+  },
+  "intro": "Pianos, safes, art and antiques, home gyms and appliances. Heavy or fragile, it is wrapped, strapped and carried with the right gear.",
+  "included": [
+    {
+      "title": "Pianos",
+      "text": "Wrapped in blankets and moved on dollies and straps. Tell us the type of piano and the stairs at both ends."
+    },
+    {
+      "title": "Heavy safes",
+      "text": "Gun safes and heavy home or office safes, moved with the crew size and equipment the weight needs."
+    },
+    {
+      "title": "Art and antiques",
+      "text": "Artwork, mirrors and antiques wrapped piece by piece and loaded so nothing presses on them."
+    },
+    {
+      "title": "Gym gear and appliances",
+      "text": "Treadmills, home gyms, fridges, washers and dryers, taken apart where needed and carried down the stairs safely."
+    }
+  ],
+  "steps": [
+    {
+      "verb": "Plan",
+      "text": "Tell us the item, its weight and the stairs, and we plan the crew.",
+      "photo": {
+        "src": "/crew-loading-ramp.jpg",
+        "alt": "A Stonegate mover sliding out the truck ramp",
+        "pos": "center 45%"
+      }
+    },
+    {
+      "verb": "Wrap",
+      "text": "Blankets and plastic on every surface that can scratch.",
+      "photo": {
+        "src": "/moving/protect-wrapped-furniture.png",
+        "alt": "A Stonegate mover wrapping furniture in a moving blanket inside the home",
+        "pos": "center 55%"
+      }
+    },
+    {
+      "verb": "Secure",
+      "text": "Strapped upright to the truck wall so it cannot tip or slide.",
+      "photo": {
+        "src": "/junk/crew-4557-truck-side.jpg",
+        "alt": "A Stonegate mover loading the back of the branded truck",
+        "pos": "center 60%"
+      }
+    },
+    {
+      "verb": "Place",
+      "text": "Carried in and set exactly where it belongs.",
+      "photo": {
+        "src": "/moving/rebuild-wrapped-sofas.png",
+        "alt": "Blanket-wrapped furniture placed in the new home, ready to unwrap",
+        "pos": "center 65%"
+      }
+    }
+  ],
+  "quotePoints": [
+    "Quoted for the item, its weight and the stairs",
+    "On its own or with the rest of your move",
+    "Confirmed with you before moving day"
+  ],
+  "priceNote": "Specialty items are quoted for the piece, its weight and the stairs at both ends, on their own or with the rest of your move. Request a free estimate and we confirm the price before moving day. Prices plus GST.",
+  "faqHeading": "Moving something special",
+  "faqs": [
+    {
+      "q": "What specialty items do you move?",
+      "a": "Pianos, gun safes and other heavy safes, art and antiques, mirrors, home gym equipment and large appliances like fridges and washers."
+    },
+    {
+      "q": "How is a piano or safe move priced?",
+      "a": "It depends on the item, its weight and the stairs at both ends. Tell us about it when you request your estimate and we confirm the price before moving day."
+    },
+    {
+      "q": "Can you move one item on its own?",
+      "a": "Yes. A piano, safe or appliance can be moved on its own or as part of a full move."
+    },
+    {
+      "q": "What do you need to know about my piano?",
+      "a": "The type of piano, the stairs and turns at both addresses, and whether there is an elevator. A photo helps."
+    },
+    {
+      "q": "How do you protect art and antiques?",
+      "a": "Each piece is wrapped on its own in blankets and plastic, and loaded so nothing rests against it on the drive."
+    },
+    {
+      "q": "What comes with the crew?",
+      "a": "The truck, moving blankets, straps, dollies and a ramp. Furniture is wrapped before it leaves the room, and anything that needs taking apart is put back together at the other end."
+    }
+  ],
+  "listPhoto": {
+    "src": "/junk/driver-standing-by-truck-side-2.jpg",
+    "alt": "A Stonegate mover standing beside the branded truck",
+    "pos": "center 30%"
+  },
+  "related": {
+    "heading": "One heavy item, or part of a full move?",
+    "text": "Specialty items can move on their own or with the rest of your home. Pianos and safes usually come along on a [residential move](/residential-moving) or an [apartment move](/apartment-moving): mention them when you book so we bring the right crew and gear. Moving gym equipment or a safe out of a business? See [commercial moving](/commercial-moving). Fragile art and antiques can be wrapped and boxed with [packing services](/packing-services)."
+  },
+  "relatedServices": [
+    "residential",
+    "apartment",
+    "packing",
+    "commercial"
+  ],
+  "cities": [
+    "vancouver",
+    "west-vancouver",
+    "burnaby",
+    "north-vancouver"
+  ],
+  "heading": {
+    "line1": "Specialty",
+    "line2": "Movers"
+  },
+  "order": 90
+}

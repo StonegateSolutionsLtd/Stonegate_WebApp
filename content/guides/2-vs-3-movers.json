@@ -1,0 +1,341 @@
+{
+  "title": "2 vs. 3 Movers: Which Is More Cost-Effective?",
+  "metaTitle": "2 vs 3 Movers: Which Is Cheaper? The Break-Even Math",
+  "description": "Is a third mover worth it? The break-even math with real Vancouver rates, why 3 movers can never be cheaper on short moves, and when a bigger crew saves you money.",
+  "keywords": [
+    "2 vs 3 movers",
+    "is it worth getting 3 movers",
+    "how many movers do I need",
+    "2 movers or 3 movers",
+    "are 3 movers faster than 2",
+    "how many movers for a 2 bedroom apartment",
+    "how many movers for a 3 bedroom house",
+    "cost of 3 movers vs 2 movers",
+    "hourly movers Vancouver cost",
+    "how to save money on movers"
+  ],
+  "takeaways": [
+    "At $130/hr for 2 movers and $170/hr for 3, the third mover adds $40 an hour: 50% more people for 31% more money.",
+    "3 movers are cheaper overall once they finish at least about 24% faster than 2 would.",
+    "With a 3-hour minimum, 3 movers cost at least $510, so for any move 2 movers finish in under about 4 hours, 2 is always cheaper.",
+    "The third mover pays off most on bigger homes, with heavy two-person furniture, and when an elevator booking has a hard end time.",
+    "Every minute of driving between homes costs more with 3 movers on the clock, and nobody is carrying anything."
+  ],
+  "short": "2 or 3 movers?",
+  "answer": "For a studio, a 1-bedroom or a 2-bedroom apartment, 2 movers are usually the cheaper choice. For anything bigger, 3 movers usually cost less overall even at a higher hourly rate. With our rates, 2 movers at $130/hr and 3 at $170/hr, the third mover adds $40 an hour, so the bigger crew wins as soon as it finishes about a quarter faster. It cannot win on short moves: with the 3-hour minimum, 3 movers cost at least $510, which 2 movers only reach after almost 4 hours of work.",
+  "hero": {
+    "src": "/about/photo-3.jpg",
+    "alt": "Three Stonegate movers standing in front of the moving truck",
+    "pos": "center 60%"
+  },
+  "published": "2026-11-14",
+  "updated": "2026-11-20",
+  "reviewed": "2026-11-20",
+  "faqs": [
+    {
+      "q": "Is it worth paying for 3 movers instead of 2?",
+      "a": "On bigger moves, usually yes. With our rates, the third mover adds $40 an hour, so 3 movers are cheaper overall once they finish at least about 24% faster than 2. On homes bigger than a 2-bedroom apartment they usually do. On small moves they cannot, because of the 3-hour minimum."
+    },
+    {
+      "q": "Are 3 movers faster than 2?",
+      "a": "On bigger homes, yes. With 3, two people can carry heavy pieces while the third keeps boxes moving or builds the load in the truck. On small homes, one narrow staircase or a slow shared elevator, the third mover often waits, so the gain is small."
+    },
+    {
+      "q": "How many movers do I need for a 2-bedroom apartment?",
+      "a": "Usually 2. A third mover may make sense with stairs at both ends, very heavy furniture or a short elevator booking."
+    },
+    {
+      "q": "How many movers do I need for a 3-bedroom house?",
+      "a": "We recommend 3 movers and our 26 ft truck for any home bigger than a 2-bedroom apartment."
+    },
+    {
+      "q": "Why can 3 movers never be cheaper on a short move?",
+      "a": "Because of the 3-hour minimum. 3 movers cost at least $510 (3 hours at $170). 2 movers only reach $510 after almost 4 hours of work, so for any move 2 movers would finish in less than that, 2 is always cheaper."
+    },
+    {
+      "q": "Does the travel fee change with the crew size?",
+      "a": "The travel fee covers the truck's drive to your pickup and back from your drop-off, and we tell you the exact amount before you book. The drive between your two homes is part of the move and is charged at the hourly rate of the crew you book."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Stonegate Moving Solutions: Moving rates",
+      "href": "https://www.stonegatemoving.com/pricing/moving"
+    }
+  ],
+  "related": [
+    {
+      "href": "/pricing/moving",
+      "label": "Moving Rates",
+      "text": "Both crews, the 3-hour minimum and how the travel fee works."
+    },
+    {
+      "href": "/guides/how-long-does-it-take-to-move-a-house",
+      "label": "How Long Does a Move Take?",
+      "text": "Average times by home size."
+    },
+    {
+      "href": "/residential-moving",
+      "label": "House Moving",
+      "text": "House and townhouse moves with a crew of 3."
+    },
+    {
+      "href": "/apartment-moving",
+      "label": "Apartment & Condo Moving",
+      "text": "Studios to three-bedroom suites, around elevator bookings."
+    }
+  ],
+  "order": 40,
+  "body": [
+    {
+      "_template": "h2",
+      "id": "third-mover-cost",
+      "text": "What a third mover actually costs"
+    },
+    {
+      "_template": "p",
+      "text": "Most people compare the two hourly rates and stop there: $170 is more than $130, so 3 movers must be more expensive. The more useful number is the difference. The truck, the equipment and the travel fee are there either way, so the third mover adds **$40 an hour**."
+    },
+    {
+      "_template": "table",
+      "head": [
+        "",
+        "2 movers",
+        "3 movers"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Hourly rate",
+            "$130/hr",
+            "$170/hr"
+          ]
+        },
+        {
+          "cells": [
+            "Cost per mover per hour",
+            "$65",
+            "about $57"
+          ]
+        },
+        {
+          "cells": [
+            "What the extra mover adds",
+            "",
+            "+$40/hr, +31% cost, +50% people"
+          ]
+        },
+        {
+          "cells": [
+            "Minimum charge (3 hours)",
+            "$390",
+            "$510"
+          ]
+        }
+      ],
+      "caption": "Our rates, plus GST. Both crews come with a fully equipped truck and the same one-time travel fee."
+    },
+    {
+      "_template": "p",
+      "text": "So the question is not \"is $170 more than $130?\" but \"does one more person speed the move up by more than the 31% they add to the rate?\" A third person is 50% more hands, so they have room to spare, but only when the move has enough work to keep three people busy."
+    },
+    {
+      "_template": "quote",
+      "text": "The third mover adds 50% more people for 31% more money. On a big move, that is the cheapest hour you can buy."
+    },
+    {
+      "_template": "h2",
+      "id": "break-even",
+      "text": "The break-even: when 3 movers are cheaper than 2"
+    },
+    {
+      "_template": "p",
+      "text": "3 movers cost less overall when they finish in **76% or less of the time 2 movers would take**, which means at least about 24% faster. The table turns that into hours."
+    },
+    {
+      "_template": "table",
+      "head": [
+        "If 2 movers would take",
+        "2 movers cost",
+        "3 movers are cheaper if they finish within"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "3 hours",
+            "$390",
+            "Never: 3 movers cost at least $510"
+          ]
+        },
+        {
+          "cells": [
+            "4 hours",
+            "$520",
+            "About 3 hours (the minimum)"
+          ]
+        },
+        {
+          "cells": [
+            "5 hours",
+            "$650",
+            "3 h 49 min"
+          ]
+        },
+        {
+          "cells": [
+            "6 hours",
+            "$780",
+            "4 h 35 min"
+          ]
+        },
+        {
+          "cells": [
+            "7 hours",
+            "$910",
+            "5 h 21 min"
+          ]
+        },
+        {
+          "cells": [
+            "8 hours",
+            "$1,040",
+            "6 h 7 min"
+          ]
+        },
+        {
+          "cells": [
+            "10 hours",
+            "$1,300",
+            "7 h 39 min"
+          ]
+        }
+      ],
+      "caption": "Labour only, before GST and the travel fee, which are the same for both crews. Rates: $130/hr for 2 movers, $170/hr for 3."
+    },
+    {
+      "_template": "p",
+      "text": "Two things stand out. On short moves the 3-hour minimum decides it: a third mover cannot save money on a move 2 people finish in under about 4 hours, however fast they are. On long moves the margin grows: an 8-hour job only has to drop by under 2 hours for the third mover to pay for themselves, and on a big house that is a small ask."
+    },
+    {
+      "_template": "h2",
+      "id": "why-faster",
+      "text": "Why 3 movers are faster than 2 on big moves"
+    },
+    {
+      "_template": "p",
+      "text": "A third mover is not just one more pair of arms. It changes how the crew works."
+    },
+    {
+      "_template": "list",
+      "items": [
+        "**Two-person pieces stop the whole crew of 2.** A sofa, dresser, fridge or washer needs two people. With a crew of 2, every one of those pieces means nobody else is carrying, wrapping or loading. With 3, two carry the big piece while the third keeps boxes moving.",
+        "**Someone can stay in the truck.** With 2 movers, both carry and both stack, so they climb in and out of the truck all day. With 3, one person can build the load inside the truck while the other two keep bringing pieces. A well-built load is also tighter, which matters when the home only just fits the truck.",
+        "**Wrapping and taking apart happen in parallel.** Bed frames, tables and wardrobes have to be taken apart and every piece of furniture wrapped. With 3, that work runs alongside the carrying instead of in between.",
+        "**Elevator trips get fuller.** In a condo, a crew of 3 can fill the cab on every trip while the next load is staged at the elevator door."
+      ]
+    },
+    {
+      "_template": "image",
+      "src": "/crew-loading-ramp.jpg",
+      "alt": "Stonegate movers carrying wrapped furniture up the truck ramp",
+      "caption": "Big wrapped pieces take two people. With a crew of 3, the third keeps the rest of the move going while they carry."
+    },
+    {
+      "_template": "h2",
+      "id": "when-2-wins",
+      "text": "When 2 movers are the better deal"
+    },
+    {
+      "_template": "list",
+      "items": [
+        "**Small homes.** Studios, 1-bedrooms and most 2-bedroom apartments. There is not enough work for three people, and the 3-hour minimum makes the third mover expensive.",
+        "**One narrow staircase.** If only one person can use the stairs at a time, a third mover often waits on the landing instead of carrying.",
+        "**A small, shared elevator with no booking.** When the elevator is the slowest part of the move, more people do not make it come faster.",
+        "**Long drives between homes.** The clock runs while the truck drives, and nobody is carrying. A 30-minute drive costs $65 with 2 movers and $85 with 3; a full hour costs $40 more with 3. On a long-distance day, that adds up.",
+        "**Mostly boxes, little furniture.** Boxes are one-person carries, so a two-person crew rarely has to stop and wait for each other."
+      ]
+    },
+    {
+      "_template": "h2",
+      "id": "when-3-wins",
+      "text": "When 3 movers save you money"
+    },
+    {
+      "_template": "list",
+      "items": [
+        "**Anything bigger than a 2-bedroom apartment.** 3-bedroom homes, houses and larger townhouses have the volume to keep three people busy all day. This is what we recommend, with our 26 ft truck.",
+        "**Heavy furniture.** Sectionals, dressers, solid wood tables, appliances: every two-person piece is where a crew of 2 loses time.",
+        "**A hard end time.** If the strata gives you a fixed elevator window, a crew that runs over means a second booking, a second move day or extra fees. A bigger crew is insurance. See our [condo moving checklist](/guides/vancouver-condo-moving-checklist) for how elevator bookings work.",
+        "**Garages, basements and storage rooms.** These are the spaces people forget to count, and they are often packed full of heavy, awkward things.",
+        "**A same-day handover.** If you have to be out by a set time, or the new place is only available from a set time, the faster crew is the safer choice."
+      ]
+    },
+    {
+      "_template": "callout",
+      "tone": "crew",
+      "title": "What we recommend",
+      "text": "We suggest 2 movers for studios, 1-bedrooms and 2-bedroom apartments, and 3 movers for anything bigger. When a smaller home has stairs at both ends, heavy furniture or a tight elevator window, we may suggest a third mover there too. Tell us the floors, the elevator booking and the biggest pieces when you book, and we will tell you which crew makes sense."
+    },
+    {
+      "_template": "h2",
+      "id": "examples",
+      "text": "Three examples"
+    },
+    {
+      "_template": "h3",
+      "text": "A 1-bedroom condo with an elevator booked at both ends"
+    },
+    {
+      "_template": "p",
+      "text": "This is a typical 2-mover move. If it takes 2 movers about 4 hours ($520), 3 movers would have to finish in about 3 hours just to match, and a 1-bedroom rarely has enough work for that. **2 movers.**"
+    },
+    {
+      "_template": "h3",
+      "text": "A 2-bedroom walk-up on the third floor with a heavy sofa and a solid wood dresser"
+    },
+    {
+      "_template": "p",
+      "text": "Stairs at one end and two heavy pieces. Every trip down the stairs is slower, and the heavy pieces stop a crew of 2 each time. If 2 movers would take 7 hours ($910), 3 movers need to finish within 5 h 21 min. That is plausible but not certain, so this is the one to ask us about with the details. **It depends: tell us the floors and the big pieces.**"
+    },
+    {
+      "_template": "h3",
+      "text": "A 4-bedroom house with a full garage"
+    },
+    {
+      "_template": "p",
+      "text": "Plenty of work for three people, lots of two-person furniture and a garage nobody has emptied in years. If 2 movers would take 10 hours ($1,300), 3 movers only need to finish within 7 h 39 min to be cheaper, and they also finish in daylight. **3 movers and the 26 ft truck.**"
+    },
+    {
+      "_template": "h2",
+      "id": "our-moves",
+      "text": "What we actually sent: crew by home size"
+    },
+    {
+      "_template": "p",
+      "text": "This is our own job calendar for the fall of 2026, every move where we recorded the city, the home size and the crew. Most 1 and 2-bedroom moves went with 2 movers, as the maths above suggests. Bigger homes mostly went with 3, and two of them, a 4+ bedroom and a 3-bedroom, with 4. There are exceptions, because every home is different: one 2-bedroom got a third mover, and one 3-bedroom went with 2."
+    },
+    {
+      "_template": "moveLog"
+    },
+    {
+      "_template": "h2",
+      "id": "cut-cost",
+      "text": "How to spend less, whichever crew you book"
+    },
+    {
+      "_template": "checklist",
+      "items": [
+        "Pack and close every box before the crew arrives. Packing on the day is slower than carrying.",
+        "Take apart what you can yourself and keep the screws in a labelled bag.",
+        "Get the truck parked as close to the entrance as possible at both addresses.",
+        "Book the elevator, on service mode, at both buildings.",
+        "Send a complete list, including the garage, storage locker and balcony, so the crew and truck fit the move.",
+        "Stack boxes near the door, and keep pets and kids clear of the route."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "For how long each home size usually takes, see [how long it takes to move a house](/guides/how-long-does-it-take-to-move-a-house)."
+    }
+  ]
+}

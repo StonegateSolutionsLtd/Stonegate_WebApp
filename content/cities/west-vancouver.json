@@ -1,0 +1,97 @@
+{
+  "name": "West Vancouver",
+  "title": "West Vancouver Movers - Ambleside, British Properties & Horseshoe Bay",
+  "description": "West Vancouver movers for houses, condos and downsizing moves in Ambleside, Dundarave, British Properties and Horseshoe Bay. From $130/hr + GST, travel fee about $190 to $210.",
+  "keywords": [
+    "West Vancouver movers",
+    "West Van movers",
+    "British Properties movers",
+    "Ambleside movers",
+    "downsizing movers West Vancouver"
+  ],
+  "lead": "House, condo and downsizing moves across West Vancouver, from Ambleside condos to British Properties homes.",
+  "movingHeading": "West Van: Long Driveways, Fine Furniture, a Long Drive Back",
+  "moving": "West Vancouver is one of our longest regular drives, and the afternoon trip back over the bridge is the slowest leg we plan for. The homes make the planning worth it: British Properties and Caulfeild houses with long, steep driveways, Ambleside and Dundarave condos, and downsizing moves from a family house to something smaller. Downsizing? See [senior moving](/senior-moving). Art, antiques and pianos come under [specialty moving](/specialty-moving), and [moving prices](/pricing/moving) explains how the travel fee is added.",
+  "services": [
+    "senior",
+    "specialty",
+    "packing"
+  ],
+  "localTip": {
+    "title": "Downsizing?",
+    "text": "Moving to a smaller home? Tell us which pieces are coming with you and we will plan the crew and truck around just those."
+  },
+  "neighbourhoods": [
+    "Ambleside",
+    "Dundarave",
+    "British Properties",
+    "Caulfeild",
+    "Horseshoe Bay",
+    "Park Royal",
+    "Cypress Park",
+    "Whytecliff"
+  ],
+  "faqs": [
+    {
+      "q": "Do you help with downsizing moves in West Vancouver?",
+      "a": "Yes. We move what you are keeping and place it in your new home, room by room."
+    },
+    {
+      "q": "Why is the travel fee higher in West Vancouver?",
+      "a": "It is a long drive, and the afternoon return over the bridge runs about 70 to 75 minutes in typical traffic. That puts the travel fee at about $190 to $210, confirmed from your addresses before you book."
+    }
+  ],
+  "nearby": [
+    "north-vancouver",
+    "vancouver",
+    "lions-bay"
+  ],
+  "photo": {
+    "src": "/locations/west-vancouver.jpg",
+    "alt": "The Lions Gate Bridge seen from Ambleside Park in West Vancouver",
+    "credit": {
+      "author": "GoToVan / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "href": "https://commons.wikimedia.org/wiki/File:Ambleside_Park,_West_Vancouver_(40198474961).jpg"
+    }
+  },
+  "trips": [
+    {
+      "area": "Ambleside & Dundarave",
+      "out": 47,
+      "back": 74,
+      "km": 37
+    },
+    {
+      "area": "British Properties",
+      "out": 45,
+      "back": 70,
+      "km": 36
+    },
+    {
+      "area": "Horseshoe Bay",
+      "out": 53,
+      "back": 74,
+      "km": 47
+    }
+  ],
+  "access": [
+    {
+      "title": "Hillside truck rules",
+      "text": "West Vancouver bars trucks over 11,800 kg from driving downhill on dozens of hillside streets, from Caulfeild to the numbered streets above Marine Drive. Moving trucks like ours are well under that weight; heavier trucks have to use the District's permitted access routes.",
+      "source": {
+        "label": "District of West Vancouver: Restricted downhill routes for heavy vehicles",
+        "href": "https://www.westvancouver.ca/sites/default/files/media/documents/200326-HeavyVehicleRoutes-cropped.pdf"
+      }
+    },
+    {
+      "title": "The drive back is the slow part",
+      "text": "In typical weekday traffic the drive back after a 2 pm finish takes 70 to 75 minutes, against 45 to 55 in the morning. An early start keeps the travel fee down."
+    },
+    {
+      "title": "Steep driveway?",
+      "text": "Many British Properties and Caulfeild driveways are too steep or tight for a truck. If the truck has to stay on the street, tell us the distance to the door so we bring enough hands."
+    }
+  ],
+  "order": 80
+}

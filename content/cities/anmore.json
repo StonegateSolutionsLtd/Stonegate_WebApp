@@ -1,0 +1,79 @@
+{
+  "name": "Anmore",
+  "title": "Anmore Movers - Large-Lot and Acreage Home Moves",
+  "description": "Movers for Anmore, BC: large-lot and acreage homes off Sunnyside Road and East Road above Port Moody. About 40 minutes from our truck; travel fee about $130.",
+  "keywords": [
+    "Anmore movers",
+    "movers Anmore BC",
+    "acreage movers Tri-Cities",
+    "large home movers Anmore"
+  ],
+  "lead": "House moves on Anmore's large lots and acreages, above Port Moody.",
+  "movingHeading": "In Anmore, the Plan Matters More Than the Muscle",
+  "moving": "Anmore is a rural village above Port Moody, zoned for about one home per acre. Two roads lead in, Sunnyside Road and East Road, and the houses off them are large, with long or steep driveways. That makes the plan matter: where the truck stops, how long the carry is, and which pieces need a dolly on gravel. See [residential moving](/residential-moving) for a full home, [specialty moving](/specialty-moving) for gym equipment, safes and pianos, and [how long a house move takes](/guides/how-long-does-it-take-to-move-a-house) to plan the day.",
+  "services": [
+    "residential",
+    "specialty",
+    "packing"
+  ],
+  "localTip": {
+    "title": "Long driveway?",
+    "text": "Let us know if the truck cannot reach the house - we will plan for the extra carry."
+  },
+  "neighbourhoods": [
+    "Anmore Village",
+    "Sunnyside",
+    "Eagle Mountain"
+  ],
+  "faqs": [
+    {
+      "q": "Do you move homes in Anmore?",
+      "a": "Yes. Send a photo of the driveway when you book so we know where the truck can stop and how long the carry is."
+    },
+    {
+      "q": "Is summer a bad time to move in Anmore?",
+      "a": "Weekends can be slow: Sunnyside Road is also the way into Buntzen Lake. A weekday or early start avoids most of the park traffic."
+    }
+  ],
+  "nearby": [
+    "port-moody",
+    "belcarra",
+    "coquitlam"
+  ],
+  "photo": {
+    "src": "/locations/anmore.jpg",
+    "alt": "Buntzen Lake in the Buntzen Lake Recreation Area, Anmore",
+    "credit": {
+      "author": "Ben Waardenburg / Wikimedia Commons",
+      "license": "CC0",
+      "href": "https://commons.wikimedia.org/wiki/File:Buntzen_Lake_Recreation_Area,_Anmore,_Canada_(Unsplash_qKmtE3L5-X4).jpg"
+    }
+  },
+  "trips": [
+    {
+      "area": "Anmore Village",
+      "out": 35,
+      "back": 42,
+      "km": 24
+    }
+  ],
+  "access": [
+    {
+      "title": "Big lots by design",
+      "text": "Anmore is designated rural, and new lots average about one home per acre. Expect longer carries than in town, and tell us about stairs and the driveway.",
+      "source": {
+        "label": "Metro Vancouver: Anmore regional context statement",
+        "href": "https://metrovancouver.org/services/regional-planning/Documents/regional-context-statement-anmore-2019.pdf"
+      }
+    },
+    {
+      "title": "Buntzen Lake traffic",
+      "text": "In past summers bylaw officers have managed lineups of park traffic along Sunnyside Road, and Anmore has reduced public parking year round. Summer moves go best on a weekday or early.",
+      "source": {
+        "label": "Metro Vancouver: traffic and parking rules at Belcarra Regional Park and Buntzen Lake",
+        "href": "https://belcarra.ca/assets/media/2021/03/2021-03-31-Metro-Vancouver-Media-Advisory-re-New-Traffic-Parking-Rules-at-Belcarra-Regional-Park-Buntzen-Lake-Starting-April-1.pdf"
+      }
+    }
+  ],
+  "order": 160
+}

@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import GoogleLogo from '@/components/GoogleLogo'
 import { PhoneLink, PhoneNumber } from '@/components/PhoneNumber'
-import { CITIES, cityMovingHref } from '@/lib/seo/cities'
+import { getCity, cityMovingHref } from '@/lib/seo/cities'
 import { MOVING_REVIEWS, movingServiceCards } from '@/lib/moving-services'
 import { CONTACT_EMAIL } from '@/lib/contact'
 import ScrollRow from '@/components/landing/ScrollRow'
@@ -247,7 +247,7 @@ function Services() {
 const MAIN_CITIES = ['vancouver', 'burnaby', 'surrey', 'coquitlam', 'richmond', 'new-westminster']
 
 function Areas() {
-  const cities = MAIN_CITIES.map(slug => CITIES.find(c => c.slug === slug)).filter(c => c !== undefined)
+  const cities = MAIN_CITIES.map(getCity).filter(c => c !== undefined)
   return (
     <section style={{ backgroundColor: BAND }}>
       <div className={`${wrap} py-8 lg:py-14`}>

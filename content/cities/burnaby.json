@@ -1,0 +1,38 @@
+{
+  "name": "Burnaby",
+  "movingHref": "/burnaby-movers",
+  "title": "Burnaby Movers",
+  "description": "Movers in Burnaby, BC.",
+  "keywords": [
+    "Burnaby movers"
+  ],
+  "lead": "",
+  "moving": "",
+  "services": [
+    "apartment",
+    "residential",
+    "packing"
+  ],
+  "localTip": {
+    "title": "",
+    "text": ""
+  },
+  "neighbourhoods": [
+    "Metrotown",
+    "Brentwood",
+    "Burnaby Heights",
+    "Edmonds",
+    "Lougheed",
+    "Deer Lake",
+    "Capitol Hill",
+    "Burnaby Mountain"
+  ],
+  "faqs": [],
+  "nearby": [
+    "vancouver",
+    "new-westminster",
+    "coquitlam",
+    "richmond"
+  ],
+  "order": 30
+}

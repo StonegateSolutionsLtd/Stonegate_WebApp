@@ -1,0 +1,78 @@
+{
+  "name": "White Rock",
+  "title": "White Rock Movers - East Beach, West Beach & Uptown",
+  "description": "White Rock movers for hillside homes, condos and downsizing moves from East and West Beach up to Uptown. About 35 minutes from our truck; travel fee about $115.",
+  "keywords": [
+    "White Rock movers",
+    "movers White Rock BC",
+    "East Beach movers",
+    "downsizing movers White Rock",
+    "condo movers White Rock"
+  ],
+  "lead": "Condo, house and downsizing moves across White Rock, from the beach to Uptown.",
+  "movingHeading": "White Rock: Everything Is Uphill From the Beach",
+  "moving": "White Rock climbs straight up from Marine Drive, and the streets between the beach and Uptown are some of the steepest in Metro Vancouver: tight turns, houses stepped into the hillside and trucks parked on a slope. Uptown and Five Corners are mostly condos with elevators; the hillside is houses with stairs at the front and back. Downsizing to a condo? See [senior moving](/senior-moving). Condo moves follow [apartment and condo moving](/apartment-moving), and [packing services](/packing-services) can box everything for you.",
+  "services": [
+    "senior",
+    "apartment",
+    "packing"
+  ],
+  "localTip": {
+    "title": "Steep hills",
+    "text": "Many White Rock streets are steep with limited parking. Tell us about stairs and where a truck can stop when you book."
+  },
+  "neighbourhoods": [
+    "East Beach",
+    "West Beach",
+    "Uptown",
+    "Hillside",
+    "Five Corners"
+  ],
+  "faqs": [
+    {
+      "q": "Do you help with downsizing moves?",
+      "a": "Yes. We move what you are keeping and set it up in your new home."
+    },
+    {
+      "q": "My street is permit parking only. Where does the truck go?",
+      "a": "White Rock resident permits can be used by residents or their visitors on the block printed on them and the next one. Ask the City whether your permit can cover the truck, or plan for it to stop in your driveway."
+    }
+  ],
+  "nearby": [
+    "surrey",
+    "delta",
+    "langley"
+  ],
+  "photo": {
+    "src": "/locations/white-rock.jpg",
+    "alt": "White Rock's hillside homes seen from the White Rock Pier",
+    "credit": {
+      "author": "Leoboudv / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "href": "https://commons.wikimedia.org/wiki/File:White_Rock_Pier_view2.jpg"
+    }
+  },
+  "trips": [
+    {
+      "area": "Uptown & the waterfront",
+      "out": 31,
+      "back": 38,
+      "km": 30
+    }
+  ],
+  "access": [
+    {
+      "title": "Permit-parking streets",
+      "text": "Many White Rock streets are posted Permit Parking Only. A resident permit covers its block and the next one, and visitors can use it, but it is not valid in pay parking or time-limited areas.",
+      "source": {
+        "label": "City of White Rock: Resident parking",
+        "href": "https://whiterockcity.ca/1144/Resident-Parking"
+      }
+    },
+    {
+      "title": "Marine Drive is pay parking",
+      "text": "Marine Drive and its parkades are City pay parking, and they fill up on sunny weekends. For a waterfront move, a weekday or early start makes it easier to stop close."
+    }
+  ],
+  "order": 150
+}

@@ -1,5 +1,5 @@
 import { CONTACT_PHONES, CONTACT_EMAIL } from '@/lib/contact'
-import { CITIES } from './cities'
+import { getCities } from './cities'
 
 export const SITE_URL = 'https://www.stonegatemoving.com'
 export const BUSINESS_NAME = 'Stonegate Moving Solutions'
@@ -12,7 +12,8 @@ export const PRIMARY_PHONE = CONTACT_PHONES[0]
  */
 export const WORKSAFEBC_STATEMENT = 'Stonegate Moving Solutions is registered and in good standing with WorkSafeBC.'
 
-export const MOVE_BOOK_HREF = '/order'
+import { MOVE_BOOK_HREF } from './links'
+export { MOVE_BOOK_HREF }
 
 export interface SeoImage {
   src: string
@@ -104,10 +105,13 @@ export const businessLd = {
     opens: '06:00',
     closes: '22:00',
   }],
-  areaServed: [
-    { '@type': 'AdministrativeArea', name: 'Metro Vancouver' },
-    ...CITIES.map(c => ({ '@type': 'City', name: `${c.name}, BC` })),
-  ],
+  // A getter, so the list follows the city content files (JSON.stringify reads it like a plain property)
+  get areaServed() {
+    return [
+      { '@type': 'AdministrativeArea', name: 'Metro Vancouver' },
+      ...getCities().map(c => ({ '@type': 'City', name: `${c.name}, BC` })),
+    ]
+  },
   sameAs: BUSINESS_PROFILES,
   hasOfferCatalog: {
     '@type': 'OfferCatalog',

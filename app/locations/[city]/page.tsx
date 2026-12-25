@@ -15,7 +15,7 @@ import {
   GREEN, INK, MUTED, CREAM, BAND, LINE, eyebrow, sectionWrap,
 } from '@/components/moving/MovingSections'
 import { CARD, PURPLE, h2Size, h2Small, btnPrimary, btnOutline, Intro } from '@/components/brand'
-import { TEMPLATE_CITIES, CITY_BY_SLUG, cityJobPhoto, cityHeroPhoto, cityHref, travelFee, travelFeeRange } from '@/lib/seo/cities'
+import { templateCities, getCity, cityJobPhoto, cityHeroPhoto, cityHref, travelFee, travelFeeRange } from '@/lib/seo/cities'
 import { TRAVEL_RATE_PER_HOUR } from '@/lib/travel-fee-info'
 import { movingServiceCards } from '@/lib/moving-services'
 import LinkedText from '@/components/moving/LinkedText'
@@ -24,12 +24,12 @@ import { SITE_URL, MOVE_BOOK_HREF, providerLd, breadcrumbLd, faqLd, type Faq } f
 export const dynamicParams = false
 
 export function generateStaticParams() {
-  return TEMPLATE_CITIES.map(c => ({ city: c.slug }))
+  return templateCities().map(c => ({ city: c.slug }))
 }
 
 export async function generateMetadata({ params }: PageProps<'/locations/[city]'>): Promise<Metadata> {
   const { city: slug } = await params
-  const city = CITY_BY_SLUG.get(slug)
+  const city = getCity(slug)
   if (!city || city.movingHref) return {}
   const url = `${SITE_URL}/locations/${slug}`
   return {
@@ -43,11 +43,11 @@ export async function generateMetadata({ params }: PageProps<'/locations/[city]'
 
 export default async function CityPage({ params }: PageProps<'/locations/[city]'>) {
   const { city: slug } = await params
-  const city = CITY_BY_SLUG.get(slug)
+  const city = getCity(slug)
   if (!city || city.movingHref) notFound()
 
   const detail = cityJobPhoto(city)
-  const nearby = city.nearby.map(s => CITY_BY_SLUG.get(s)!).filter(Boolean)
+  const nearby = city.nearby.map(s => getCity(s)!).filter(Boolean)
   const services = movingServiceCards(undefined, city.services)
   const feeRange = travelFeeRange(city)
   const faqs: Faq[] = [

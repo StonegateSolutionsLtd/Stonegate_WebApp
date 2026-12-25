@@ -1,0 +1,89 @@
+{
+  "name": "New Westminster",
+  "title": "New Westminster Movers - Walk-Ups, Heritage Homes & The Quay",
+  "description": "New Westminster movers about 10 minutes from our truck: walk-up apartments, heritage houses and Quay condos. From $130/hr + GST, travel fee about $35.",
+  "keywords": [
+    "New Westminster movers",
+    "New West movers",
+    "walk-up apartment movers New Westminster",
+    "Queens Park movers",
+    "Quay condo movers"
+  ],
+  "lead": "Walk-up apartments, heritage houses and Quay condos across New Westminster, about 10 minutes from where our truck parks.",
+  "movingHeading": "New West: Hills, Walk-Ups and a 10-Minute Drive",
+  "moving": "New Westminster is built on the hillside above the Fraser, and it shows on moving day: Brow of the Hill and Uptown walk-ups with no elevator, Queens Park heritage houses with tight staircases, and newer towers down at the Quay. We take apart what will not fit the stairwell and rebuild it in your new place. Walk-ups follow our [apartment and condo moving](/apartment-moving) process, pianos and heavy pieces on narrow stairs come under [specialty moving](/specialty-moving), and [moving prices](/pricing/moving) shows what a short local move costs.",
+  "services": [
+    "apartment",
+    "residential",
+    "specialty"
+  ],
+  "localTip": {
+    "title": "Walk-up apartment?",
+    "text": "Many New West buildings have no elevator. Tell us the floor when you book so we bring the right crew for the stairs."
+  },
+  "neighbourhoods": [
+    "Downtown",
+    "Uptown",
+    "Sapperton",
+    "Queens Park",
+    "Brow of the Hill",
+    "Queensborough",
+    "Connaught Heights",
+    "West End",
+    "Victory Heights",
+    "The Quay"
+  ],
+  "faqs": [
+    {
+      "q": "Can you move us out of a walk-up with no elevator?",
+      "a": "Yes. Stairs are part of most New West moves - just tell us the floor when you book."
+    },
+    {
+      "q": "Why is the travel fee so low for New Westminster?",
+      "a": "Our truck parks about 10 minutes away, so a move within New West usually has a travel fee of about $35."
+    }
+  ],
+  "nearby": [
+    "burnaby",
+    "coquitlam",
+    "surrey",
+    "richmond"
+  ],
+  "photo": {
+    "src": "/locations/new-westminster.jpg",
+    "alt": "New Westminster Quay and downtown towers along the Fraser River",
+    "credit": {
+      "author": "Dennis Sylvester Hurd / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "href": "https://commons.wikimedia.org/wiki/File:Most_of_the_Quay_and_Downtown_New_West_(50208375532).jpg"
+    }
+  },
+  "trips": [
+    {
+      "area": "Downtown, Uptown & the Quay",
+      "out": 10,
+      "back": 10,
+      "km": 5
+    }
+  ],
+  "access": [
+    {
+      "title": "Holding the curb needs two weeks",
+      "text": "New West reserves street space with a Street Occupancy Permit; moving trucks don't need a traffic management plan. Review takes 5 to 10 business days and No Parking signs must be up 72 hours ahead, so apply about two weeks out. 2026 fees start at a $128 application plus $59.50 per block face per day on local streets.",
+      "source": {
+        "label": "City of New Westminster: Street Occupancy Permit",
+        "href": "https://www.newwestcity.ca/services/streets-and-sidewalks/street-occupancy-permit"
+      }
+    },
+    {
+      "title": "The new bridge keeps it close",
+      "text": "The stal̕əw̓asəm (Riverview) Bridge replaced the old Pattullo Bridge and opened to all traffic in February 2026. It is the direct link between Surrey and New West, and keeps our drive to you around 10 minutes.",
+      "source": {
+        "label": "Pattullo Bridge Replacement Project",
+        "href": "https://www.pattullobridgereplacement.ca/"
+      }
+    }
+  ],
+  "ourMoves": "In October 2026 we moved a 2-bedroom home from New Westminster to Vancouver.",
+  "order": 60
+}

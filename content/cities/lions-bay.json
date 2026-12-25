@@ -1,0 +1,74 @@
+{
+  "name": "Lions Bay",
+  "title": "Lions Bay Movers - Hillside Homes off the Sea-to-Sky",
+  "description": "Movers for Lions Bay, BC: steep hillside homes off Highway 99 with permit-only street parking. About an hour from our truck; travel fee about $235.",
+  "keywords": [
+    "Lions Bay movers",
+    "movers Lions Bay BC",
+    "Sea-to-Sky movers",
+    "hillside home movers"
+  ],
+  "lead": "House moves from hillside homes in Lions Bay, on the Sea-to-Sky Highway.",
+  "movingHeading": "Lions Bay: Our Longest Drive, Our Most Careful Plan",
+  "moving": "Lions Bay is the far edge of our area: a village of hillside homes off the Sea-to-Sky Highway, about an hour each way from our truck, on steep, winding streets with little room to park. Because the drive is long, its travel fee is the highest of any city we list, and a well-planned day matters even more. Tell us about stairs, the driveway and where a truck can stop, and see [residential moving](/residential-moving) and [specialty moving](/specialty-moving) for heavy pieces.",
+  "services": [
+    "residential",
+    "specialty",
+    "packing"
+  ],
+  "localTip": {
+    "title": "Steep and narrow",
+    "text": "Tell us about stairs and parking when booking - it helps us bring the right crew size."
+  },
+  "neighbourhoods": [
+    "Lions Bay Village",
+    "Brunswick Beach",
+    "Kelvin Grove"
+  ],
+  "faqs": [
+    {
+      "q": "Do you go to Lions Bay?",
+      "a": "Yes. Book a morning start: the drive is about an hour each way, and an early start keeps the day and the travel fee predictable."
+    },
+    {
+      "q": "Where will the truck park?",
+      "a": "Many Lions Bay streets are permit-parking only. Check with the Village office where a moving truck may stand, or plan for your driveway."
+    }
+  ],
+  "nearby": [
+    "west-vancouver",
+    "north-vancouver"
+  ],
+  "photo": {
+    "src": "/locations/lions-bay.jpg",
+    "alt": "View across Howe Sound from Lions Bay",
+    "credit": {
+      "author": "Michael Nugent / Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "href": "https://commons.wikimedia.org/wiki/File:Across_Howe_Sound_from_Lions_Bay.jpg"
+    }
+  },
+  "trips": [
+    {
+      "area": "Lions Bay",
+      "out": 62,
+      "back": 79,
+      "km": 61
+    }
+  ],
+  "access": [
+    {
+      "title": "Permit parking and evacuation routes",
+      "text": "Bylaw officers enforce permit parking on Lions Bay streets, and in dry summers the Village has closed visitor parking and switched pay zones on Mountain Drive and Bayview to No Parking to keep evacuation routes clear, as in August 2023. Ask the Village where a moving truck may stand.",
+      "source": {
+        "label": "Village of Lions Bay: Village update, August 2023",
+        "href": "https://www.lionsbay.ca/sites/lionsbay.ca/files/2023-08/230825%20Village%20Update.pdf"
+      }
+    },
+    {
+      "title": "Plan for the highway",
+      "text": "The drive back down the Sea-to-Sky after a 2 pm finish takes about 80 minutes in typical traffic, so an early start makes the biggest difference here."
+    }
+  ],
+  "order": 180
+}

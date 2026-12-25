@@ -8,7 +8,7 @@ import FadeIn from '@/components/landing/FadeIn'
 import StickyCallBar from '@/components/landing/StickyCallBar'
 import GoogleLogo from '@/components/GoogleLogo'
 import { MovingReviews, MovingClose, GREEN, INK, MUTED, CREAM, LINE, eyebrow, sectionWrap } from '@/components/moving/MovingSections'
-import { CITIES } from '@/lib/seo/cities'
+import { getCities } from '@/lib/seo/cities'
 import { MOVE_BOOK_HREF, WORKSAFEBC_STATEMENT } from '@/lib/seo/site'
 
 export const metadata: Metadata = {
@@ -67,7 +67,7 @@ export default function AboutPage() {
   const facts = [
     { big: '4.8', small: 'Google rating', google: true },
     { big: 'Burnaby', small: 'where we are based' },
-    { big: String(CITIES.length), small: 'cities we serve' },
+    { big: String(getCities().length), small: 'cities we serve' },
   ]
   return (
     <div className="flex flex-col min-h-screen" style={{ backgroundColor: CREAM }}>

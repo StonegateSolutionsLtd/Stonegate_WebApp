@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# tinacms: the editor is built into public/cms on every build
+/public/cms
+/tina/__generated__

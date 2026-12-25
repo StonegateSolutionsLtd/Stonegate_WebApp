@@ -1,0 +1,123 @@
+{
+  "name": "Packing services",
+  "metaTitle": "Packing Services in Metro Vancouver | Stonegate Moving Solutions",
+  "metaDescription": "Full or partial packing, boxes and materials supplied, and unpacking at your new home across Metro Vancouver. Same hourly rate as the move, materials extra.",
+  "cardPhoto": {
+    "src": "/burnaby/burnaby-movers-hero.jpg",
+    "alt": "Packed boxes and a wardrobe box loaded in the Stonegate truck",
+    "pos": "center 62%",
+    "brightness": 1.4
+  },
+  "cardText": "Full or partial packing with boxes supplied, and unpacking at the new home.",
+  "includedHeading": "As much packing as you want",
+  "heroPhoto": {
+    "src": "/packing/packing-truck-rainy.png",
+    "alt": "The Stonegate truck loaded with packed boxes and a wardrobe box, the ramp down",
+    "pos": "58% center",
+    "bright": true
+  },
+  "intro": "The whole home, just the kitchen, or only what breaks. We bring the boxes and can unpack at the other end.",
+  "included": [
+    {
+      "title": "Full packing",
+      "text": "Every room boxed, wrapped and labelled before the truck is loaded. You come home to a packed house."
+    },
+    {
+      "title": "Just the fragile",
+      "text": "Only the kitchen, the dishes, the glass and the art. You pack the rest."
+    },
+    {
+      "title": "Unpacked again",
+      "text": "At the new home we empty the boxes, put things away and take the packing material with us."
+    }
+  ],
+  "steps": [
+    {
+      "verb": "Box",
+      "text": "Boxes, paper, tape and wardrobe boxes come with the crew.",
+      "illustration": {
+        "src": "/moving/packing-step-1.png",
+        "alt": "An open Stonegate box packed with a pillow, a picture frame and a roll of tape"
+      }
+    },
+    {
+      "verb": "Wrap",
+      "text": "Dishes and glass in paper, furniture in blankets.",
+      "illustration": {
+        "src": "/moving/packing-step-2.png",
+        "alt": "An armchair wrapped in a green moving blanket and plastic wrap"
+      }
+    },
+    {
+      "verb": "Label",
+      "text": "Every box marked with its room, so it lands in the right place.",
+      "illustration": {
+        "src": "/moving/packing-step-3.png",
+        "alt": "A taped moving box labelled Living Room"
+      }
+    },
+    {
+      "verb": "Unpack",
+      "text": "Unboxed and put away in the new home, materials taken away.",
+      "illustration": {
+        "src": "/moving/packing-step-4.png",
+        "alt": "A Stonegate box unpacked at the new home with a plant, books and a lamp"
+      }
+    }
+  ],
+  "priceNote": "Packing runs at the moving rate. Boxes and packing materials are extra, charged for what we use. 3-hour minimum, prices plus GST.",
+  "faqHeading": "Packing questions",
+  "faqs": [
+    {
+      "q": "How is packing priced?",
+      "a": "At the same hourly rate as the move: $130 for 2 movers or $170 for 3, plus GST. Boxes and materials are extra, charged for what we use."
+    },
+    {
+      "q": "What can you pack?",
+      "a": "The whole home, or just part of it: the kitchen, dishes, glassware, art and anything else fragile."
+    },
+    {
+      "q": "Do you bring boxes?",
+      "a": "Yes. The crew brings boxes, packing paper, tape and wardrobe boxes."
+    },
+    {
+      "q": "Do you unpack at the new home?",
+      "a": "Yes, if you want. We unbox, put things away and take the packing material with us."
+    },
+    {
+      "q": "Can you pack and move on the same booking?",
+      "a": "Yes. Tell us what you want packed when you book and the same crew packs, loads and moves it."
+    },
+    {
+      "q": "What comes with the crew?",
+      "a": "The truck, moving blankets, straps, dollies and a ramp. Furniture is wrapped before it leaves the room, and anything that needs taking apart is put back together at the other end."
+    }
+  ],
+  "listPhoto": {
+    "src": "/crew-walking-truck.jpg",
+    "alt": "A Stonegate mover walking a dolly beside the truck",
+    "pos": "center 55%"
+  },
+  "related": {
+    "heading": "Adding packing to your move",
+    "text": "Packing runs at the same hourly rate as the move, with materials extra; see the [moving rates](/pricing/moving). It is most often added to a [residential move](/residential-moving) or an [apartment move](/apartment-moving), and it is a big part of a [senior move](/senior-moving) when someone is downsizing. Moving out of the region? Pair it with [long-distance moving](/long-distance-moving) so everything is boxed before the truck leaves. Packed boxes also make the move itself faster; see [what makes a move take longer](/guides/how-long-does-it-take-to-move-a-house)."
+  },
+  "relatedServices": [
+    "residential",
+    "apartment",
+    "senior",
+    "long-distance"
+  ],
+  "cities": [
+    "vancouver",
+    "burnaby",
+    "north-vancouver",
+    "west-vancouver",
+    "richmond"
+  ],
+  "heading": {
+    "line1": "Packing",
+    "line2": "Services"
+  },
+  "order": 50
+}

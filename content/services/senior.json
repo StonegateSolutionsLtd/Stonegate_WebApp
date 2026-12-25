@@ -1,0 +1,125 @@
+{
+  "name": "Senior moving",
+  "metaTitle": "Senior Movers in Metro Vancouver | Downsizing & Retirement Moves | Stonegate",
+  "metaDescription": "Moves for seniors across Metro Vancouver: help with downsizing, packing and unpacking, moves into retirement residences and the new home set up on day one. From $130/hr + GST.",
+  "cardPhoto": {
+    "src": "/junk/crew-4580-by-cab.jpg",
+    "alt": "A Stonegate mover smiling beside the open cab of the truck",
+    "pos": "center 45%"
+  },
+  "cardText": "Downsizing and moves into retirement residences, packed, moved and set up for day one.",
+  "includedHeading": "A calmer move, start to finish",
+  "heroPhoto": {
+    "src": "/junk/crew-4628-by-truck.jpg",
+    "alt": "A smiling Stonegate mover with arms crossed beside the truck",
+    "pos": "30% 65%"
+  },
+  "intro": "Downsizing, a move into a retirement residence, or closer to family. We pack, move and set up the new home, and take the time to get it right.",
+  "included": [
+    {
+      "title": "Downsizing help",
+      "text": "Moving somewhere smaller? We help sort what comes along, so only the furniture that fits makes the trip."
+    },
+    {
+      "title": "Packed and unpacked",
+      "text": "We box up the home, label every box by room and unpack at the other end."
+    },
+    {
+      "title": "Retirement residences",
+      "text": "Retirement homes, assisted living and care residences: we work around their move-in times, elevator bookings and rules."
+    },
+    {
+      "title": "Home on day one",
+      "text": "Beds put together and made up, furniture placed where you want it and favourite things put away, so the first night feels like home."
+    }
+  ],
+  "steps": [
+    {
+      "verb": "Sort",
+      "text": "Decide together what comes to the new home.",
+      "illustration": {
+        "src": "/moving/packing-step-1.png",
+        "alt": "An open Stonegate box packed with a pillow, a picture frame and a roll of tape"
+      }
+    },
+    {
+      "verb": "Pack",
+      "text": "Dishes, photos and keepsakes wrapped and boxed by room.",
+      "illustration": {
+        "src": "/moving/packing-step-3.png",
+        "alt": "A taped moving box labelled Living Room"
+      }
+    },
+    {
+      "verb": "Move",
+      "text": "Loaded, driven and carried into the new home.",
+      "illustration": {
+        "src": "/moving/moving-day-step-2.png",
+        "alt": "A Stonegate mover pushing a wrapped piece of furniture up the ramp into the truck"
+      }
+    },
+    {
+      "verb": "Settle in",
+      "text": "Beds made up, boxes unpacked and things put away.",
+      "illustration": {
+        "src": "/moving/packing-step-4.png",
+        "alt": "A Stonegate box unpacked at the new home with a plant, books and a lamp"
+      }
+    }
+  ],
+  "priceNote": "Senior moves run at the moving rate, with packing and unpacking at the same hourly rate. Boxes and packing materials are extra, charged for what we use. 3-hour minimum, prices plus GST.",
+  "faqHeading": "Moving a parent or yourself",
+  "faqs": [
+    {
+      "q": "How is the price worked out?",
+      "a": "By the hour: $130 for 2 movers and a truck, or $170 for 3 movers with the 16' truck, plus GST. There is a 3-hour minimum and a one-time flat travel fee we explain before you book."
+    },
+    {
+      "q": "Can you help decide what to bring?",
+      "a": "Yes. Tell us about the new home and we help sort what fits and what stays behind before moving day."
+    },
+    {
+      "q": "Do you move people into retirement residences?",
+      "a": "Yes: retirement homes, assisted living and care residences. Send us the residence's move-in rules and we plan the move around them."
+    },
+    {
+      "q": "Can I book the move for my parent?",
+      "a": "Of course. Request the estimate in your name, add your parent's addresses and tell us who to contact on moving day."
+    },
+    {
+      "q": "Do you set up the new home?",
+      "a": "Yes. Beds go back together and get made up, furniture is placed where you want it and boxes are unpacked."
+    },
+    {
+      "q": "Do you bring boxes?",
+      "a": "Yes. The crew brings boxes, packing paper, tape and wardrobe boxes."
+    }
+  ],
+  "listPhoto": {
+    "src": "/junk/driver-cab-4520-mobile.jpg",
+    "alt": "A smiling Stonegate mover leaning out of the truck cab window",
+    "pos": "center 45%"
+  },
+  "related": {
+    "heading": "Helping a parent move?",
+    "text": "Most senior moves start with deciding what comes along. Tell us which pieces are going and we plan the crew and truck around just those. Add [packing services](/packing-services) for packing and unpacking, and see [specialty moving](/specialty-moving) for a piano or heirloom furniture. We help seniors move into condos and residences across [West Vancouver](/locations/west-vancouver), [North Vancouver](/locations/north-vancouver), [White Rock](/locations/white-rock) and [Burnaby](/burnaby-movers), at the same hourly [moving rates](/pricing/moving) as any move."
+  },
+  "relatedServices": [
+    "packing",
+    "specialty",
+    "apartment",
+    "residential"
+  ],
+  "cities": [
+    "west-vancouver",
+    "north-vancouver",
+    "white-rock",
+    "burnaby",
+    "langley"
+  ],
+  "heading": {
+    "line1": "Senior",
+    "line2": "Movers"
+  },
+  "order": 80
+}
