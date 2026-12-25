@@ -12,9 +12,12 @@ if (missing.length) {
   process.exit(0)
 }
 
-// tinacms build waits for TinaCloud to index the branch; never let that hold a deploy for long
+// --skip-cloud-checks: by default the build compares our schema with TinaCloud's copy and stops on any difference.
+// That copy lags behind pushes and flagged a built-in type we never use ('Reference'), so it blocked the editor
+// for no real reason. The schema itself is still checked locally when the editor is built.
+// The timeout keeps a slow TinaCloud from ever holding a deploy for long.
 const TIMEOUT_MS = 5 * 60 * 1000
-const result = spawnSync('npx', ['tinacms', 'build', '--noTelemetry'], { stdio: 'inherit', timeout: TIMEOUT_MS, killSignal: 'SIGKILL' })
+const result = spawnSync('npx', ['tinacms', 'build', '--noTelemetry', '--skip-cloud-checks'], { stdio: 'inherit', timeout: TIMEOUT_MS, killSignal: 'SIGKILL' })
 
 if (result.error?.code === 'ETIMEDOUT') {
   console.warn(`\n⚠ TinaCMS editor build gave up after ${TIMEOUT_MS / 60000} minutes (is the branch indexed in TinaCloud?). The site builds without /cms.\n`)
