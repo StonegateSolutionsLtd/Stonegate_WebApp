@@ -1,5 +1,5 @@
 import type { Collection, Template } from 'tinacms'
-import { altField, creditFields, faqField, inlineText, validateHref } from './shared'
+import { altField, creditFields, faqField, inlineText, starterPhoto, todo, validateHref } from './shared'
 
 /**
  * Moving guides (/guides). One template for every article: a customer question as the H1, a direct answer,
@@ -132,7 +132,17 @@ export const guideCollection: Collection = {
   },
   defaultItem: () => {
     const today = new Date().toISOString().slice(0, 10)
-    return { draft: true, published: today, updated: today, reviewed: today, order: 100 }
+    return {
+      draft: true, published: today, updated: today, reviewed: today, order: 100,
+      metaTitle: todo('SEO title, about 60 characters'),
+      description: todo('meta description, about 150 characters'),
+      short: todo('short label for cards'),
+      keywords: [todo('main search phrase')],
+      answer: todo('the direct answer, two or three sentences'),
+      takeaways: [todo('one-line fact')],
+      hero: starterPhoto(),
+      body: [],
+    }
   },
   fields: [
     { type: 'string', name: 'title', label: 'H1 (one customer question or topic)', required: true, isTitle: true },

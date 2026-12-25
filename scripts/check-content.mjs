@@ -94,6 +94,7 @@ function visit(value, where, key) {
     return
   }
   if (typeof value !== 'string') return
+  if (value.startsWith('REPLACE:')) problems.push(`${where}: placeholder text still to fill in ("${value.slice(0, 60)}")`)
   if (key === 'src') checkImage(value, where)
   if ((key === 'service' || key === 'city') && value.startsWith('content/')) checkRef(value, where)
   if (key === 'href' || key === 'movingHref') checkLink(value, where)

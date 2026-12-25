@@ -1,5 +1,5 @@
 import type { Collection } from 'tinacms'
-import { altField, creditFields, faqField, inlineText, refList, validateHref } from './shared'
+import { altField, creditFields, faqField, inlineText, refList, todo, validateHref } from './shared'
 
 /**
  * City pages (/locations/<city>). Every city uses one template, app/locations/[city]/page.tsx.
@@ -17,7 +17,15 @@ export const cityCollection: Collection = {
       description: 'The file name is the URL: /locations/<file-name>. Ask the developer to add a new city to the site menus.',
     },
   },
-  defaultItem: () => ({ order: 1000 }),
+  defaultItem: () => ({
+    order: 1000,
+    title: todo('SEO title'),
+    description: todo('meta description'),
+    keywords: [todo('main search phrase')],
+    lead: todo('lead paragraph'),
+    moving: todo('what moving in this city involves, with links'),
+    localTip: { title: todo('local tip title'), text: todo('local tip text') },
+  }),
   fields: [
     { type: 'string', name: 'name', label: 'City name', required: true, isTitle: true },
     { type: 'string', name: 'title', label: 'SEO title', required: true },

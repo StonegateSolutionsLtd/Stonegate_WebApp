@@ -1,6 +1,6 @@
 import type { Collection, Template } from 'tinacms'
 import { slugify, validateTopLevelName } from './paths'
-import { faqField, inlineText, photoField, refList } from './shared'
+import { faqField, inlineText, photoField, refList, starterPhoto, todayIso, todo } from './shared'
 
 /**
  * Landing pages editors create themselves, served at /<file-name>. A hero plus sections picked from the site's
@@ -73,7 +73,14 @@ export const landingCollection: Collection = {
       description: 'The file name is the URL: /<file-name>, e.g. piano-movers-vancouver. Do not rename a published page.',
     },
   },
-  defaultItem: () => ({ draft: true, updated: new Date().toISOString().slice(0, 10), sections: [] }),
+  defaultItem: () => ({
+    draft: true,
+    updated: todayIso(),
+    metaTitle: todo('SEO title, about 60 characters'),
+    metaDescription: todo('meta description, about 150 characters'),
+    hero: { line1: todo('headline, first part'), line2: todo('headline, second part'), intro: todo('intro'), photo: starterPhoto() },
+    sections: [],
+  }),
   fields: [
     {
       type: 'string', name: 'title', label: 'Page name (e.g. Piano movers in Vancouver)', required: true, isTitle: true,

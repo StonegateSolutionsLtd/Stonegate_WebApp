@@ -1,6 +1,6 @@
 import type { Collection } from 'tinacms'
 import { servicePath, slugify, validateTopLevelName } from './paths'
-import { faqField, inlineText, photoField, refList } from './shared'
+import { faqField, inlineText, photoField, refList, starterPhoto, todayIso, todo } from './shared'
 
 /**
  * The moving service pages. Every page uses the same template, components/moving/ServicePage.tsx; this file only
@@ -22,7 +22,29 @@ export const serviceCollection: Collection = {
       description: 'For a new service the file name is its URL: /<file-name>, e.g. piano-moving. Never rename an existing one.',
     },
   },
-  defaultItem: () => ({ order: 1000, updated: new Date().toISOString().slice(0, 10) }),
+  defaultItem: () => ({
+    metaTitle: todo('SEO title, about 60 characters'),
+    metaDescription: todo('meta description, about 150 characters'),
+    updated: todayIso(),
+    heading: { line1: todo('first line, e.g. Piano'), line2: todo('second line, e.g. Vancouver') },
+    divider: 'Movers in',
+    dividerInH1: true,
+    heroPhoto: starterPhoto(),
+    intro: todo('intro: what this service is and where we do it'),
+    cardText: todo('one line for the service cards'),
+    cardPhoto: starterPhoto(),
+    includedHeading: todo('heading of the "what is included" list'),
+    included: [],
+    steps: [],
+    priceNote: '3-hour minimum. A one-time flat travel fee, explained before you book. Prices plus GST.',
+    faqHeading: 'Before moving day',
+    faqs: [],
+    listPhoto: starterPhoto('/crew-walking-truck.jpg'),
+    related: { heading: todo('heading of the related pages section'), text: todo('a few sentences linking related pages, e.g. [moving prices](/pricing/moving)') },
+    relatedServices: [],
+    cities: [],
+    order: 1000,
+  }),
   fields: [
     {
       type: 'string', name: 'name', label: 'Service name (links and service lists)', required: true, isTitle: true,
