@@ -13,9 +13,15 @@
   "movingHeading": "White Rock: Everything Is Uphill From the Beach",
   "moving": "White Rock climbs straight up from Marine Drive, and the streets between the beach and Uptown are some of the steepest in Metro Vancouver: tight turns, houses stepped into the hillside and trucks parked on a slope. Uptown and Five Corners are mostly condos with elevators; the hillside is houses with stairs at the front and back. Downsizing to a condo? See [senior moving](/senior-moving). Condo moves follow [apartment and condo moving](/apartment-moving), and [packing services](/packing-services) can box everything for you.",
   "services": [
-    "senior",
-    "apartment",
-    "packing"
+    {
+      "service": "content/services/senior.json"
+    },
+    {
+      "service": "content/services/apartment.json"
+    },
+    {
+      "service": "content/services/packing.json"
+    }
   ],
   "localTip": {
     "title": "Steep hills",
@@ -39,9 +45,15 @@
     }
   ],
   "nearby": [
-    "surrey",
-    "delta",
-    "langley"
+    {
+      "city": "content/cities/surrey.json"
+    },
+    {
+      "city": "content/cities/delta.json"
+    },
+    {
+      "city": "content/cities/langley.json"
+    }
   ],
   "photo": {
     "src": "/locations/white-rock.jpg",

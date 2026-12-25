@@ -12,9 +12,15 @@
   "movingHeading": "Moving Across PoCo, Over the Tracks",
   "moving": "Port Coquitlam is cut in two by the Coquitlam River and one of the region's biggest rail yards, so a move across town often goes over the Coast Meridian overpass or around through downtown. North of the yard, Citadel Heights and Oxford Heights are hillside family homes; downtown and Mary Hill mix condos and townhouses. Houses follow our [residential moving](/residential-moving) process, apartments our [apartment and condo moving](/apartment-moving) one, and our [2 vs 3 movers guide](/guides/2-vs-3-movers) helps you pick the crew.",
   "services": [
-    "residential",
-    "apartment",
-    "packing"
+    {
+      "service": "content/services/residential.json"
+    },
+    {
+      "service": "content/services/apartment.json"
+    },
+    {
+      "service": "content/services/packing.json"
+    }
   ],
   "localTip": {
     "title": "Moving within the Tri-Cities?",
@@ -40,9 +46,15 @@
     }
   ],
   "nearby": [
-    "coquitlam",
-    "port-moody",
-    "pitt-meadows"
+    {
+      "city": "content/cities/coquitlam.json"
+    },
+    {
+      "city": "content/cities/port-moody.json"
+    },
+    {
+      "city": "content/cities/pitt-meadows.json"
+    }
   ],
   "photo": {
     "src": "/locations/port-coquitlam.jpg",

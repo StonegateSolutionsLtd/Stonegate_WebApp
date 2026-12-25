@@ -1,6 +1,5 @@
 import type { Collection } from 'tinacms'
-import { CITY_OPTIONS } from './cities-options'
-import { altField, creditFields, faqField, inlineText, pickList, SERVICE_OPTIONS, validateHref } from './shared'
+import { altField, creditFields, faqField, inlineText, refList, validateHref } from './shared'
 
 /**
  * City pages (/locations/<city>). Every city uses one template, app/locations/[city]/page.tsx.
@@ -15,7 +14,7 @@ export const cityCollection: Collection = {
     router: ({ document }) => `/locations/${document._sys.filename}`,
     filename: {
       slugify: (values: { name?: string }) => (values?.name ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
-      description: 'The file name is the URL: /locations/<file-name>. Also add the city to tina/collections/cities-options.ts (ask the developer).',
+      description: 'The file name is the URL: /locations/<file-name>. Ask the developer to add a new city to the site menus.',
     },
   },
   defaultItem: () => ({ order: 1000 }),
@@ -38,7 +37,7 @@ export const cityCollection: Collection = {
     inlineText('lead', 'Lead paragraph', { required: true }),
     { type: 'string', name: 'movingHeading', label: '"Moving in this city" heading', description: 'Different on every page.' },
     inlineText('moving', '"Moving in this city" text', { required: true }),
-    pickList('services', 'Most relevant services (3-4)', SERVICE_OPTIONS),
+    refList('services', 'Most relevant services (3-4)', 'service'),
     {
       type: 'object', name: 'localTip', label: 'Local tip', required: true, fields: [
         { type: 'string', name: 'title', label: 'Title', required: true },
@@ -47,7 +46,7 @@ export const cityCollection: Collection = {
     },
     { type: 'string', name: 'neighbourhoods', label: 'Neighbourhoods', list: true },
     faqField,
-    pickList('nearby', 'Nearby cities', CITY_OPTIONS),
+    refList('nearby', 'Nearby cities', 'city'),
     {
       type: 'object', name: 'photo', label: 'Local photo of the city (not our crew)', fields: [
         { type: 'image', name: 'src', label: 'Image', required: true },

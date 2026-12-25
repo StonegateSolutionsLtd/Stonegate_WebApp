@@ -14,9 +14,15 @@
   "movingHeading": "North Shore Moves Run on Bridge Time",
   "moving": "Two things shape a North Vancouver move: the bridges and the slope. The drive in takes about 40 minutes and the afternoon trip back closer to an hour, so we start North Shore moves early. Then come the houses: split-levels and long stair runs in Lynn Valley, Edgemont and Upper Lonsdale, with the truck often parked on a grade. Lonsdale towers follow our [apartment and condo moving](/apartment-moving) process, hillside houses our [residential moving](/residential-moving) one, and [packing services](/packing-services) can take the boxing off your list.",
   "services": [
-    "residential",
-    "apartment",
-    "packing"
+    {
+      "service": "content/services/residential.json"
+    },
+    {
+      "service": "content/services/apartment.json"
+    },
+    {
+      "service": "content/services/packing.json"
+    }
   ],
   "localTip": {
     "title": "Book a morning start",
@@ -46,9 +52,15 @@
     }
   ],
   "nearby": [
-    "west-vancouver",
-    "vancouver",
-    "burnaby"
+    {
+      "city": "content/cities/west-vancouver.json"
+    },
+    {
+      "city": "content/cities/vancouver.json"
+    },
+    {
+      "city": "content/cities/burnaby.json"
+    }
   ],
   "photo": {
     "src": "/locations/north-vancouver.jpg",

@@ -115,16 +115,32 @@
     "text": "Specialty items can move on their own or with the rest of your home. Pianos and safes usually come along on a [residential move](/residential-moving) or an [apartment move](/apartment-moving): mention them when you book so we bring the right crew and gear. Moving gym equipment or a safe out of a business? See [commercial moving](/commercial-moving). Fragile art and antiques can be wrapped and boxed with [packing services](/packing-services)."
   },
   "relatedServices": [
-    "residential",
-    "apartment",
-    "packing",
-    "commercial"
+    {
+      "service": "content/services/residential.json"
+    },
+    {
+      "service": "content/services/apartment.json"
+    },
+    {
+      "service": "content/services/packing.json"
+    },
+    {
+      "service": "content/services/commercial.json"
+    }
   ],
   "cities": [
-    "vancouver",
-    "west-vancouver",
-    "burnaby",
-    "north-vancouver"
+    {
+      "city": "content/cities/vancouver.json"
+    },
+    {
+      "city": "content/cities/west-vancouver.json"
+    },
+    {
+      "city": "content/cities/burnaby.json"
+    },
+    {
+      "city": "content/cities/north-vancouver.json"
+    }
   ],
   "heading": {
     "line1": "Specialty",

@@ -109,16 +109,32 @@
     "text": "Send us the new floor plan and label each desk, chair and cabinet with its new spot, and the crew sets everything up to the plan. Moving a store, showroom or studio rather than an office? See [commercial moving](/commercial-moving). Need files and supplies boxed? Add [packing services](/packing-services). We move offices in [Downtown Vancouver](/locations/vancouver), [Burnaby](/burnaby-movers), [Richmond](/locations/richmond) and [North Vancouver](/locations/north-vancouver), at the hourly [moving rates](/pricing/moving). Planning the whole move? Our [office relocation checklist](/guides/office-relocation-checklist) covers the timeline, labelling, IT and who to notify of your new address."
   },
   "relatedServices": [
-    "commercial",
-    "packing",
-    "specialty",
-    "local"
+    {
+      "service": "content/services/commercial.json"
+    },
+    {
+      "service": "content/services/packing.json"
+    },
+    {
+      "service": "content/services/specialty.json"
+    },
+    {
+      "service": "content/services/local.json"
+    }
   ],
   "cities": [
-    "vancouver",
-    "burnaby",
-    "richmond",
-    "north-vancouver"
+    {
+      "city": "content/cities/vancouver.json"
+    },
+    {
+      "city": "content/cities/burnaby.json"
+    },
+    {
+      "city": "content/cities/richmond.json"
+    },
+    {
+      "city": "content/cities/north-vancouver.json"
+    }
   ],
   "heading": {
     "line1": "Professional Office",

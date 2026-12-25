@@ -13,9 +13,15 @@
   "movingHeading": "Richmond: Towers, Townhouses and a Bridge Either Way",
   "moving": "Richmond sits on islands in the Fraser, so every move here starts or ends with a bridge or the tunnel. City Centre moves are mostly towers along No. 3 Road and the Canada Line, with booked elevators; the rest of the city is townhouse complexes and houses on long, flat streets. Condo moves follow our [apartment and condo moving](/apartment-moving) process. Not sure how much truck a townhouse needs? Read [what size moving truck you need](/guides/what-size-moving-truck-do-i-need), and add [packing services](/packing-services) if you want it boxed for you.",
   "services": [
-    "apartment",
-    "residential",
-    "packing"
+    {
+      "service": "content/services/apartment.json"
+    },
+    {
+      "service": "content/services/residential.json"
+    },
+    {
+      "service": "content/services/packing.json"
+    }
   ],
   "localTip": {
     "title": "Moving from a townhouse complex?",
@@ -46,10 +52,18 @@
     }
   ],
   "nearby": [
-    "vancouver",
-    "delta",
-    "burnaby",
-    "new-westminster"
+    {
+      "city": "content/cities/vancouver.json"
+    },
+    {
+      "city": "content/cities/delta.json"
+    },
+    {
+      "city": "content/cities/burnaby.json"
+    },
+    {
+      "city": "content/cities/new-westminster.json"
+    }
   ],
   "photo": {
     "src": "/locations/richmond.jpg",

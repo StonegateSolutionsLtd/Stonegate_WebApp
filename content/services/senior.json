@@ -105,17 +105,35 @@
     "text": "Most senior moves start with deciding what comes along. Tell us which pieces are going and we plan the crew and truck around just those. Add [packing services](/packing-services) for packing and unpacking, and see [specialty moving](/specialty-moving) for a piano or heirloom furniture. We help seniors move into condos and residences across [West Vancouver](/locations/west-vancouver), [North Vancouver](/locations/north-vancouver), [White Rock](/locations/white-rock) and [Burnaby](/burnaby-movers), at the same hourly [moving rates](/pricing/moving) as any move."
   },
   "relatedServices": [
-    "packing",
-    "specialty",
-    "apartment",
-    "residential"
+    {
+      "service": "content/services/packing.json"
+    },
+    {
+      "service": "content/services/specialty.json"
+    },
+    {
+      "service": "content/services/apartment.json"
+    },
+    {
+      "service": "content/services/residential.json"
+    }
   ],
   "cities": [
-    "west-vancouver",
-    "north-vancouver",
-    "white-rock",
-    "burnaby",
-    "langley"
+    {
+      "city": "content/cities/west-vancouver.json"
+    },
+    {
+      "city": "content/cities/north-vancouver.json"
+    },
+    {
+      "city": "content/cities/white-rock.json"
+    },
+    {
+      "city": "content/cities/burnaby.json"
+    },
+    {
+      "city": "content/cities/langley.json"
+    }
   ],
   "heading": {
     "line1": "Senior",

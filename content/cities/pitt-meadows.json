@@ -12,9 +12,15 @@
   "movingHeading": "Pitt Meadows: Flat Streets, Short Carries",
   "moving": "Pitt Meadows is mostly farmland and dykes, with homes, townhouses and condos clustered around Harris Road, Osprey Village and South Bonson. Flat streets mean short, easy carries; the planning is about strata rules in the newer complexes. Moving next door to Maple Ridge or over the Pitt River Bridge to the Tri-Cities is the same hourly rate. Houses and townhouses follow [residential moving](/residential-moving), Osprey Village condos [apartment and condo moving](/apartment-moving).",
   "services": [
-    "residential",
-    "apartment",
-    "packing"
+    {
+      "service": "content/services/residential.json"
+    },
+    {
+      "service": "content/services/apartment.json"
+    },
+    {
+      "service": "content/services/packing.json"
+    }
   ],
   "localTip": {
     "title": "Paired with Maple Ridge",
@@ -38,9 +44,15 @@
     }
   ],
   "nearby": [
-    "maple-ridge",
-    "port-coquitlam",
-    "coquitlam"
+    {
+      "city": "content/cities/maple-ridge.json"
+    },
+    {
+      "city": "content/cities/port-coquitlam.json"
+    },
+    {
+      "city": "content/cities/coquitlam.json"
+    }
   ],
   "photo": {
     "src": "/locations/pitt-meadows.jpg",

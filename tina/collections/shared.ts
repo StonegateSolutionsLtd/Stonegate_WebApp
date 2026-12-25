@@ -53,18 +53,6 @@ export const altField: TinaField = {
   description: 'Describe what the photo shows, in one sentence.',
 }
 
-export const SERVICE_OPTIONS = [
-  { value: 'local', label: 'Local moving' },
-  { value: 'residential', label: 'House moving' },
-  { value: 'commercial', label: 'Commercial moving' },
-  { value: 'office', label: 'Office moving' },
-  { value: 'packing', label: 'Packing services' },
-  { value: 'apartment', label: 'Apartment & condo moving' },
-  { value: 'long-distance', label: 'Long distance moving' },
-  { value: 'senior', label: 'Senior moving' },
-  { value: 'specialty', label: 'Specialty moving' },
-]
-
 /** A site photo: image, alt text and how it is framed */
 export function photoField(name: string, label: string, opts: { required?: boolean; description?: string } = {}): TinaField {
   return {
@@ -83,7 +71,22 @@ export function photoField(name: string, label: string, opts: { required?: boole
   }
 }
 
-/** A list of short strings picked from fixed options */
-export function pickList(name: string, label: string, options: { value: string; label: string }[], description?: string): TinaField {
-  return { type: 'string', name, label, list: true, options, description }
+/**
+ * A list of links to other documents (services or cities), stored as [{ service: 'content/services/x.json' }, ...].
+ * Picking from the documents themselves means a new service or city shows up here as soon as it exists.
+ */
+export function refList(name: string, label: string, to: 'service' | 'city', description?: string): TinaField {
+  return {
+    type: 'object',
+    name,
+    label,
+    list: true,
+    description,
+    ui: {
+      itemProps: (item: Record<string, string | undefined>) => ({
+        label: (item?.[to] ?? '').split('/').pop()?.replace(/\.json$/, '') || `Pick a ${to}`,
+      }),
+    },
+    fields: [{ type: 'reference', name: to, label: to === 'service' ? 'Service' : 'City', collections: [to], required: true }],
+  }
 }

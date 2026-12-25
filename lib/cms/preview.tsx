@@ -11,7 +11,7 @@ import ReviewsPage from '@/components/pages/ReviewsPage'
 import Hero from '@/components/landing/Hero'
 import LandingPage from '@/components/pages/LandingPage'
 import { landingFromStored, type LandingContent } from '@/lib/landing'
-import { SERVICE_PATHS, serviceFromStored, type MovingService, type StoredService } from '@/lib/moving-services'
+import { serviceFromStored, type StoredService } from '@/lib/moving-services'
 import { cityFromStored, type StoredCity } from '@/lib/seo/cities'
 import { guideFromStored, type StoredGuide } from '@/lib/guides'
 import type { AboutContent, BurnabyContent, HomeContent, PricingContent, ReviewsContent } from '@/lib/pages'
@@ -39,6 +39,9 @@ const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1)
 function clean(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(clean)
   if (value && typeof value === 'object') {
+    // A linked service or city comes back as the whole document: the content file stores only its path
+    const sys = (value as { _sys?: { path?: unknown } })._sys
+    if (sys && typeof sys.path === 'string') return sys.path
     const out: Record<string, unknown> = {}
     for (const [k, v] of Object.entries(value)) {
       if (k.startsWith('_') || v === null || v === undefined) continue
@@ -90,10 +93,8 @@ export async function renderPreview(kind: CmsCollection, slug: string, doc: unkn
   const stored = toStored(kind, doc as Record<string, unknown>)
 
   switch (kind) {
-    case 'service': {
-      if (!(slug in SERVICE_PATHS)) return null
-      return <ServicePage service={serviceFromStored(slug as MovingService['slug'], stored as unknown as StoredService)} />
-    }
+    case 'service':
+      return <ServicePage service={serviceFromStored(slug, stored as unknown as StoredService)} />
     case 'city':
       return <CityPage city={cityFromStored(slug, stored as unknown as StoredCity)} />
     case 'guide':

@@ -14,9 +14,15 @@
   "movingHeading": "Langley City or Langley Township?",
   "moving": "Langley is two municipalities: the small City of Langley in the middle, and Langley Township around it, from Walnut Grove and Willoughby to Fort Langley, Brookswood and Aldergrove. That matters for the drive: Walnut Grove is about 25 minutes from our truck, Aldergrove over 40. Willoughby moves are often townhouses with tight visitor parking, while Township acreages can add a shop, a barn or a long gravel driveway. Size the job with [what size moving truck you need](/guides/what-size-moving-truck-do-i-need), and see [long-distance moving](/long-distance-moving) if you are heading further up the Fraser Valley.",
   "services": [
-    "residential",
-    "packing",
-    "long-distance"
+    {
+      "service": "content/services/residential.json"
+    },
+    {
+      "service": "content/services/packing.json"
+    },
+    {
+      "service": "content/services/long-distance.json"
+    }
   ],
   "localTip": {
     "title": "Bigger home?",
@@ -43,9 +49,15 @@
     }
   ],
   "nearby": [
-    "surrey",
-    "maple-ridge",
-    "white-rock"
+    {
+      "city": "content/cities/surrey.json"
+    },
+    {
+      "city": "content/cities/maple-ridge.json"
+    },
+    {
+      "city": "content/cities/white-rock.json"
+    }
   ],
   "photo": {
     "src": "/locations/langley.jpg",

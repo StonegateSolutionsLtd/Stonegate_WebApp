@@ -14,10 +14,18 @@
   "movingHeading": "Surrey Moves, Minutes From Our Truck",
   "moving": "Surrey covers a lot of ground: towers around Surrey Centre and Whalley, townhouse complexes in Guildford, Fleetwood and Clayton, and family homes in Cloverdale and South Surrey with full garages. A 1 or 2-bedroom apartment is a 2-mover job; anything bigger usually goes faster with 3 movers and the 16' truck, and our [2 vs 3 movers guide](/guides/2-vs-3-movers) shows the maths. For a full house start with [residential moving](/residential-moving), and if you are heading out of the region see [long-distance moving](/long-distance-moving).",
   "services": [
-    "residential",
-    "apartment",
-    "long-distance",
-    "packing"
+    {
+      "service": "content/services/residential.json"
+    },
+    {
+      "service": "content/services/apartment.json"
+    },
+    {
+      "service": "content/services/long-distance.json"
+    },
+    {
+      "service": "content/services/packing.json"
+    }
   ],
   "localTip": {
     "title": "Moving a full house in Surrey?",
@@ -49,10 +57,18 @@
     }
   ],
   "nearby": [
-    "delta",
-    "langley",
-    "white-rock",
-    "new-westminster"
+    {
+      "city": "content/cities/delta.json"
+    },
+    {
+      "city": "content/cities/langley.json"
+    },
+    {
+      "city": "content/cities/white-rock.json"
+    },
+    {
+      "city": "content/cities/new-westminster.json"
+    }
   ],
   "photo": {
     "src": "/locations/surrey.jpg",

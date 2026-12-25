@@ -13,9 +13,15 @@
   "movingHeading": "Coquitlam: Condo Towers Below, Hillside Homes Above",
   "moving": "Coquitlam has two kinds of moves. Down by Lougheed, Burquitlam and Coquitlam Centre it is condo towers along the Millennium Line, with elevator bookings. Up the hill, Westwood Plateau and Burke Mountain mean multi-level homes, steep driveways and stairs at both ends. Most of those houses are bigger than a 2-bedroom, which means our 3-mover crew; the [2 vs 3 movers guide](/guides/2-vs-3-movers) explains why it usually costs less overall. Houses follow our [residential moving](/residential-moving) process, towers our [apartment and condo moving](/apartment-moving) one.",
   "services": [
-    "residential",
-    "apartment",
-    "packing"
+    {
+      "service": "content/services/residential.json"
+    },
+    {
+      "service": "content/services/apartment.json"
+    },
+    {
+      "service": "content/services/packing.json"
+    }
   ],
   "localTip": {
     "title": "Steep driveway or lots of stairs?",
@@ -44,10 +50,18 @@
     }
   ],
   "nearby": [
-    "port-coquitlam",
-    "port-moody",
-    "burnaby",
-    "new-westminster"
+    {
+      "city": "content/cities/port-coquitlam.json"
+    },
+    {
+      "city": "content/cities/port-moody.json"
+    },
+    {
+      "city": "content/cities/burnaby.json"
+    },
+    {
+      "city": "content/cities/new-westminster.json"
+    }
   ],
   "photo": {
     "src": "/locations/coquitlam.jpg",

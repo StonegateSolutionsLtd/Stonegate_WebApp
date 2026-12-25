@@ -117,18 +117,38 @@
     "text": "Book your elevator and loading bay for the arrival window we give you, and tell us the floor, the building's move hours and how far the truck parks from the door. In Downtown and Yaletown towers in [Vancouver](/locations/vancouver), and the high-rises around Metrotown and Brentwood in [Burnaby](/burnaby-movers), that booked window is the whole schedule, so we size the crew to finish inside it. Short on time to pack? See [packing services](/packing-services), and compare a 2- and 3-mover crew on the [moving rates](/pricing/moving) page. Moving into a house? See [residential moving](/residential-moving). Before moving day, read our [Vancouver condo moving checklist](/guides/vancouver-condo-moving-checklist) for elevator bookings, strata fees and truck parking."
   },
   "relatedServices": [
-    "packing",
-    "residential",
-    "local",
-    "specialty"
+    {
+      "service": "content/services/packing.json"
+    },
+    {
+      "service": "content/services/residential.json"
+    },
+    {
+      "service": "content/services/local.json"
+    },
+    {
+      "service": "content/services/specialty.json"
+    }
   ],
   "cities": [
-    "vancouver",
-    "burnaby",
-    "surrey",
-    "coquitlam",
-    "richmond",
-    "new-westminster"
+    {
+      "city": "content/cities/vancouver.json"
+    },
+    {
+      "city": "content/cities/burnaby.json"
+    },
+    {
+      "city": "content/cities/surrey.json"
+    },
+    {
+      "city": "content/cities/coquitlam.json"
+    },
+    {
+      "city": "content/cities/richmond.json"
+    },
+    {
+      "city": "content/cities/new-westminster.json"
+    }
   ],
   "heading": {
     "line1": "Apartment & Condo",

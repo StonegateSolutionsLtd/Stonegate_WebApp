@@ -13,9 +13,15 @@
   "movingHeading": "Port Moody: Condo Villages and the Mountain",
   "moving": "Port Moody wraps around the end of Burrard Inlet. On the flat, Suter Brook, Newport Village, Klahanie and Inlet Centre are condo villages where each building books its own elevator times. Up the slopes, Heritage Mountain, College Park and Glenayre are split-level houses with steep driveways. Condo moves follow our [apartment and condo moving](/apartment-moving) process and the same steps as our [condo moving checklist](/guides/vancouver-condo-moving-checklist); houses go by [residential moving](/residential-moving).",
   "services": [
-    "apartment",
-    "residential",
-    "packing"
+    {
+      "service": "content/services/apartment.json"
+    },
+    {
+      "service": "content/services/residential.json"
+    },
+    {
+      "service": "content/services/packing.json"
+    }
   ],
   "localTip": {
     "title": "Condo village rules",
@@ -43,10 +49,18 @@
     }
   ],
   "nearby": [
-    "coquitlam",
-    "port-coquitlam",
-    "anmore",
-    "belcarra"
+    {
+      "city": "content/cities/coquitlam.json"
+    },
+    {
+      "city": "content/cities/port-coquitlam.json"
+    },
+    {
+      "city": "content/cities/anmore.json"
+    },
+    {
+      "city": "content/cities/belcarra.json"
+    }
   ],
   "photo": {
     "src": "/locations/port-moody.jpg",
