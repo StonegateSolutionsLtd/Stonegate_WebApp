@@ -1,0 +1,155 @@
+{
+  "name": "Commercial moving",
+  "metaTitle": "Commercial Moving Company in Vancouver | Business Movers",
+  "metaDescription": "Commercial moving company in Vancouver and Burnaby: business moves, office relocation, stores, showrooms and studios. Commercial movers from $130/hr + GST.",
+  "divider": "Moving Company in",
+  "dividerInH1": true,
+  "cardPhoto": {
+    "src": "/about/photo-5.jpg",
+    "alt": "A Stonegate mover in a branded shirt walking toward the truck",
+    "pos": "center 40%"
+  },
+  "cardText": "Stores, showrooms and commercial spaces, plus corporate relocation for employees.",
+  "includedHeading": "Commercial Moving Services for Businesses",
+  "heroPhoto": {
+    "src": "/about/photo-4-warm.png",
+    "alt": "Two Stonegate movers lifting a box into the truck",
+    "pos": "center 53%"
+  },
+  "heroPhotoDesktop": {
+    "src": "/about/photo-4-warm-desktop.png",
+    "alt": "Two Stonegate movers lifting a box into the truck in the evening light",
+    "pos": "center 55%",
+    "bright": true
+  },
+  "intro": "Commercial movers and business movers in Vancouver, Burnaby and Metro Vancouver. Our commercial moving services cover stores, showrooms, studios and offices, plus corporate relocation for your employees.",
+  "included": [
+    {
+      "title": "Stores and showrooms",
+      "text": "Shelving, display furniture and boxed stock moved between locations and set up in the new space."
+    },
+    {
+      "title": "Studios and workspaces",
+      "text": "Salons, studios and other workspaces: furniture and equipment wrapped, moved and placed where you want it."
+    },
+    {
+      "title": "Corporate relocation",
+      "text": "Moving an employee to or within Metro Vancouver? Book their home move the same way: dates, both addresses, and we do the rest."
+    }
+  ],
+  "steps": [
+    {
+      "verb": "Wrap",
+      "text": "Furniture and fixtures wrapped in blankets and plastic before they leave.",
+      "photo": {
+        "src": "/moving/protect-wrapped-furniture.png",
+        "alt": "A Stonegate mover wrapping furniture in a moving blanket",
+        "pos": "center 55%"
+      }
+    },
+    {
+      "verb": "Load",
+      "text": "Up the ramp and strapped in the truck, packed tight so nothing shifts.",
+      "photo": {
+        "src": "/burnaby/burnaby-move-truck-loading-bright.png",
+        "alt": "A Stonegate mover carrying wrapped furniture up the ramp into the truck",
+        "pos": "center 45%"
+      }
+    },
+    {
+      "verb": "Drive",
+      "text": "Straight to the new space, planned around the building's loading rules.",
+      "photo": {
+        "src": "/junk/driver-cab-4534-mobile.jpg",
+        "alt": "A Stonegate mover at the wheel of the moving truck",
+        "pos": "center 62%"
+      }
+    },
+    {
+      "verb": "Set up",
+      "text": "Carried in and placed where you want it, ready to open.",
+      "photo": {
+        "src": "/moving/rebuild-wrapped-sofas.png",
+        "alt": "Blanket-wrapped furniture placed in the new space, ready to unwrap",
+        "pos": "center 65%"
+      }
+    }
+  ],
+  "priceNote": "3-hour minimum. A one-time flat travel fee, explained before you book. Prices plus GST.",
+  "faqHeading": "Commercial and Business Moving Questions",
+  "faqs": [
+    {
+      "q": "How is the price worked out?",
+      "a": "By the hour: $130 for 2 movers and a truck, or $170 for 3 movers with the 16' truck, plus GST. There is a 3-hour minimum and a one-time flat travel fee we explain before you book."
+    },
+    {
+      "q": "What kinds of businesses do you move?",
+      "a": "Stores, showrooms, studios, offices and other commercial spaces across Metro Vancouver. As a business moving company we plan around your trading hours, so the space closes and reopens when you need it to."
+    },
+    {
+      "q": "Do you offer office relocation services?",
+      "a": "Yes. Our office movers take desks, chairs, filing cabinets and boardroom furniture apart, move them and set them up to your new floor plan. See our office moving page for the details."
+    },
+    {
+      "q": "What is corporate relocation?",
+      "a": "Moving an employee's home when they relocate for work. We move them the same way we move any household: wrapped, carried and set up in the new place."
+    },
+    {
+      "q": "What comes with the crew?",
+      "a": "The truck, moving blankets, straps, dollies and a ramp. Furniture is wrapped before it leaves the room, and anything that needs taking apart is put back together at the other end."
+    },
+    {
+      "q": "Our building has loading rules. Can you work with them?",
+      "a": "Yes. Send us the building's rules for the loading dock and elevators and we plan the crew and the trips around them."
+    },
+    {
+      "q": "How do we book?",
+      "a": "Request a free estimate online or call us. For a bigger move, call first so we can plan the crew and the number of trips."
+    }
+  ],
+  "listPhoto": {
+    "src": "/crew-walking-truck.jpg",
+    "alt": "A Stonegate mover walking a dolly beside the truck",
+    "pos": "center 55%"
+  },
+  "related": {
+    "heading": "Moving a business?",
+    "text": "A commercial move is planned around your trading hours, so tell us when the space can close and when it has to reopen. Moving desks, workstations and a boardroom? See [office moving](/office-moving). Relocating an employee into a new home? That runs as a [residential move](/residential-moving) with the same crew. Heavy pieces such as a safe or gym equipment are covered by [specialty moving](/specialty-moving). We move businesses across [Vancouver](/locations/vancouver), [Burnaby](/burnaby-movers), [Richmond](/locations/richmond) and [Surrey](/locations/surrey), at the hourly [moving rates](/pricing/moving). For the planning side, see our [office relocation checklist](/guides/office-relocation-checklist)."
+  },
+  "relatedServices": [
+    {
+      "service": "content/services/office.json"
+    },
+    {
+      "service": "content/services/packing.json"
+    },
+    {
+      "service": "content/services/specialty.json"
+    },
+    {
+      "service": "content/services/residential.json"
+    }
+  ],
+  "cities": [
+    {
+      "city": "content/cities/vancouver.json"
+    },
+    {
+      "city": "content/cities/burnaby.json"
+    },
+    {
+      "city": "content/cities/richmond.json"
+    },
+    {
+      "city": "content/cities/surrey.json"
+    },
+    {
+      "city": "content/cities/coquitlam.json"
+    }
+  ],
+  "heading": {
+    "line1": "Commercial",
+    "line2": "Vancouver"
+  },
+  "order": 30
+}

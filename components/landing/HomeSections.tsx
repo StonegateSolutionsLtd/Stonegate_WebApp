@@ -4,11 +4,12 @@ import Link from 'next/link'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import GoogleLogo from '@/components/GoogleLogo'
 import { PhoneLink, PhoneNumber } from '@/components/PhoneNumber'
-import { CITIES, cityMovingHref } from '@/lib/seo/cities'
+import { getCity, cityMovingHref } from '@/lib/seo/cities'
 import { MOVING_REVIEWS, movingServiceCards } from '@/lib/moving-services'
 import { CONTACT_EMAIL } from '@/lib/contact'
 import ScrollRow from '@/components/landing/ScrollRow'
 import { HouseMark } from '@/components/brand'
+import type { HomeContent } from '@/lib/pages'
 
 /**
  * The homepage below the hero, in the truck's brand: white as the main colour, Stonegate purple for the brand panels
@@ -54,7 +55,7 @@ function Intro({ title, text, light = false }: { title: React.ReactNode; text?: 
 }
 
 /* ---------- The crew: a green brand panel with a round crew seal ---------- */
-function Crew() {
+function Crew({ c }: { c: HomeContent['crew'] }) {
   return (
     <section style={{ backgroundColor: PAGE }}>
       <div className={`${wrap} pt-4 sm:pt-8 lg:pt-10 pb-6 lg:pb-8`}>
@@ -66,10 +67,10 @@ function Crew() {
           </div>
           <div className="order-1 md:order-2 px-6 sm:px-10 lg:px-12 pt-10 pb-7 md:pt-10 md:pb-16 lg:pb-[136px] self-center">
             <h2 className={`${display} leading-[1.1]`} style={{ fontSize: 'clamp(1.6rem, 2.8vw, 2.4rem)' }}>
-              We handle the heavy lifting.
+              {c.heading}
             </h2>
             <p className="mt-3.5 text-[15px] sm:text-[17px] leading-[1.65] max-w-[52ch]" style={{ color: MUTED }}>
-              From the first box to the last piece of furniture: we wrap and protect your furniture, take apart and put back together what needs it, and set everything up at your new place. Based in Burnaby, serving Metro Vancouver.
+              {c.text}
             </p>
             <div className="mt-7 flex flex-col sm:flex-row gap-3">
               <Link href="/order" className={`${pill} hover:bg-[#270D36]`} style={{ backgroundColor: PURPLE, color: WHITE }}>Get your free quote <ArrowRight size={18} aria-hidden /></Link>
@@ -98,11 +99,11 @@ function Crew() {
 /* ---------- The price: two white cards, and what both include ---------- */
 const included = ['Furniture protection', 'Disassembly & reassembly', 'Moving equipment', 'Insured for property damage']
 
-function Price() {
+function Price({ c }: { c: HomeContent['price'] }) {
   return (
     <section style={{ backgroundColor: BAND }}>
       <div className={`${wrap} py-8 lg:py-14`}>
-        <Intro title={<>Straightforward moving rates.<br className="hidden sm:inline" /> No surprises.</>} text="You pay for the hours we work, plus GST and a travel fee you know before you book. 3-hour minimum." />
+        <Intro title={<>{c.headingLine1}<br className="hidden sm:inline" /> {c.headingLine2}</>} text={c.text} />
         <div className="grid grid-cols-2 gap-3 sm:gap-5 max-w-[960px] mx-auto">
           {[
             { crew: '2 movers + truck', price: '$130', fit: 'Studios to 2-bedrooms', dark: false },
@@ -132,13 +133,7 @@ function Price() {
 }
 
 /* ---------- How it works: a photo beside a white card that overlaps it ---------- */
-const steps = [
-  { title: 'Tell us about the move', text: 'Where from, where to and when. About 2 minutes online, or call us.' },
-  { title: 'Get your price', text: 'Your hourly rate and travel fee, before you book.' },
-  { title: 'We move you in', text: 'We wrap, load, drive and set up your furniture at the new place.' },
-]
-
-function Steps() {
+function Steps({ c }: { c: HomeContent['steps'] }) {
   return (
     <section style={{ backgroundColor: PAGE }}>
       <div className={`${wrap} py-8 lg:py-14`}>
@@ -147,9 +142,9 @@ function Steps() {
             <Image src="/crew-walking-truck.jpg" alt="A Stonegate mover walking with a dolly beside the moving truck" fill sizes="(max-width: 1024px) 100vw, 600px" className="object-cover" style={{ objectPosition: 'center 55%' }} />
           </div>
           <div className="relative -mt-10 mx-3 lg:mt-0 lg:-ml-16 lg:mr-0 rounded-[24px] p-5 sm:p-8 lg:p-10" style={{ backgroundColor: CARD, boxShadow: '0 20px 50px -30px rgba(42,16,35,0.35)' }}>
-            <h2 className={`${display} leading-[1.12]`} style={{ fontSize: 'clamp(1.45rem, 2.4vw, 2.1rem)', color: INK }}>Here&apos;s what happens after you request a quote.</h2>
+            <h2 className={`${display} leading-[1.12]`} style={{ fontSize: 'clamp(1.45rem, 2.4vw, 2.1rem)', color: INK }}>{c.heading}</h2>
             <ol className="mt-5 grid gap-4">
-              {steps.map((s, i) => (
+              {c.items.map((s, i) => (
                 <li key={s.title} className="flex gap-4">
                   <span aria-hidden className={`${display} shrink-0 w-9 h-9 rounded-full flex items-center justify-center text-[20px]`} style={{ backgroundColor: i === 2 ? PURPLE : LAVENDER, color: i === 2 ? WHITE : PURPLE }}>{i + 1}</span>
                   <div>
@@ -210,12 +205,12 @@ function Reviews() {
 }
 
 /* ---------- Services: little white cards, a photo and a name each ---------- */
-function Services() {
+function Services({ c }: { c: HomeContent['services'] }) {
   const services = movingServiceCards()
   return (
     <section style={{ backgroundColor: BAND }}>
       <div className={`${wrap} py-8 lg:py-14`}>
-        <Intro title="Moving services for homes, condos and offices." text="Homes, offices, long distance and the heavy, awkward things in between." />
+        <Intro title={c.heading} text={c.text} />
         <p className="sm:hidden -mt-3 mb-3 text-center text-[13px] font-semibold" style={{ color: MUTED }}>Swipe to see all {services.length} services →</p>
         <ScrollRow label="Moving services">
           {services.map(s => (
@@ -246,12 +241,12 @@ function Services() {
 /* ---------- Service areas: the main cities, then the full list on /locations ---------- */
 const MAIN_CITIES = ['vancouver', 'burnaby', 'surrey', 'coquitlam', 'richmond', 'new-westminster']
 
-function Areas() {
-  const cities = MAIN_CITIES.map(slug => CITIES.find(c => c.slug === slug)).filter(c => c !== undefined)
+function Areas({ c }: { c: HomeContent['areas'] }) {
+  const cities = MAIN_CITIES.map(getCity).filter(c => c !== undefined)
   return (
     <section style={{ backgroundColor: BAND }}>
       <div className={`${wrap} py-8 lg:py-14`}>
-        <Intro title="Movers across Metro Vancouver." />
+        <Intro title={c.heading} />
         <ul className="max-w-[760px] mx-auto grid grid-cols-2 sm:grid-cols-3 gap-2.5">
           {cities.map(c => (
             <li key={c.slug}>
@@ -268,15 +263,15 @@ function Areas() {
 }
 
 /* ---------- Close: the truck's message on a purple panel ---------- */
-function Close() {
+function Close({ c }: { c: HomeContent['close'] }) {
   return (
     <section style={{ backgroundColor: PAGE }}>
       <div className={`${wrap} pt-6 pb-16 lg:pb-24`}>
         <div className="relative overflow-hidden rounded-[32px] px-7 sm:px-12 py-10 sm:py-14 grid md:grid-cols-[1.4fr_1fr] items-center gap-8" style={{ backgroundColor: PURPLE, color: WHITE }}>
           <div>
             <p className="text-[13px] font-extrabold uppercase tracking-[0.22em]" style={{ color: 'rgba(255,255,255,0.75)' }}>Stonegate Moving Solutions</p>
-            <h2 className={`${display} mt-3 leading-[1.04]`} style={{ fontSize: 'clamp(2.2rem, 4.4vw, 3.6rem)' }}>Open the gate to an <span style={{ color: ORANGE }}>easy move.</span></h2>
-            <p className="mt-4 text-[18px] leading-relaxed max-w-[46ch]" style={{ color: 'rgba(255,255,255,0.85)' }}>Tell us what you&apos;re moving and when in about 2 minutes, or call and we will sort it out with you.</p>
+            <h2 className={`${display} mt-3 leading-[1.04]`} style={{ fontSize: 'clamp(2.2rem, 4.4vw, 3.6rem)' }}>{c.heading} <span style={{ color: ORANGE }}>{c.highlight}</span></h2>
+            <p className="mt-4 text-[18px] leading-relaxed max-w-[46ch]" style={{ color: 'rgba(255,255,255,0.85)' }}>{c.text}</p>
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
               <Link href="/order" className={`${pill} hover:bg-[#C5A26A]`} style={{ backgroundColor: ORANGE, color: PURPLE }}>Get your free quote <ArrowRight size={18} aria-hidden /></Link>
               <PhoneLink className={`${pill} border-2 border-[rgba(255,255,255,0.6)] hover:bg-white/10`} style={{ color: WHITE, fontVariantNumeric: 'lining-nums tabular-nums' }}>
@@ -294,17 +289,17 @@ function Close() {
   )
 }
 
-export default function HomeSections() {
+export default function HomeSections({ content }: { content: HomeContent }) {
   return (
     <>
       {/* Value before cost: who we are, what we do and what customers say come before the prices */}
-      <Crew />
-      <Services />
+      <Crew c={content.crew} />
+      <Services c={content.services} />
       <Reviews />
-      <Price />
-      <Steps />
-      <Areas />
-      <Close />
+      <Price c={content.price} />
+      <Steps c={content.steps} />
+      <Areas c={content.areas} />
+      <Close c={content.close} />
     </>
   )
 }

@@ -1,0 +1,386 @@
+{
+  "title": "How Long Does It Take to Move a House in Vancouver?",
+  "metaTitle": "How Long Does It Take to Move a House? Times by Home Size",
+  "description": "How long a move takes by home size: 1-bedroom 3 to 6 hours, 2-bedroom 4 to 9 hours, bigger homes 6 hours to a full day, and how many movers you need.",
+  "keywords": [
+    "how long does it take to move a house",
+    "how long does a move take",
+    "how long does it take to move a 1 bedroom apartment",
+    "how long does it take to move a 2 bedroom apartment",
+    "how long does it take to move a 3 bedroom house",
+    "how many movers do I need",
+    "how many movers for a 3 bedroom house",
+    "how long do movers take Vancouver",
+    "moving time estimate",
+    "what makes a move take longer"
+  ],
+  "takeaways": [
+    "1-bedroom: 3 to 6 hours on average with 2 movers.",
+    "2-bedroom apartment: 4 to 9 hours on average with 2 movers.",
+    "Anything bigger: 3 movers and a 26 ft truck, about 6 hours to a full day.",
+    "Access decides where you land in the range: stairs, elevators, packing and how close the truck parks.",
+    "Parking the truck even 10 metres further away lengthens every trip, at both homes."
+  ],
+  "short": "How long does moving take?",
+  "answer": "With 2 movers, a 1-bedroom move takes 3 to 6 hours on average and a 2-bedroom 4 to 9 hours. For anything bigger than a 2-bedroom apartment we recommend 3 movers and our 26 ft truck, and those moves run from about 6 hours to a full day. Where your move lands in the range depends on access more than on size: stairs, the elevator, how far the truck parks from the door and whether everything is packed.",
+  "hero": {
+    "src": "/hero-truck-home-natural.jpg",
+    "alt": "The Stonegate moving truck parked in the driveway of a house in Metro Vancouver",
+    "pos": "70% center"
+  },
+  "published": "2026-11-08",
+  "updated": "2026-11-08",
+  "reviewed": "2026-11-08",
+  "faqs": [
+    {
+      "q": "How long does it take to move a 1-bedroom apartment?",
+      "a": "3 to 6 hours on average with 2 movers. It is at the low end when everything is packed and the truck parks at the door, and at the high end with stairs, elevator waits or a long carry."
+    },
+    {
+      "q": "How long does a 2-bedroom move take?",
+      "a": "4 to 9 hours on average with 2 movers, depending on the access at both addresses and how much is packed."
+    },
+    {
+      "q": "How many movers do I need for a 3-bedroom house?",
+      "a": "We recommend 3 movers and our 26 ft truck for anything bigger than a 2-bedroom apartment. These moves take from about 6 hours to a full day, depending on stairs, distance and how much is moving."
+    },
+    {
+      "q": "How many movers do I need for a 2-bedroom apartment?",
+      "a": "Two movers. We recommend a third mover only for homes bigger than a 2-bedroom apartment."
+    },
+    {
+      "q": "How long does it take to move a 4-bedroom house?",
+      "a": "Expect the upper end of the 6-hours-to-a-full-day range with 3 movers and our 26 ft truck, especially with stairs, a full garage or a long carry from the truck. Send us a full list for a closer estimate."
+    },
+    {
+      "q": "Does it matter where the truck parks?",
+      "a": "Yes, a lot. Every item is a round trip between the door and the truck, at both homes. If the truck parks even 10 metres further away, every trip gets longer and the move can take noticeably more time."
+    },
+    {
+      "q": "When does the clock start?",
+      "a": "When the crew arrives at your pickup address. It stops when the last piece is in place at the new home."
+    }
+  ],
+  "related": [
+    {
+      "href": "/residential-moving",
+      "label": "House Moving",
+      "text": "House and townhouse moves across Metro Vancouver."
+    },
+    {
+      "href": "/pricing/moving",
+      "label": "Moving Rates",
+      "text": "Hourly rates for 2 and 3 movers, and a quick estimate by home size."
+    },
+    {
+      "href": "/packing-services",
+      "label": "Packing Services",
+      "text": "Have it boxed before the crew arrives."
+    }
+  ],
+  "order": 30,
+  "body": [
+    {
+      "_template": "h2",
+      "id": "by-size",
+      "text": "How long does a move take? Average times by home size"
+    },
+    {
+      "_template": "table",
+      "head": [
+        "Home",
+        "Recommended crew",
+        "Truck",
+        "Average time"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Studio",
+            "2 movers",
+            "Moving truck",
+            "Usually close to the 3-hour minimum"
+          ]
+        },
+        {
+          "cells": [
+            "1 bedroom",
+            "2 movers",
+            "Moving truck",
+            "3 to 6 hours"
+          ]
+        },
+        {
+          "cells": [
+            "2-bedroom apartment",
+            "2 movers",
+            "Moving truck",
+            "4 to 9 hours"
+          ]
+        },
+        {
+          "cells": [
+            "Anything bigger: 3+ bedrooms, houses and larger townhouses",
+            "3 movers",
+            "26 ft truck",
+            "About 6 hours to a full day"
+          ]
+        }
+      ],
+      "caption": "Averages from our own moves within Metro Vancouver. The ranges are wide on purpose: the same home size can be an easy move or a hard one, as explained below."
+    },
+    {
+      "_template": "p",
+      "text": "The low end of each range is a move with everything packed, an elevator or ground-floor entrance at both ends and the truck parked right outside. The high end is the same home with stairs, a shared elevator, a long carry from the truck or packing still to do on the day. Bigger homes vary the most: a 3-bedroom house with a driveway can finish in 6 hours, while a 4-bedroom with stairs, a full garage and a tight street can take the whole day."
+    },
+    {
+      "_template": "h3",
+      "text": "How long does it take to move a 1-bedroom apartment?"
+    },
+    {
+      "_template": "p",
+      "text": "3 to 6 hours on average with 2 movers. Closer to 3 hours with everything packed, an elevator booked and the truck at the door; closer to 6 with a walk-up, a shared elevator or a long carry."
+    },
+    {
+      "_template": "h3",
+      "text": "How long does it take to move a 2-bedroom apartment?"
+    },
+    {
+      "_template": "p",
+      "text": "4 to 9 hours on average with 2 movers. The range is wide because a 2-bedroom can be a ground-floor suite or a top-floor walk-up, with or without packing left to do."
+    },
+    {
+      "_template": "h3",
+      "text": "How long does it take to move a 3-bedroom house?"
+    },
+    {
+      "_template": "p",
+      "text": "With 3 movers and our 26 ft truck, about 6 hours to a full day. A house with a driveway and everything packed sits at the low end; stairs, a full garage, a basement or a tight street push it towards a full day. Bigger homes take longer still."
+    },
+    {
+      "_template": "h2",
+      "id": "how-many-movers",
+      "text": "How many movers do I need?"
+    },
+    {
+      "_template": "list",
+      "items": [
+        "**Studio, 1-bedroom or 2-bedroom apartment: 2 movers.** Two people can carry everything in a home this size, and a third would often wait for the elevator or the doorway.",
+        "**Anything bigger than a 2-bedroom apartment: 3 movers and our 26 ft truck.** That covers 3-bedroom homes and up, houses and larger townhouses. More furniture, more rooms and usually a garage or storage room mean more trips, and one bigger truck avoids a second run."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "We run two trucks, a 16 ft and a 26 ft, and send the one that fits your move, so everything goes in one trip."
+    },
+    {
+      "_template": "p",
+      "text": "A third mover often costs less overall, not more. At $170/hr for 3 movers against $130/hr for 2, the bigger crew is cheaper as soon as it finishes about a quarter faster, and on bigger homes it usually does. Compare both crews and get a quick estimate on the [moving rates](/pricing/moving) page."
+    },
+    {
+      "_template": "h2",
+      "id": "truck-distance",
+      "text": "Why truck parking distance changes your moving time"
+    },
+    {
+      "_template": "p",
+      "text": "A move is not one long carry. It is dozens to hundreds of round trips between your door and the truck: every box, chair, lamp and mattress goes out and the mover walks back for the next one. Then the same trips happen again at the new home. That is why a small change in distance has a big effect on time."
+    },
+    {
+      "_template": "quote",
+      "text": "If the truck parks just 10 metres further away, every round trip gets 20 metres longer, at both addresses, for every item in your home."
+    },
+    {
+      "_template": "callout",
+      "tone": "tip",
+      "title": "Even 10 metres matters",
+      "text": "Ten extra metres sounds like nothing, but it repeats on every trip, at both homes. Over a full move that adds up to a noticeable amount of extra time on the bill, which makes a reserved loading bay or a legal spot right at the entrance one of the cheapest ways to shorten your move."
+    },
+    {
+      "_template": "checklist",
+      "items": [
+        "Reserve the loading bay at both buildings, or the closest legal parking to the entrance.",
+        "Tell us if the truck cannot get close: underground parking with low clearance, a narrow lane, a long driveway or a complex with no visitor parking.",
+        "In the City of Vancouver, metered or restricted street space can be reserved with a temporary street occupancy permit. See our [condo moving checklist](/guides/vancouver-condo-moving-checklist) for how.",
+        "Move your own cars out of the driveway and the spot in front of the door the night before."
+      ]
+    },
+    {
+      "_template": "image",
+      "src": "/crew-wrapping-furniture.jpg",
+      "alt": "A Stonegate mover inside the truck placing blanket-wrapped furniture against the wall",
+      "caption": "Inside the truck: every wrapped piece is a separate trip from the door, so the distance from the entrance to the ramp repeats on every one.",
+      "portrait": true
+    },
+    {
+      "_template": "h2",
+      "id": "what-adds-time",
+      "text": "What makes a move take longer?"
+    },
+    {
+      "_template": "table",
+      "head": [
+        "Condition",
+        "Why it adds time",
+        "What helps"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Stairs or a walk-up",
+            "Every piece is carried by hand, floor by floor, at one or both ends. Each extra flight slows every trip.",
+            "Tell us the floor and the number of stairs at both addresses when you book."
+          ]
+        },
+        {
+          "cells": [
+            "Shared or small elevator",
+            "Waiting for the elevator between loads, or many small trips in a small cab.",
+            "Book the elevator on service mode for your move window."
+          ]
+        },
+        {
+          "cells": [
+            "Short elevator booking",
+            "If the booking ends before the last load, the move stops until it is extended.",
+            "Book a longer window, or choose 3 movers so the move fits."
+          ]
+        },
+        {
+          "cells": [
+            "Long hallways and lobbies",
+            "Some buildings have a long walk from the elevator to the loading bay or the door.",
+            "Mention it when booking, so the crew size fits."
+          ]
+        },
+        {
+          "cells": [
+            "Boxes not packed",
+            "Packing on the day is slower than carrying, and loose items, open bins and bags cannot be stacked.",
+            "Pack and close everything before we arrive, or book [packing services](/packing-services)."
+          ]
+        },
+        {
+          "cells": [
+            "Furniture to take apart",
+            "Bed frames, tables, wardrobes and some desks are taken apart, then rebuilt at the new home.",
+            "List them when booking so the time is planned in."
+          ]
+        },
+        {
+          "cells": [
+            "Heavy or awkward items",
+            "Pianos, safes, large sectionals and appliances need more people, more care and sometimes extra equipment.",
+            "Tell us in advance. Some items are covered by [specialty moving](/specialty-moving)."
+          ]
+        },
+        {
+          "cells": [
+            "Garage, storage locker, shed, balcony",
+            "Often the fullest spaces in a home, and the ones people forget to mention.",
+            "Include them in your list, not just the bedrooms."
+          ]
+        },
+        {
+          "cells": [
+            "Distance and traffic between homes",
+            "The clock keeps running during the drive, and bridges, tunnels and rush hour change it.",
+            "Morning starts usually beat afternoon traffic."
+          ]
+        },
+        {
+          "cells": [
+            "Extra stops",
+            "A storage unit or a second address adds a stop, a load and an unload.",
+            "Tell us about every stop when booking."
+          ]
+        },
+        {
+          "cells": [
+            "Items not on the list",
+            "Extra furniture on the day can mean the truck fills up before the end.",
+            "Send a complete list so we bring the right truck."
+          ]
+        },
+        {
+          "cells": [
+            "Building not ready",
+            "No fob or key, an elevator not reserved, or the previous resident still moving out.",
+            "Confirm keys and bookings with both buildings the day before."
+          ]
+        },
+        {
+          "cells": [
+            "Rain",
+            "More wrapping for furniture and more care on wet ramps and floors.",
+            "Have the entrance clear and a spot inside for boxes."
+          ]
+        }
+      ]
+    },
+    {
+      "_template": "h2",
+      "id": "cost",
+      "text": "How moving time affects the cost"
+    },
+    {
+      "_template": "table",
+      "head": [
+        "Home",
+        "Crew and rate",
+        "At average time"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "1 bedroom",
+            "2 movers, $130/hr",
+            "$390 to $780 for 3 to 6 hours"
+          ]
+        },
+        {
+          "cells": [
+            "2-bedroom apartment",
+            "2 movers, $130/hr",
+            "$520 to $1,170 for 4 to 9 hours"
+          ]
+        },
+        {
+          "cells": [
+            "Bigger homes",
+            "3 movers + 26 ft truck, $170/hr",
+            "From $1,020 for 6 hours, more for a full day"
+          ]
+        }
+      ],
+      "caption": "Plus GST and a one-time flat travel fee. 3-hour minimum. Your actual cost depends on the hours worked."
+    },
+    {
+      "_template": "p",
+      "text": "The clock starts when the crew arrives at your pickup address and stops when the last piece is in place at the new home. The drive to you and back is covered by the one-time travel fee, which we explain before you book."
+    },
+    {
+      "_template": "h2",
+      "id": "faster",
+      "text": "How to make your move faster"
+    },
+    {
+      "_template": "checklist",
+      "items": [
+        "Get the truck as close to the entrance as possible at both addresses.",
+        "Book the elevator, on service mode, for long enough at both buildings.",
+        "Have every box packed, taped and stacked near the door before the crew arrives.",
+        "Take apart what you can yourself, and keep the screws in a labelled bag.",
+        "Label boxes by room so unloading never stops for questions.",
+        "Send a full list when you book, including the garage, storage and balcony.",
+        "Choose 3 movers for anything bigger than a 2-bedroom apartment."
+      ]
+    },
+    {
+      "_template": "callout",
+      "tone": "crew",
+      "title": "How we plan a move",
+      "text": "We recommend the crew and truck from your home size and the access at both addresses: floors, stairs, elevators and where the truck can park. The more of that you tell us when you book, the closer the plan is to the real moving day."
+    }
+  ]
+}

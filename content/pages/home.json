@@ -1,0 +1,48 @@
+{
+  "_template": "home",
+  "metaTitle": "Movers in Vancouver | Local Moving Company | Stonegate",
+  "metaDescription": "Local movers in Vancouver, Burnaby, Surrey and Coquitlam. Stonegate is a moving company rated 4.8 on Google: house, apartment, condo and office moves from $130/hr + GST.",
+  "hero": {
+    "line1": "Professional Movers in",
+    "highlight": "Vancouver",
+    "intro": "Local moving company providing house, apartment, condo and commercial moving services across Metro Vancouver."
+  },
+  "crew": {
+    "heading": "We handle the heavy lifting.",
+    "text": "From the first box to the last piece of furniture: we wrap and protect your furniture, take apart and put back together what needs it, and set everything up at your new place. Based in Burnaby, serving Metro Vancouver."
+  },
+  "services": {
+    "heading": "Moving services for homes, condos and offices.",
+    "text": "Homes, offices, long distance and the heavy, awkward things in between."
+  },
+  "price": {
+    "headingLine1": "Straightforward moving rates.",
+    "headingLine2": "No surprises.",
+    "text": "You pay for the hours we work, plus GST and a travel fee you know before you book. 3-hour minimum."
+  },
+  "steps": {
+    "heading": "Here's what happens after you request a quote.",
+    "items": [
+      {
+        "title": "Tell us about the move",
+        "text": "Where from, where to and when. About 2 minutes online, or call us."
+      },
+      {
+        "title": "Get your price",
+        "text": "Your hourly rate and travel fee, before you book."
+      },
+      {
+        "title": "We move you in",
+        "text": "We wrap, load, drive and set up your furniture at the new place."
+      }
+    ]
+  },
+  "areas": {
+    "heading": "Movers across Metro Vancouver."
+  },
+  "close": {
+    "heading": "Open the gate to an",
+    "highlight": "easy move.",
+    "text": "Tell us what you're moving and when in about 2 minutes, or call and we will sort it out with you."
+  }
+}

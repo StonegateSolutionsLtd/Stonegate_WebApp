@@ -7,7 +7,7 @@ import StickyCallBar from '@/components/landing/StickyCallBar'
 import { JsonLd } from '@/components/seo/SeoBlocks'
 import { ArrowRight } from 'lucide-react'
 import { PAPER, TEXT, SOFT, RULE, ACCENT, TINT, label } from '@/components/guides/GuideBody'
-import { PUBLISHED_GUIDES, guidePath, readingMinutes } from '@/lib/guides'
+import { publishedGuides, guidePath, readingMinutes } from '@/lib/guides'
 import { SITE_URL, MOVE_BOOK_HREF, breadcrumbLd } from '@/lib/seo/site'
 
 export const metadata: Metadata = {
@@ -24,10 +24,9 @@ const crumbs = [
 const formatDate = (iso: string) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' })
 
-/** Newest first: the latest guide leads the page */
-const guides = [...PUBLISHED_GUIDES].sort((a, b) => b.updated.localeCompare(a.updated) || b.published.localeCompare(a.published))
-
 export default function GuidesPage() {
+  /** Newest first: the latest guide leads the page */
+  const guides = [...publishedGuides()].sort((a, b) => b.updated.localeCompare(a.updated) || b.published.localeCompare(a.published))
   const [lead, ...rest] = guides
 
   return (
@@ -38,7 +37,7 @@ export default function GuidesPage() {
           name: 'Stonegate Moving Guides',
           url: `${SITE_URL}/guides`,
           publisher: { '@id': `${SITE_URL}/#business` },
-          hasPart: PUBLISHED_GUIDES.map(g => ({ '@type': 'Article', headline: g.title, url: `${SITE_URL}${guidePath(g)}` })),
+          hasPart: publishedGuides().map(g => ({ '@type': 'Article', headline: g.title, url: `${SITE_URL}${guidePath(g)}` })),
         },
         breadcrumbLd(crumbs),
       ]} />

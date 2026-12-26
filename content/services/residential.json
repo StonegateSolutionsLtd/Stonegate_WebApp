@@ -1,0 +1,156 @@
+{
+  "name": "House moving",
+  "metaTitle": "House & Residential Movers in Vancouver | Stonegate",
+  "metaDescription": "Residential moving company for house and household moves in Vancouver, Burnaby and Metro Vancouver. Home movers from $130/hr + GST, furniture wrapped and set up.",
+  "divider": "Movers in",
+  "dividerInH1": true,
+  "cardPhoto": {
+    "src": "/hero-truck-home-natural.jpg",
+    "alt": "The Stonegate moving truck parked in the driveway of a house",
+    "pos": "70% center"
+  },
+  "cardText": "Houses and townhouses moved room by room: taken apart, wrapped and set up again.",
+  "includedHeading": "From Your First Box to Your Last Piece of Furniture",
+  "heroPhoto": {
+    "src": "/hero-truck-home-natural.jpg",
+    "alt": "The Stonegate moving truck parked in the driveway of a house",
+    "pos": "70% center"
+  },
+  "intro": "Professional residential moving services across Vancouver, Burnaby and Metro Vancouver. From careful furniture protection to complete setup, we handle every stage of your move.",
+  "included": [
+    {
+      "title": "Every room",
+      "text": "Bedrooms, kitchen, garage and the storage room nobody has opened in years. Everything comes out in one move."
+    },
+    {
+      "title": "Beds rebuilt",
+      "text": "Bed frames, dining tables and wardrobes are taken apart, labelled and put back together in the new place."
+    },
+    {
+      "title": "Heavy pieces",
+      "text": "Dressers, sectionals and appliances go down the stairs on dollies and straps, never dragged."
+    }
+  ],
+  "steps": [
+    {
+      "verb": "Protect",
+      "text": "Blankets on every piece, so it arrives the way it left.",
+      "photo": {
+        "src": "/moving/protect-wrapped-furniture.png",
+        "alt": "A Stonegate mover wrapping furniture in a moving blanket and plastic wrap inside the home",
+        "pos": "center 60%"
+      }
+    },
+    {
+      "verb": "Carry",
+      "text": "Out of every room and down every stair, on dollies and straps.",
+      "photo": {
+        "src": "/crew-walking-truck.jpg",
+        "alt": "A Stonegate mover walking a dolly beside the truck",
+        "pos": "center 55%"
+      }
+    },
+    {
+      "verb": "Load",
+      "text": "Packed tight and strapped so nothing shifts on the drive.",
+      "photo": {
+        "src": "/junk/crew-4557-truck-side.jpg",
+        "alt": "A Stonegate mover loading the back of the branded truck",
+        "pos": "center 60%"
+      }
+    },
+    {
+      "verb": "Rebuild",
+      "text": "Unloaded at the new home, beds and tables put back together where you want them.",
+      "photo": {
+        "src": "/moving/rebuild-wrapped-sofas.png",
+        "alt": "Blanket-wrapped sofas placed in the living room of the new home, ready to unwrap",
+        "pos": "center 65%"
+      }
+    }
+  ],
+  "priceNote": "3-hour minimum. A one-time flat travel fee, explained before you book. Prices plus GST.",
+  "faqHeading": "House and Household Moving Questions",
+  "faqs": [
+    {
+      "q": "How is the price worked out?",
+      "a": "By the hour: $130 for 2 movers and a truck, or $170 for 3 movers with the 16' truck, plus GST. There is a 3-hour minimum and a one-time flat travel fee we explain before you book."
+    },
+    {
+      "q": "How many movers does a house need?",
+      "a": "For anything bigger than a 2-bedroom apartment, we recommend 3 movers with our 26 ft truck. These moves take from about 6 hours to a full day, depending on stairs and access. Tell us the size of your home and we will suggest a crew."
+    },
+    {
+      "q": "What do your residential moving services include?",
+      "a": "Everything in the household: furniture, boxes, appliances, the garage and the storage room. Our house movers wrap every piece, take apart what will not fit through a door, carry it all out, and set it up again in your new home. The truck, blankets, straps and dollies are included in the hourly rate."
+    },
+    {
+      "q": "Do you move the house itself?",
+      "a": "No. We are household movers: we move everything inside your home to the new one. Lifting or relocating a building is a different trade."
+    },
+    {
+      "q": "What comes with the crew?",
+      "a": "The truck, moving blankets, straps, dollies and a ramp. Furniture is wrapped before it leaves the room, and anything that needs taking apart is put back together at the other end."
+    },
+    {
+      "q": "Do you take apart and rebuild beds?",
+      "a": "Yes. Bed frames, tables and other furniture that will not fit through a door are taken apart and put back together at the new home."
+    },
+    {
+      "q": "Can you move the garage and shed too?",
+      "a": "Yes. Tell us about the garage, shed and outdoor furniture when you book so we bring enough truck space."
+    },
+    {
+      "q": "Do you pack as well?",
+      "a": "Yes, with our packing service: full packing, just the kitchen and fragile items, or unpacking at the new home. It runs at the same hourly rate, with materials extra."
+    }
+  ],
+  "listPhoto": {
+    "src": "/about/photo-3.jpg",
+    "alt": "The Stonegate crew standing in front of the truck",
+    "pos": "50% 62%"
+  },
+  "related": {
+    "heading": "Moving a house in Metro Vancouver?",
+    "text": "House moves are where crew size matters most: for anything bigger than a 2-bedroom apartment we recommend 3 movers and our 26 ft truck, and the move takes from about 6 hours to a full day. See [how long a move takes](/guides/how-long-does-it-take-to-move-a-house) for what changes it. Compare both crews on the [moving rates](/pricing/moving) page. Want the kitchen and fragile items boxed before we arrive? Add [packing services](/packing-services). We move family homes from [Burnaby](/burnaby-movers) and [Vancouver](/locations/vancouver) to the larger houses in [Surrey](/locations/surrey) and [Langley](/locations/langley). Moving into a condo instead? See [apartment and condo moving](/apartment-moving)."
+  },
+  "relatedServices": [
+    {
+      "service": "content/services/packing.json"
+    },
+    {
+      "service": "content/services/apartment.json"
+    },
+    {
+      "service": "content/services/senior.json"
+    },
+    {
+      "service": "content/services/specialty.json"
+    }
+  ],
+  "cities": [
+    {
+      "city": "content/cities/vancouver.json"
+    },
+    {
+      "city": "content/cities/burnaby.json"
+    },
+    {
+      "city": "content/cities/surrey.json"
+    },
+    {
+      "city": "content/cities/coquitlam.json"
+    },
+    {
+      "city": "content/cities/langley.json"
+    },
+    {
+      "city": "content/cities/delta.json"
+    }
+  ],
+  "heading": {
+    "line1": "House",
+    "line2": "Vancouver"
+  },
+  "order": 20
+}

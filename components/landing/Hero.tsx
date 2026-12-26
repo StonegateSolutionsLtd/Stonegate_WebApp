@@ -5,13 +5,17 @@ import HomeSections from '@/components/landing/HomeSections'
 import BookingStart from '@/components/moving/BookingStart'
 import MascotCouch from '@/components/landing/MascotCouch'
 import GoogleStars from '@/components/GoogleStars'
+import type { HomeContent } from '@/lib/pages'
 
 
 /** Headlines use the site's display face (Bodoni Moda, loaded in the root layout) */
 const headline = { className: 'font-display' }
 
-/** `headlineFont` / `accentFont` override the H1 typeface or just its last word (used only by the temporary /type-compare preview) */
-export default function Hero({ headlineFont, accentFont }: { headlineFont?: string; accentFont?: string } = {}) {
+/**
+ * The homepage. Its text comes from content/pages/home.json (editable in the CMS); layout, photos and the mascot stay here.
+ * `headlineFont` / `accentFont` override the H1 typeface or just its last word (used only by the temporary /type-compare preview)
+ */
+export default function Hero({ content: c, headlineFont, accentFont }: { content: HomeContent; headlineFont?: string; accentFont?: string }) {
   return (
     <div className="flex flex-col min-h-screen" style={{ backgroundColor: '#FFFFFF' }}>
 
@@ -31,10 +35,10 @@ export default function Hero({ headlineFont, accentFont }: { headlineFont?: stri
             <div className="flex justify-center lg:justify-start mb-2.5 lg:mb-3"><GoogleStars onLight label="4.8 on Google" /></div>
             {/* The page's H1: the search people make */}
             <h1 className={`${headlineFont ?? headline.className} text-center lg:text-left font-bold leading-[1.08] tracking-[-0.02em] text-[clamp(2.3rem,6vw,4.4rem)] lg:text-[clamp(2.75rem,4.3vw,4.25rem)] lg:leading-[1.04] lg:[text-wrap:balance]`} style={{ color: '#2A1023' }}>
-              Professional Movers in <span className={accentFont} style={{ color: '#431858' }}>Vancouver</span>
+              {c.hero.line1} <span className={accentFont} style={{ color: '#431858' }}>{c.hero.highlight}</span>
             </h1>
             <p className="mt-2.5 lg:mt-4 mx-auto lg:mx-0 max-w-[580px] lg:max-w-[500px] text-center lg:text-left text-[15px] sm:text-[19px] lg:text-[18px] leading-[1.45] sm:leading-snug lg:leading-relaxed" style={{ color: '#655560' }}>
-              Local moving company providing house, apartment, condo and commercial moving services across Metro Vancouver.
+              {c.hero.intro}
             </p>
 
             <div className="relative z-20 mt-5 lg:mt-8 max-w-[760px] lg:max-w-none mx-auto w-full flex flex-col">
@@ -62,7 +66,7 @@ export default function Hero({ headlineFont, accentFont }: { headlineFont?: stri
           </div>
         </section>
 
-        <HomeSections />
+        <HomeSections content={c} />
 
       </main>
 

@@ -9,7 +9,7 @@ import {
   MovingHero, MovingPriceBlock, MovingReviews, MovingClose,
   GREEN, INK, MUTED, CREAM, sectionWrap,
 } from '@/components/moving/MovingSections'
-import { CITIES, cityHref } from '@/lib/seo/cities'
+import { getCities, cityHref } from '@/lib/seo/cities'
 import { CARD, Intro } from '@/components/brand'
 import { MOVE_BOOK_HREF } from '@/lib/seo/site'
 
@@ -38,7 +38,7 @@ export default function LocationsPage() {
               <Intro kicker="Service areas" title="Every City We Serve" text="Pick your city to see local moving details, the neighbourhoods we cover and answers to common questions." />
             </FadeIn>
             <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-              {CITIES.map((city, i) => (
+              {getCities().map((city, i) => (
                 <li key={city.slug}>
                   <FadeIn delay={(i % 3) * 60} className="h-full">
                     <Link

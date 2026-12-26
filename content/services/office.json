@@ -1,0 +1,144 @@
+{
+  "name": "Office moving",
+  "metaTitle": "Office Movers & Office Relocation in Vancouver and Burnaby",
+  "metaDescription": "Office movers and office relocation in Vancouver and Burnaby: desks, chairs, filing cabinets and boardrooms moved and set up to your floor plan. From $130/hr + GST.",
+  "divider": "Movers in",
+  "dividerInH1": true,
+  "cardPhoto": {
+    "src": "/junk/driver-beside-truck.png",
+    "alt": "A Stonegate mover standing at the back of the truck under the Moving made effortless sign",
+    "pos": "center 30%"
+  },
+  "cardText": "Desks, chairs, filing cabinets and boardrooms, set up to your new floor plan.",
+  "includedHeading": "From the old desk to the new one",
+  "heroPhoto": {
+    "src": "/about/photo-4-warm.png",
+    "alt": "Two Stonegate movers lifting a box into the truck",
+    "pos": "center 53%"
+  },
+  "heroPhotoDesktop": {
+    "src": "/about/photo-4-warm-desktop.png",
+    "alt": "Two Stonegate movers lifting a box into the truck in the evening light",
+    "pos": "center 55%",
+    "bright": true
+  },
+  "intro": "Office movers and office relocation for businesses in Vancouver, Burnaby and Metro Vancouver. Small offices to whole floors: desks and boardrooms taken apart, moved and set up to your new floor plan.",
+  "included": [
+    {
+      "title": "Desks to boardroom",
+      "text": "Desks, chairs, filing cabinets, shelving and boardroom tables, taken apart where needed and put back together."
+    },
+    {
+      "title": "Set up to your floor plan",
+      "text": "Send us the new layout and every desk, chair and cabinet goes where it belongs."
+    },
+    {
+      "title": "Planned around your building",
+      "text": "Loading docks, elevator bookings and building hours: tell us the rules at both addresses and we plan the crew and the trips around them."
+    }
+  ],
+  "steps": [
+    {
+      "verb": "Wrap",
+      "text": "Desks, chairs and furniture wrapped in blankets and plastic before they leave the room.",
+      "illustration": {
+        "src": "/moving/moving-day-step-1.png",
+        "alt": "A Stonegate mover wrapping an armchair in a moving blanket and plastic wrap"
+      }
+    },
+    {
+      "verb": "Load",
+      "text": "Up the ramp and strapped in the truck, packed tight so nothing shifts.",
+      "illustration": {
+        "src": "/moving/moving-day-step-2.png",
+        "alt": "A Stonegate mover pushing a wrapped piece of furniture up the ramp into the truck"
+      }
+    },
+    {
+      "verb": "Drive",
+      "text": "Straight to the new office, planned around the building's loading rules.",
+      "illustration": {
+        "src": "/moving/moving-day-step-3.png",
+        "alt": "A Stonegate mover giving a thumbs up from the cab of the moving truck"
+      }
+    },
+    {
+      "verb": "Set up",
+      "text": "Furniture carried in and placed to your floor plan, ready for Monday.",
+      "illustration": {
+        "src": "/moving/moving-day-step-4.png",
+        "alt": "A Stonegate mover carrying an armchair into the new office"
+      }
+    }
+  ],
+  "priceNote": "3-hour minimum. A one-time flat travel fee, explained before you book. Prices plus GST.",
+  "faqHeading": "Moving an office",
+  "faqs": [
+    {
+      "q": "How is the price worked out?",
+      "a": "By the hour: $130 for 2 movers and a truck, or $170 for 3 movers with the 16' truck, plus GST. There is a 3-hour minimum and a one-time flat travel fee we explain before you book."
+    },
+    {
+      "q": "How big an office can you move?",
+      "a": "From a few desks to a whole floor. Tell us the number of workstations and the furniture, and we suggest a crew and the number of trips."
+    },
+    {
+      "q": "Can you set everything up in the new office?",
+      "a": "Yes. Send us the floor plan and we place the desks, chairs, cabinets and boardroom furniture where they belong."
+    },
+    {
+      "q": "Our building has loading rules. Can you work with them?",
+      "a": "Yes. Send us the building's rules for the loading dock and elevators and we plan the crew and the trips around them."
+    },
+    {
+      "q": "What comes with the crew?",
+      "a": "The truck, moving blankets, straps, dollies and a ramp. Furniture is wrapped before it leaves the room, and anything that needs taking apart is put back together at the other end."
+    },
+    {
+      "q": "How do we book?",
+      "a": "Request a free estimate online or call us. For a bigger office, call first so we can plan the crew and the number of trips."
+    }
+  ],
+  "listPhoto": {
+    "src": "/junk/driver-cab-4534-mobile.jpg",
+    "alt": "A smiling Stonegate mover in the cab of the truck",
+    "pos": "center 45%"
+  },
+  "related": {
+    "heading": "Planning an office move?",
+    "text": "Send us the new floor plan and label each desk, chair and cabinet with its new spot, and the crew sets everything up to the plan. Moving a store, showroom or studio rather than an office? See [commercial moving](/commercial-moving). Need files and supplies boxed? Add [packing services](/packing-services). We move offices in [Downtown Vancouver](/locations/vancouver), [Burnaby](/burnaby-movers), [Richmond](/locations/richmond) and [North Vancouver](/locations/north-vancouver), at the hourly [moving rates](/pricing/moving). Planning the whole move? Our [office relocation checklist](/guides/office-relocation-checklist) covers the timeline, labelling, IT and who to notify of your new address."
+  },
+  "relatedServices": [
+    {
+      "service": "content/services/commercial.json"
+    },
+    {
+      "service": "content/services/packing.json"
+    },
+    {
+      "service": "content/services/specialty.json"
+    },
+    {
+      "service": "content/services/local.json"
+    }
+  ],
+  "cities": [
+    {
+      "city": "content/cities/vancouver.json"
+    },
+    {
+      "city": "content/cities/burnaby.json"
+    },
+    {
+      "city": "content/cities/richmond.json"
+    },
+    {
+      "city": "content/cities/north-vancouver.json"
+    }
+  ],
+  "heading": {
+    "line1": "Professional Office",
+    "line2": "Vancouver"
+  },
+  "order": 40
+}

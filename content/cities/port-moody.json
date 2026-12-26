@@ -1,0 +1,101 @@
+{
+  "name": "Port Moody",
+  "title": "Port Moody Movers - Suter Brook, Newport Village & Heritage Mountain",
+  "description": "Port Moody movers for condos at Suter Brook, Newport Village and Klahanie and hillside homes on Heritage Mountain and College Park. From $130/hr + GST, travel fee about $105.",
+  "keywords": [
+    "Port Moody movers",
+    "Suter Brook movers",
+    "Newport Village movers",
+    "Heritage Mountain movers",
+    "condo movers Port Moody"
+  ],
+  "lead": "Condo, townhouse and house moves around the head of Burrard Inlet in Port Moody.",
+  "movingHeading": "Port Moody: Condo Villages and the Mountain",
+  "moving": "Port Moody wraps around the end of Burrard Inlet. On the flat, Suter Brook, Newport Village, Klahanie and Inlet Centre are condo villages where each building books its own elevator times. Up the slopes, Heritage Mountain, College Park and Glenayre are split-level houses with steep driveways. Condo moves follow our [apartment and condo moving](/apartment-moving) process and the same steps as our [condo moving checklist](/guides/vancouver-condo-moving-checklist); houses go by [residential moving](/residential-moving).",
+  "services": [
+    {
+      "service": "content/services/apartment.json"
+    },
+    {
+      "service": "content/services/residential.json"
+    },
+    {
+      "service": "content/services/packing.json"
+    }
+  ],
+  "localTip": {
+    "title": "Condo village rules",
+    "text": "Each Suter Brook and Newport Village building sets its own elevator hours - share them when you book and we will fit the schedule."
+  },
+  "neighbourhoods": [
+    "Suter Brook",
+    "Newport Village",
+    "Inlet Centre",
+    "Klahanie",
+    "Heritage Mountain",
+    "College Park",
+    "Glenayre",
+    "Moody Centre",
+    "Ioco"
+  ],
+  "faqs": [
+    {
+      "q": "Do you move condos at Suter Brook and Newport Village?",
+      "a": "Yes, and we work within each building's elevator and loading rules."
+    },
+    {
+      "q": "Moving near Ioco or Bedwell Bay Road in summer?",
+      "a": "Expect park traffic from April to September. There is no parking on Bedwell Bay Road near Sasamat Lake, so we plan where the truck stops in advance."
+    }
+  ],
+  "nearby": [
+    {
+      "city": "content/cities/coquitlam.json"
+    },
+    {
+      "city": "content/cities/port-coquitlam.json"
+    },
+    {
+      "city": "content/cities/anmore.json"
+    },
+    {
+      "city": "content/cities/belcarra.json"
+    }
+  ],
+  "photo": {
+    "src": "/locations/port-moody.jpg",
+    "alt": "Sailboats on Burrard Inlet in Port Moody",
+    "credit": {
+      "author": "Kalamazadkhan / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "href": "https://commons.wikimedia.org/wiki/File:Burrard_Inlet,_Port_Moody,_British_Columbia.jpg"
+    }
+  },
+  "trips": [
+    {
+      "area": "Moody Centre & Suter Brook",
+      "out": 28,
+      "back": 35,
+      "km": 17
+    }
+  ],
+  "access": [
+    {
+      "title": "Ask about the strata move-in fee",
+      "text": "A strata move-in or move-out fee has to be set in the building's bylaws or ratified rules and be reasonable. Ask your manager for the amount, the deposit and the allowed hours.",
+      "source": {
+        "label": "BC Laws: Strata Property Regulation, s. 6.9",
+        "href": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/43_2000"
+      }
+    },
+    {
+      "title": "Summer park traffic toward Ioco",
+      "text": "From spring to fall, Bedwell Bay Road toward Sasamat Lake and Belcarra carries park traffic, with no parking near the lake. Moves out that way go smoother on a weekday or an early start.",
+      "source": {
+        "label": "Metro Vancouver: traffic and parking rules at Belcarra Regional Park and Buntzen Lake",
+        "href": "https://belcarra.ca/assets/media/2021/03/2021-03-31-Metro-Vancouver-Media-Advisory-re-New-Traffic-Parking-Rules-at-Belcarra-Regional-Park-Buntzen-Lake-Starting-April-1.pdf"
+      }
+    }
+  ],
+  "order": 120
+}

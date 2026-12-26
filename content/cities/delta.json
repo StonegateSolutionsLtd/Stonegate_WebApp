@@ -1,0 +1,104 @@
+{
+  "name": "Delta",
+  "title": "Delta Movers - North Delta, Ladner & Tsawwassen",
+  "description": "Delta movers for North Delta, Ladner and Tsawwassen homes and townhouses. North Delta is about 12 minutes from our truck (travel fee about $45); Ladner and Tsawwassen about $100.",
+  "keywords": [
+    "Delta BC movers",
+    "Ladner movers",
+    "Tsawwassen movers",
+    "North Delta movers",
+    "moving company Delta"
+  ],
+  "lead": "House, townhouse and apartment moves in North Delta, Ladner and Tsawwassen.",
+  "movingHeading": "Three Delta Communities, Three Different Drives",
+  "moving": "Delta is really three towns. North Delta sits right beside Surrey, about 12 minutes from our truck. Ladner and Tsawwassen are across the farmland to the south, closer to half an hour, and moves from there to Richmond or Vancouver go through the George Massey Tunnel. Delta housing is mostly detached homes and townhouses, which our [residential moving](/residential-moving) page covers; our guide to [how long a house move takes](/guides/how-long-does-it-take-to-move-a-house) helps you plan the day.",
+  "services": [
+    {
+      "service": "content/services/residential.json"
+    },
+    {
+      "service": "content/services/packing.json"
+    },
+    {
+      "service": "content/services/apartment.json"
+    }
+  ],
+  "localTip": {
+    "title": "Ladner or Tsawwassen to Richmond?",
+    "text": "Book a move that heads north through the tunnel in the morning, when it has three northbound lanes."
+  },
+  "neighbourhoods": [
+    "North Delta",
+    "Ladner",
+    "Tsawwassen",
+    "Sunshine Hills",
+    "Annieville",
+    "Beach Grove",
+    "Boundary Beach"
+  ],
+  "faqs": [
+    {
+      "q": "Do you serve Ladner and Tsawwassen?",
+      "a": "Yes - all three Delta communities: North Delta, Ladner and Tsawwassen."
+    },
+    {
+      "q": "Is a North Delta move cheaper than Tsawwassen?",
+      "a": "The hourly rate is the same; the travel fee differs. North Delta is about $45, Ladner and Tsawwassen about $100 to $105."
+    }
+  ],
+  "nearby": [
+    {
+      "city": "content/cities/richmond.json"
+    },
+    {
+      "city": "content/cities/surrey.json"
+    },
+    {
+      "city": "content/cities/white-rock.json"
+    }
+  ],
+  "photo": {
+    "src": "/locations/delta.jpg",
+    "alt": "Pumpkin field and farm buildings in Ladner, Delta",
+    "credit": {
+      "author": "Judy Gallagher / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "href": "https://commons.wikimedia.org/wiki/File:Pumpkin_Field,_Ladner,_British_Columbia.jpg"
+    }
+  },
+  "trips": [
+    {
+      "area": "North Delta",
+      "out": 12,
+      "back": 14,
+      "km": 6
+    },
+    {
+      "area": "Ladner",
+      "out": 27,
+      "back": 33,
+      "km": 25
+    },
+    {
+      "area": "Tsawwassen",
+      "out": 28,
+      "back": 35,
+      "km": 30
+    }
+  ],
+  "access": [
+    {
+      "title": "Massey Tunnel counterflow",
+      "text": "On weekdays the tunnel has three northbound lanes from about 5:45 to 9:30 am and three southbound lanes from about 3 to 6:30 pm (September to June). Moving from Ladner or Tsawwassen to Richmond or Vancouver? A morning start goes with the flow.",
+      "source": {
+        "label": "Province of BC: George Massey Tunnel counterflow",
+        "href": "https://www2.gov.bc.ca/gov/content/transportation/driving-and-cycling/traveller-information/routes-and-driving-conditions/counterflow"
+      }
+    },
+    {
+      "title": "North Delta is next door",
+      "text": "North Delta is about 12 minutes from our truck, so its travel fee is one of the lowest we charge."
+    }
+  ],
+  "order": 90
+}

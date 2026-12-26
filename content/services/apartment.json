@@ -1,0 +1,158 @@
+{
+  "name": "Apartment & condo moving",
+  "metaTitle": "Apartment & Condo Movers in Vancouver | Stonegate",
+  "metaDescription": "Apartment and condo moving company in Vancouver, Burnaby, Surrey and Coquitlam: elevator bookings, loading bays and walk-ups handled. From $130/hr + GST.",
+  "heading": {
+    "line1": "Apartment & Condo",
+    "line2": "Vancouver"
+  },
+  "divider": "Movers in",
+  "dividerInH1": true,
+  "heroPhoto": {
+    "src": "/apartment/apartment-truck-street.png",
+    "alt": "A Stonegate mover walking a dolly along the sidewalk beside the Stonegate truck",
+    "pos": "60% center"
+  },
+  "heroPhotoDesktop": {
+    "src": "/apartment/apartment-truck-street-desktop.png",
+    "alt": "A Stonegate mover walking a dolly along a sunny sidewalk beside the Stonegate truck",
+    "pos": "center 40%",
+    "bright": true
+  },
+  "intro": "Apartment movers and condo movers for Vancouver, Burnaby, Surrey, Coquitlam and all of Metro Vancouver. From studios to three-bedroom suites, we move you in and out of any building, on time for your elevator booking.",
+  "cardText": "Studios to three-bedroom suites, moved around elevator bookings and building rules.",
+  "cardPhoto": {
+    "src": "/burnaby/burnaby-move-truck-loaded.jpg",
+    "alt": "The Stonegate truck loaded with bins, boxes and a wrapped mattress",
+    "pos": "center 55%"
+  },
+  "includedHeading": "Apartment & Condo Moving Services",
+  "included": [
+    {
+      "title": "Elevator bookings",
+      "text": "Book the elevator and loading bay for the arrival window we give you, and the crew works inside your booking."
+    },
+    {
+      "title": "Walk-ups and tight stairs",
+      "text": "No elevator? Fourth-floor walk-ups and narrow stairwells are handled with straps, dollies and the right crew size."
+    },
+    {
+      "title": "Furniture that fits",
+      "text": "Beds, tables and sectionals are taken apart to get through doors and hallways, then put back together in the new suite."
+    }
+  ],
+  "steps": [
+    {
+      "verb": "Wrap",
+      "text": "Every piece goes into blankets before it leaves the suite.",
+      "photo": {
+        "src": "/moving/protect-wrapped-furniture.png",
+        "alt": "A Stonegate mover wrapping furniture in a moving blanket inside the home",
+        "pos": "center 55%"
+      }
+    },
+    {
+      "verb": "Carry",
+      "text": "Down the elevator or the stairs on dollies, without scuffing the halls.",
+      "photo": {
+        "src": "/crew-walking-truck.jpg",
+        "alt": "A Stonegate mover walking a dolly beside the truck",
+        "pos": "center 55%"
+      }
+    },
+    {
+      "verb": "Load",
+      "text": "Up the ramp and strapped in, packed tight so nothing shifts.",
+      "photo": {
+        "src": "/burnaby/burnaby-move-truck-loading-bright.png",
+        "alt": "A Stonegate mover carrying wrapped furniture up the ramp into the truck",
+        "pos": "center 45%"
+      }
+    },
+    {
+      "verb": "Set up",
+      "text": "Carried into the new suite and put back together where you want it.",
+      "photo": {
+        "src": "/moving/rebuild-wrapped-sofas.png",
+        "alt": "Blanket-wrapped sofas placed in the living room of the new home, ready to unwrap",
+        "pos": "center 65%"
+      }
+    }
+  ],
+  "priceNote": "3-hour minimum. A one-time flat travel fee, explained before you book. Prices plus GST.",
+  "faqHeading": "Apartment and Condo Moving Questions",
+  "faqs": [
+    {
+      "q": "How is the price worked out?",
+      "a": "By the hour: $130 for 2 movers and a truck, or $170 for 3 movers with the 16' truck, plus GST. There is a 3-hour minimum and a one-time flat travel fee we explain before you book."
+    },
+    {
+      "q": "My building needs an elevator booking. Who arranges it?",
+      "a": "You book the elevator and loading bay with your building for the arrival window we give you. We work inside the building's rules from there."
+    },
+    {
+      "q": "How long does a one-bedroom move take?",
+      "a": "On average 3 to 6 hours with 2 movers. Floors, elevator waits and how far the truck parks from the door all change it."
+    },
+    {
+      "q": "Do you move walk-up apartments?",
+      "a": "Yes. Tell us the floor and the stairs at both addresses so we bring the right crew size for them."
+    },
+    {
+      "q": "Do 2 or 3 movers make more sense for me?",
+      "a": "Two movers suit studios, one- and two-bedroom apartments. For anything bigger, we recommend 3 movers with our 26 ft truck."
+    },
+    {
+      "q": "Do you move apartments in Surrey, Burnaby and Coquitlam?",
+      "a": "Yes. Our apartment movers work across Metro Vancouver, including the towers around Metrotown and Brentwood in Burnaby, Surrey City Centre and Coquitlam Centre. The hourly rate is the same in every city; only the one-time travel fee depends on the distance."
+    },
+    {
+      "q": "What comes with the crew?",
+      "a": "The truck, moving blankets, straps, dollies and a ramp. Furniture is wrapped before it leaves the room, and anything that needs taking apart is put back together at the other end."
+    }
+  ],
+  "listPhoto": {
+    "src": "/burnaby/burnaby-move-crew-loading.jpg",
+    "alt": "A Stonegate mover loading boxes into the truck",
+    "pos": "center 45%"
+  },
+  "related": {
+    "heading": "Moving in or out of a condo?",
+    "text": "Book your elevator and loading bay for the arrival window we give you, and tell us the floor, the building's move hours and how far the truck parks from the door. In Downtown and Yaletown towers in [Vancouver](/locations/vancouver), and the high-rises around Metrotown and Brentwood in [Burnaby](/burnaby-movers), that booked window is the whole schedule, so we size the crew to finish inside it. Short on time to pack? See [packing services](/packing-services), and compare a 2- and 3-mover crew on the [moving rates](/pricing/moving) page. Moving into a house? See [residential moving](/residential-moving). Before moving day, read our [Vancouver condo moving checklist](/guides/vancouver-condo-moving-checklist) for elevator bookings, strata fees and truck parking."
+  },
+  "relatedServices": [
+    {
+      "service": "content/services/packing.json"
+    },
+    {
+      "service": "content/services/residential.json"
+    },
+    {
+      "service": "content/services/local.json"
+    },
+    {
+      "service": "content/services/specialty.json"
+    }
+  ],
+  "cities": [
+    {
+      "city": "content/cities/vancouver.json"
+    },
+    {
+      "city": "content/cities/burnaby.json"
+    },
+    {
+      "city": "content/cities/surrey.json"
+    },
+    {
+      "city": "content/cities/coquitlam.json"
+    },
+    {
+      "city": "content/cities/richmond.json"
+    },
+    {
+      "city": "content/cities/new-westminster.json"
+    }
+  ],
+  "order": 60
+}

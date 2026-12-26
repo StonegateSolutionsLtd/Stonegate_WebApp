@@ -1,0 +1,52 @@
+{
+  "name": "Burnaby",
+  "movingHref": "/burnaby-movers",
+  "title": "Burnaby Movers",
+  "description": "Movers in Burnaby, BC.",
+  "keywords": [
+    "Burnaby movers"
+  ],
+  "lead": "",
+  "moving": "",
+  "services": [
+    {
+      "service": "content/services/apartment.json"
+    },
+    {
+      "service": "content/services/residential.json"
+    },
+    {
+      "service": "content/services/packing.json"
+    }
+  ],
+  "localTip": {
+    "title": "",
+    "text": ""
+  },
+  "neighbourhoods": [
+    "Metrotown",
+    "Brentwood",
+    "Burnaby Heights",
+    "Edmonds",
+    "Lougheed",
+    "Deer Lake",
+    "Capitol Hill",
+    "Burnaby Mountain"
+  ],
+  "faqs": [],
+  "nearby": [
+    {
+      "city": "content/cities/vancouver.json"
+    },
+    {
+      "city": "content/cities/new-westminster.json"
+    },
+    {
+      "city": "content/cities/coquitlam.json"
+    },
+    {
+      "city": "content/cities/richmond.json"
+    }
+  ],
+  "order": 30
+}

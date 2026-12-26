@@ -1,0 +1,91 @@
+{
+  "name": "Maple Ridge",
+  "title": "Maple Ridge Movers - Town Centre, Albion, Silver Valley & Whonnock",
+  "description": "Maple Ridge movers for apartments, townhouses, homes and rural lots in Town Centre, Albion, Silver Valley and Whonnock. About 30 minutes from our truck; travel fee about $110.",
+  "keywords": [
+    "Maple Ridge movers",
+    "movers Maple Ridge BC",
+    "Albion movers",
+    "Silver Valley movers",
+    "acreage movers Maple Ridge"
+  ],
+  "lead": "Apartment, townhouse, house and rural moves across Maple Ridge.",
+  "movingHeading": "Maple Ridge Is One of Our Regular Runs",
+  "moving": "Maple Ridge is about half an hour from our truck. Moves here run from Town Centre apartments and Albion townhouses to Silver Valley homes and rural lots out toward Whonnock and Websters Corners, where garages, sheds and patio sets are part of the load. Houses follow our [residential moving](/residential-moving) process, [what size moving truck you need](/guides/what-size-moving-truck-do-i-need) helps you size the job, and [long-distance moving](/long-distance-moving) covers moves on to Mission, Abbotsford and beyond.",
+  "services": [
+    {
+      "service": "content/services/residential.json"
+    },
+    {
+      "service": "content/services/packing.json"
+    },
+    {
+      "service": "content/services/long-distance.json"
+    }
+  ],
+  "localTip": {
+    "title": "Garage and patio too?",
+    "text": "Let us know about garage shelving, patio sets and other outdoor items when you book so we bring enough truck space."
+  },
+  "neighbourhoods": [
+    "Town Centre",
+    "Albion",
+    "Cottonwood",
+    "Silver Valley",
+    "Hammond",
+    "Haney",
+    "Websters Corners",
+    "Whonnock",
+    "Thornhill"
+  ],
+  "faqs": [
+    {
+      "q": "Do you come out to Maple Ridge?",
+      "a": "Yes, regularly: 3 of our own moves since August 2026 started in Maple Ridge."
+    },
+    {
+      "q": "Are there bridge tolls on a Maple Ridge move?",
+      "a": "No. The Golden Ears and Port Mann bridges have been toll-free since September 2017, so nothing is added to your bill for crossing them."
+    }
+  ],
+  "nearby": [
+    {
+      "city": "content/cities/pitt-meadows.json"
+    },
+    {
+      "city": "content/cities/port-coquitlam.json"
+    },
+    {
+      "city": "content/cities/langley.json"
+    }
+  ],
+  "photo": {
+    "src": "/locations/maple-ridge.jpg",
+    "alt": "Alouette Lake and the mountains above Maple Ridge",
+    "credit": {
+      "author": "tamara semina / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "href": "https://commons.wikimedia.org/wiki/File:Alouette_Lake,_Maple_Ridge,_British_Columbia,_Canada._-_panoramio.jpg"
+    }
+  },
+  "trips": [
+    {
+      "area": "Town Centre & Haney",
+      "out": 32,
+      "back": 34,
+      "km": 28
+    }
+  ],
+  "access": [
+    {
+      "title": "Rural lots and long driveways",
+      "text": "Out toward Whonnock and Websters Corners, homes often sit back from the road on gravel. Send a photo of the driveway when you book so we know where the truck can stop."
+    },
+    {
+      "title": "No tolls to pay",
+      "text": "Both the Golden Ears and Port Mann bridges have been toll-free since September 2017."
+    }
+  ],
+  "ourMoves": "3 of our own moves since August 2026 started in Maple Ridge, including a 1-bedroom move within Maple Ridge in November 2026 with a 2-mover crew.",
+  "order": 130
+}

@@ -1,0 +1,102 @@
+{
+  "name": "Langley",
+  "title": "Langley Movers - Willoughby, Walnut Grove, Murrayville & Aldergrove",
+  "description": "Movers for the City of Langley and Langley Township: Willoughby townhouses, Walnut Grove and Murrayville homes, and acreages out to Aldergrove. From $130/hr + GST, travel fee about $80 to $140.",
+  "keywords": [
+    "Langley movers",
+    "Langley Township movers",
+    "Willoughby movers",
+    "Walnut Grove movers",
+    "Aldergrove movers",
+    "acreage movers Langley"
+  ],
+  "lead": "House, townhouse and acreage moves across the City of Langley and Langley Township.",
+  "movingHeading": "Langley City or Langley Township?",
+  "moving": "Langley is two municipalities: the small City of Langley in the middle, and Langley Township around it, from Walnut Grove and Willoughby to Fort Langley, Brookswood and Aldergrove. That matters for the drive: Walnut Grove is about 25 minutes from our truck, Aldergrove over 40. Willoughby moves are often townhouses with tight visitor parking, while Township acreages can add a shop, a barn or a long gravel driveway. Size the job with [what size moving truck you need](/guides/what-size-moving-truck-do-i-need), and see [long-distance moving](/long-distance-moving) if you are heading further up the Fraser Valley.",
+  "services": [
+    {
+      "service": "content/services/residential.json"
+    },
+    {
+      "service": "content/services/packing.json"
+    },
+    {
+      "service": "content/services/long-distance.json"
+    }
+  ],
+  "localTip": {
+    "title": "Bigger home?",
+    "text": "Our 3-mover crew with the 16' truck is usually the fastest option for full Langley houses. Tell us the home size when you book."
+  },
+  "neighbourhoods": [
+    "Langley City",
+    "Willoughby",
+    "Walnut Grove",
+    "Murrayville",
+    "Brookswood",
+    "Fort Langley",
+    "Aldergrove",
+    "Willowbrook"
+  ],
+  "faqs": [
+    {
+      "q": "Do you serve both Langley City and the Township?",
+      "a": "Yes, including Fort Langley and Aldergrove. They are separate municipalities, so any street permit comes from whichever one you live in."
+    },
+    {
+      "q": "Can you move an acreage with outbuildings?",
+      "a": "Yes. List the shop, garage or barn contents when you book, and send a photo of the driveway if it is gravel or steep, so we bring the right crew and truck space."
+    }
+  ],
+  "nearby": [
+    {
+      "city": "content/cities/surrey.json"
+    },
+    {
+      "city": "content/cities/maple-ridge.json"
+    },
+    {
+      "city": "content/cities/white-rock.json"
+    }
+  ],
+  "photo": {
+    "src": "/locations/langley.jpg",
+    "alt": "The 1932 Fort Langley Community Hall in Langley Township",
+    "credit": {
+      "author": "Sunray / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "href": "https://commons.wikimedia.org/wiki/File:Fort_Langley_Community_Hall.jpg"
+    }
+  },
+  "trips": [
+    {
+      "area": "Walnut Grove",
+      "out": 24,
+      "back": 24,
+      "km": 23
+    },
+    {
+      "area": "Langley City",
+      "out": 33,
+      "back": 36,
+      "km": 27
+    },
+    {
+      "area": "Aldergrove",
+      "out": 41,
+      "back": 44,
+      "km": 41
+    }
+  ],
+  "access": [
+    {
+      "title": "Gravel or soft driveway?",
+      "text": "A loaded truck on a soft or steep gravel driveway is a risk to your lawn and our schedule. Send a photo when you book and we will decide together where the truck stops."
+    },
+    {
+      "title": "Further out costs more travel",
+      "text": "The travel fee follows the drive: about $80 for Walnut Grove, $115 for Langley City and $140 for Aldergrove."
+    }
+  ],
+  "order": 100
+}

@@ -1,0 +1,91 @@
+{
+  "name": "Port Coquitlam",
+  "title": "Port Coquitlam Movers - Citadel Heights, Mary Hill & Downtown PoCo",
+  "description": "Port Coquitlam movers for homes, townhouses and condos in Citadel Heights, Mary Hill, Oxford Heights and downtown PoCo. About 25 minutes from our truck; travel fee about $90.",
+  "keywords": [
+    "Port Coquitlam movers",
+    "PoCo movers",
+    "Citadel Heights movers",
+    "townhouse movers Port Coquitlam"
+  ],
+  "lead": "Apartment, townhouse and house moves across Port Coquitlam.",
+  "movingHeading": "Moving Across PoCo, Over the Tracks",
+  "moving": "Port Coquitlam is cut in two by the Coquitlam River and one of the region's biggest rail yards, so a move across town often goes over the Coast Meridian overpass or around through downtown. North of the yard, Citadel Heights and Oxford Heights are hillside family homes; downtown and Mary Hill mix condos and townhouses. Houses follow our [residential moving](/residential-moving) process, apartments our [apartment and condo moving](/apartment-moving) one, and our [2 vs 3 movers guide](/guides/2-vs-3-movers) helps you pick the crew.",
+  "services": [
+    {
+      "service": "content/services/residential.json"
+    },
+    {
+      "service": "content/services/apartment.json"
+    },
+    {
+      "service": "content/services/packing.json"
+    }
+  ],
+  "localTip": {
+    "title": "Moving within the Tri-Cities?",
+    "text": "Moves between PoCo, Coquitlam and Port Moody are short drives, so more of your time goes into the move itself."
+  },
+  "neighbourhoods": [
+    "Downtown PoCo",
+    "Citadel Heights",
+    "Mary Hill",
+    "Oxford Heights",
+    "Birchland Manor",
+    "Riverwood",
+    "Lincoln Park"
+  ],
+  "faqs": [
+    {
+      "q": "Do you serve all of the Tri-Cities?",
+      "a": "Yes - Port Coquitlam, Coquitlam, Port Moody, Anmore and Belcarra."
+    },
+    {
+      "q": "What is the travel fee for a Port Coquitlam move?",
+      "a": "About $90 for a move within PoCo, based on the truck's roughly 25-minute drive each way. We confirm it from your addresses before you book."
+    }
+  ],
+  "nearby": [
+    {
+      "city": "content/cities/coquitlam.json"
+    },
+    {
+      "city": "content/cities/port-moody.json"
+    },
+    {
+      "city": "content/cities/pitt-meadows.json"
+    }
+  ],
+  "photo": {
+    "src": "/locations/port-coquitlam.jpg",
+    "alt": "Rail cars in the Canadian Pacific rail yard in Port Coquitlam",
+    "credit": {
+      "author": "Roy Luck / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "href": "https://commons.wikimedia.org/wiki/File:Canadian_Pacific_Railway_yard,_Port_Coquitlam_BC_-_5946480792.jpg"
+    }
+  },
+  "trips": [
+    {
+      "area": "Downtown PoCo",
+      "out": 25,
+      "back": 30,
+      "km": 17
+    }
+  ],
+  "access": [
+    {
+      "title": "Blocking part of the street?",
+      "text": "Port Coquitlam regulates any use of a street beyond normal parking under its Highway Use Bylaw. If the truck has to stand in a lane or across a sidewalk, ask the City about a highway use permit first.",
+      "source": {
+        "label": "City of Port Coquitlam: Highway Use Bylaw No. 4033",
+        "href": "https://www.portcoquitlam.ca/sites/default/files/2024-10/4033%20-%20Highway%20Use%20Bylaw.pdf"
+      }
+    },
+    {
+      "title": "Townhouse visitor parking",
+      "text": "Many PoCo townhouse complexes only allow trucks in visitor stalls or at the entrance. Check your strata rules and tell us how far the truck will be from your door."
+    }
+  ],
+  "order": 110
+}

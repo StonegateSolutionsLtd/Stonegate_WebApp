@@ -1,0 +1,105 @@
+{
+  "name": "Coquitlam",
+  "title": "Coquitlam Movers - Burquitlam, Westwood Plateau & Burke Mountain",
+  "description": "Coquitlam movers for Burquitlam and Coquitlam Centre condos and hillside homes on Westwood Plateau and Burke Mountain. From $130/hr + GST, travel fee about $90 to $120.",
+  "keywords": [
+    "Coquitlam movers",
+    "movers Coquitlam BC",
+    "Burke Mountain movers",
+    "Westwood Plateau movers",
+    "Burquitlam condo movers"
+  ],
+  "lead": "Condo moves along the Millennium Line and house moves up the hills of Westwood Plateau and Burke Mountain.",
+  "movingHeading": "Coquitlam: Condo Towers Below, Hillside Homes Above",
+  "moving": "Coquitlam has two kinds of moves. Down by Lougheed, Burquitlam and Coquitlam Centre it is condo towers along the Millennium Line, with elevator bookings. Up the hill, Westwood Plateau and Burke Mountain mean multi-level homes, steep driveways and stairs at both ends. Most of those houses are bigger than a 2-bedroom, which means our 3-mover crew; the [2 vs 3 movers guide](/guides/2-vs-3-movers) explains why it usually costs less overall. Houses follow our [residential moving](/residential-moving) process, towers our [apartment and condo moving](/apartment-moving) one.",
+  "services": [
+    {
+      "service": "content/services/residential.json"
+    },
+    {
+      "service": "content/services/apartment.json"
+    },
+    {
+      "service": "content/services/packing.json"
+    }
+  ],
+  "localTip": {
+    "title": "Steep driveway or lots of stairs?",
+    "text": "Let us know when you book - we bring the right crew size so heavy pieces come out safely and the move stays on schedule."
+  },
+  "neighbourhoods": [
+    "Burquitlam",
+    "Coquitlam Centre",
+    "Westwood Plateau",
+    "Burke Mountain",
+    "Maillardville",
+    "Austin Heights",
+    "Ranch Park",
+    "Eagle Ridge",
+    "Harbour Chines",
+    "River Springs"
+  ],
+  "faqs": [
+    {
+      "q": "Do you move homes on Burke Mountain and Westwood Plateau?",
+      "a": "Yes. Tell us about stairs and the driveway when you book; for homes bigger than a 2-bedroom we send 3 movers with the 16' truck."
+    },
+    {
+      "q": "Can you move us on a Sunday in Coquitlam?",
+      "a": "Yes. Coquitlam closes Pipeline Road, David Avenue and Pinetree Way to truck travel on Sundays and holidays, so we confirm the route to your address ahead of time."
+    }
+  ],
+  "nearby": [
+    {
+      "city": "content/cities/port-coquitlam.json"
+    },
+    {
+      "city": "content/cities/port-moody.json"
+    },
+    {
+      "city": "content/cities/burnaby.json"
+    },
+    {
+      "city": "content/cities/new-westminster.json"
+    }
+  ],
+  "photo": {
+    "src": "/locations/coquitlam.jpg",
+    "alt": "Coquitlam condo towers rising behind a residential street of houses",
+    "credit": {
+      "author": "Alex of Canada / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "href": "https://commons.wikimedia.org/wiki/File:Coquitlam_May_2_2018.jpeg"
+    }
+  },
+  "trips": [
+    {
+      "area": "Coquitlam Centre & Burquitlam",
+      "out": 25,
+      "back": 30,
+      "km": 17
+    },
+    {
+      "area": "Burke Mountain",
+      "out": 33,
+      "back": 39,
+      "km": 22
+    }
+  ],
+  "access": [
+    {
+      "title": "Sunday truck routes",
+      "text": "Coquitlam closes Pipeline Road, David Avenue and Pinetree Way to truck travel on Sundays and statutory holidays. For a Sunday move on Westwood Plateau or Burke Mountain, send your address early so we can plan the route.",
+      "source": {
+        "label": "City of Coquitlam: Exemption permits and truck routes",
+        "href": "https://coquitlam.ca/614/Exemption-Permits"
+      }
+    },
+    {
+      "title": "Up the hill costs a little more",
+      "text": "Coquitlam Centre is about 25 minutes from our truck; Burke Mountain is closer to 35 each way, so its travel fee is about $30 higher."
+    }
+  ],
+  "ourMoves": "At least 2 of our own moves since August 2026 started in Coquitlam.",
+  "order": 50
+}

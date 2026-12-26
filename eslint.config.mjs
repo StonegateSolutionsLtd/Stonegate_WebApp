@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // TinaCMS output: generated client and the built editor
+    "tina/__generated__/**",
+    "public/cms/**",
   ]),
 ]);
 

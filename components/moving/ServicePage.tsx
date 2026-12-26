@@ -9,7 +9,7 @@ import StickyCallBar from '@/components/landing/StickyCallBar'
 import { JsonLd } from '@/components/seo/SeoBlocks'
 import { PhoneLink, PhoneNumber } from '@/components/PhoneNumber'
 import { SITE_URL, MOVE_BOOK_HREF, providerLd, faqLd } from '@/lib/seo/site'
-import { CITY_BY_SLUG, cityHref } from '@/lib/seo/cities'
+import { getCity, cityHref } from '@/lib/seo/cities'
 import { movingServiceCards, type MovingService } from '@/lib/moving-services'
 import LinkedText from './LinkedText'
 import { MovingHero, MovingPriceBlock, MovingReviews, MovingFaq, MovingClose, CityPills, GREEN, INK, MUTED, CREAM, BAND, LINE, eyebrow, sectionWrap } from './MovingSections'
@@ -17,7 +17,7 @@ import { CARD, LAVENDER, ORANGE, h2Size, h2Small, btnPrimary, btnOutline, Intro 
 
 export default function ServicePage({ service }: { service: MovingService }) {
   const otherCards = movingServiceCards(service.slug, service.relatedServices)
-  const cities = service.cities.map(s => CITY_BY_SLUG.get(s)!).filter(Boolean)
+  const cities = service.cities.map(s => getCity(s)!).filter(Boolean)
 
   return (
     <div className="flex flex-col min-h-screen" style={{ backgroundColor: CREAM }}>

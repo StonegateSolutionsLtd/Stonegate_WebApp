@@ -1,0 +1,130 @@
+{
+  "name": "Vancouver",
+  "title": "Downtown & City of Vancouver Movers",
+  "description": "Movers for the City of Vancouver: Downtown and Yaletown towers, West End walk-ups, Kitsilano and East Van houses. Elevator, loading bay and street permit planned. From $130/hr + GST.",
+  "keywords": [
+    "Downtown Vancouver movers",
+    "condo movers Vancouver",
+    "Yaletown movers",
+    "West End movers",
+    "Kitsilano movers",
+    "East Vancouver movers"
+  ],
+  "lead": "Apartment, condo and house moves across the City of Vancouver - from Downtown towers to East Van character homes. We wrap, load, move and set up.",
+  "movingHeading": "In Vancouver, the Building Sets the Schedule",
+  "moving": "Towers in Downtown, Yaletown and the West End book elevators and loading bays in fixed windows, so we plan the crew around your slot rather than the other way round. Kitsilano and East Van character houses bring a different puzzle: narrow front stairs, basement suites and street-only parking. Condo moves follow our [apartment and condo moving](/apartment-moving) process, and the [Vancouver condo moving checklist](/guides/vancouver-condo-moving-checklist) covers what to book with your strata first. Moving a whole house? See [how long a house move takes](/guides/how-long-does-it-take-to-move-a-house).",
+  "services": [
+    {
+      "service": "content/services/apartment.json"
+    },
+    {
+      "service": "content/services/residential.json"
+    },
+    {
+      "service": "content/services/office.json"
+    },
+    {
+      "service": "content/services/packing.json"
+    }
+  ],
+  "localTip": {
+    "title": "Moving in or out of a Vancouver high-rise?",
+    "text": "Most Downtown and Yaletown buildings need a move-in or move-out elevator booking and a loading bay reservation. Book both for your moving window and we will handle everything else."
+  },
+  "neighbourhoods": [
+    "Downtown",
+    "Yaletown",
+    "West End",
+    "Coal Harbour",
+    "Kitsilano",
+    "Mount Pleasant",
+    "Fairview",
+    "Kerrisdale",
+    "Dunbar",
+    "Point Grey",
+    "Commercial Drive",
+    "Hastings-Sunrise",
+    "Marpole",
+    "Oakridge",
+    "Killarney",
+    "Renfrew",
+    "South Granville",
+    "UBC"
+  ],
+  "faqs": [
+    {
+      "q": "Do you move people in and out of Downtown Vancouver condos?",
+      "a": "Yes. We work around your building's elevator booking and loading bay rules, and plan the crew to fit your booked window."
+    },
+    {
+      "q": "What if my building has no loading bay?",
+      "a": "Then the truck parks on the street. The City of Vancouver can reserve curb space or meters for your moving day with a temporary street occupancy permit; apply 7 to 10 business days ahead."
+    }
+  ],
+  "nearby": [
+    {
+      "city": "content/cities/burnaby.json"
+    },
+    {
+      "city": "content/cities/north-vancouver.json"
+    },
+    {
+      "city": "content/cities/richmond.json"
+    },
+    {
+      "city": "content/cities/new-westminster.json"
+    }
+  ],
+  "photo": {
+    "src": "/guides/vancouver-west-end-condo-towers.jpg",
+    "alt": "Apartment and condo towers in Vancouver's West End seen from the Burrard Street Bridge",
+    "pos": "center 40%",
+    "credit": {
+      "author": "Robert Ashworth / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "href": "https://commons.wikimedia.org/wiki/File:Dense_west_end_apartments_from_Burrard_Street_Bridge_(7735482928).jpg"
+    }
+  },
+  "trips": [
+    {
+      "area": "Downtown, Yaletown & West End",
+      "out": 49,
+      "back": 59,
+      "km": 28
+    },
+    {
+      "area": "Mount Pleasant & Fairview",
+      "out": 45,
+      "back": 55,
+      "km": 26
+    }
+  ],
+  "access": [
+    {
+      "title": "No loading bay? Reserve the curb",
+      "text": "The City of Vancouver can hold metered spaces or a stretch of curb for the truck with a temporary street occupancy permit. Apply 7 to 10 business days before the move.",
+      "source": {
+        "label": "City of Vancouver: reserve parking spaces and meters",
+        "href": "https://vancouver.ca/streets-transportation/reserve-metered-spaces.aspx"
+      }
+    },
+    {
+      "title": "Ask about the move-in fee",
+      "text": "In BC a strata can only charge a move-in or move-out fee that is set in its bylaws or ratified rules, and it has to be reasonable. Ask your building manager for the amount and any refundable deposit before moving day.",
+      "source": {
+        "label": "BC Laws: Strata Property Regulation, s. 6.9",
+        "href": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/43_2000"
+      }
+    },
+    {
+      "title": "Start early, pay less travel",
+      "text": "In typical weekday traffic the truck's afternoon drive back is about 10 minutes longer than the morning drive in. An early start keeps both legs, and your travel fee, shorter."
+    }
+  ],
+  "ourMoves": "At least 2 of our own moves since August 2026 started in the City of Vancouver, and in October 2026 we moved a 2-bedroom home from New Westminster into Vancouver.",
+  "order": 10,
+  "heading": {
+    "line1": "City of Vancouver",
+    "line2": "Movers"
+  }
+}

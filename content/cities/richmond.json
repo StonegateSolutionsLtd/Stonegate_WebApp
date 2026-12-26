@@ -1,0 +1,104 @@
+{
+  "name": "Richmond",
+  "title": "Richmond Movers - City Centre Condos, Steveston & Townhouses",
+  "description": "Richmond, BC movers for City Centre condos along No. 3 Road, townhouse complexes and family homes in Steveston and Terra Nova. From $130/hr + GST, travel fee about $125.",
+  "keywords": [
+    "Richmond BC movers",
+    "movers Richmond",
+    "Steveston movers",
+    "condo movers Richmond",
+    "townhouse movers Richmond"
+  ],
+  "lead": "Condo, townhouse and house moves across Richmond, from the towers along No. 3 Road to Steveston and Terra Nova.",
+  "movingHeading": "Richmond: Towers, Townhouses and a Bridge Either Way",
+  "moving": "Richmond sits on islands in the Fraser, so every move here starts or ends with a bridge or the tunnel. City Centre moves are mostly towers along No. 3 Road and the Canada Line, with booked elevators; the rest of the city is townhouse complexes and houses on long, flat streets. Condo moves follow our [apartment and condo moving](/apartment-moving) process. Not sure how much truck a townhouse needs? Read [what size moving truck you need](/guides/what-size-moving-truck-do-i-need), and add [packing services](/packing-services) if you want it boxed for you.",
+  "services": [
+    {
+      "service": "content/services/apartment.json"
+    },
+    {
+      "service": "content/services/residential.json"
+    },
+    {
+      "service": "content/services/packing.json"
+    }
+  ],
+  "localTip": {
+    "title": "Moving from a townhouse complex?",
+    "text": "Many Richmond complexes limit where trucks can park. Tell us your unit's location and any strata rules so we can plan the shortest carry."
+  },
+  "neighbourhoods": [
+    "City Centre",
+    "Brighouse",
+    "Steveston",
+    "Terra Nova",
+    "Thompson",
+    "Seafair",
+    "Broadmoor",
+    "Ironwood",
+    "Hamilton",
+    "East Richmond",
+    "Blundell",
+    "Shellmont"
+  ],
+  "faqs": [
+    {
+      "q": "Do you move condos in Richmond City Centre?",
+      "a": "Yes. We work within each building's elevator booking and loading rules along No. 3 Road and across Richmond."
+    },
+    {
+      "q": "Can you move us between Richmond and Ladner or Tsawwassen?",
+      "a": "Yes. We time the trip through the George Massey Tunnel around its weekday counterflow, so the loaded truck is not stuck in the one-lane direction."
+    }
+  ],
+  "nearby": [
+    {
+      "city": "content/cities/vancouver.json"
+    },
+    {
+      "city": "content/cities/delta.json"
+    },
+    {
+      "city": "content/cities/burnaby.json"
+    },
+    {
+      "city": "content/cities/new-westminster.json"
+    }
+  ],
+  "photo": {
+    "src": "/locations/richmond.jpg",
+    "alt": "Fishing boats at the wharf in Steveston Village, Richmond",
+    "credit": {
+      "author": "William Chen / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "href": "https://commons.wikimedia.org/wiki/File:Fishing_Vessel_Lady_Valerie_at_Steveston_Village%27s_Fishing_Wharf_in_Richmond,_British_Columbia,_Canada,_during_stormy_weather.jpg"
+    }
+  },
+  "trips": [
+    {
+      "area": "City Centre & Brighouse",
+      "out": 38,
+      "back": 37,
+      "km": 30
+    }
+  ],
+  "access": [
+    {
+      "title": "Using a moving bin or storage container?",
+      "text": "Richmond needs a permit (form TO-7) before a moving or storage bin is placed on a city road or boulevard. Your driveway does not need one.",
+      "source": {
+        "label": "City of Richmond: Street use for special purposes",
+        "href": "https://richmond.ca/services/transportation/special.htm"
+      }
+    },
+    {
+      "title": "Going through the Massey Tunnel?",
+      "text": "On weekdays the tunnel runs counterflow: three lanes northbound from about 5:45 to 9:30 am, three lanes southbound from about 3 to 6:30 pm (September to June). Heading south in the morning or north in the afternoon means a single lane.",
+      "source": {
+        "label": "Province of BC: George Massey Tunnel counterflow",
+        "href": "https://www2.gov.bc.ca/gov/content/transportation/driving-and-cycling/traveller-information/routes-and-driving-conditions/counterflow"
+      }
+    }
+  ],
+  "order": 40
+}

@@ -1,0 +1,85 @@
+{
+  "name": "Pitt Meadows",
+  "title": "Pitt Meadows Movers - Central Pitt Meadows, Osprey Village & South Bonson",
+  "description": "Pitt Meadows movers for homes, townhouses and condos in Central Pitt Meadows, Osprey Village and South Bonson. About 30 minutes from our truck; travel fee about $95.",
+  "keywords": [
+    "Pitt Meadows movers",
+    "movers Pitt Meadows BC",
+    "Osprey Village movers",
+    "townhouse movers Pitt Meadows"
+  ],
+  "lead": "House, townhouse and condo moves in Pitt Meadows.",
+  "movingHeading": "Pitt Meadows: Flat Streets, Short Carries",
+  "moving": "Pitt Meadows is mostly farmland and dykes, with homes, townhouses and condos clustered around Harris Road, Osprey Village and South Bonson. Flat streets mean short, easy carries; the planning is about strata rules in the newer complexes. Moving next door to Maple Ridge or over the Pitt River Bridge to the Tri-Cities is the same hourly rate. Houses and townhouses follow [residential moving](/residential-moving), Osprey Village condos [apartment and condo moving](/apartment-moving).",
+  "services": [
+    {
+      "service": "content/services/residential.json"
+    },
+    {
+      "service": "content/services/apartment.json"
+    },
+    {
+      "service": "content/services/packing.json"
+    }
+  ],
+  "localTip": {
+    "title": "Paired with Maple Ridge",
+    "text": "Pitt Meadows and Maple Ridge are next door to each other, so a move between them is mostly carrying, not driving."
+  },
+  "neighbourhoods": [
+    "Central Pitt Meadows",
+    "Mid Meadows",
+    "South Bonson",
+    "North Lougheed",
+    "Osprey Village"
+  ],
+  "faqs": [
+    {
+      "q": "Do you serve Pitt Meadows?",
+      "a": "Yes. Pitt Meadows is about 30 minutes from our truck, with a travel fee of about $95."
+    },
+    {
+      "q": "Are there tolls on the way?",
+      "a": "No. The Golden Ears Bridge, between Pitt Meadows and Langley, has been toll-free since September 2017."
+    }
+  ],
+  "nearby": [
+    {
+      "city": "content/cities/maple-ridge.json"
+    },
+    {
+      "city": "content/cities/port-coquitlam.json"
+    },
+    {
+      "city": "content/cities/coquitlam.json"
+    }
+  ],
+  "photo": {
+    "src": "/locations/pitt-meadows.jpg",
+    "alt": "Pitt Meadows farmland and the mountains seen from the air",
+    "credit": {
+      "author": "Robert Linsdell / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "href": "https://commons.wikimedia.org/wiki/File:Pitt_Meadows_(504711)_(23892312579).jpg"
+    }
+  },
+  "trips": [
+    {
+      "area": "Central Pitt Meadows",
+      "out": 28,
+      "back": 29,
+      "km": 25
+    }
+  ],
+  "access": [
+    {
+      "title": "Newer complexes, stricter rules",
+      "text": "Osprey Village and the newer townhouse complexes set their own move hours and any move-in fee in their bylaws or rules. Ask your strata before you book a time.",
+      "source": {
+        "label": "BC Laws: Strata Property Regulation, s. 6.9",
+        "href": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/43_2000"
+      }
+    }
+  ],
+  "order": 140
+}

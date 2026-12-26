@@ -2,12 +2,12 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { CONTACT_EMAIL } from '@/lib/contact'
 import { PhoneLink } from '@/components/PhoneNumber'
-import { CITIES, cityHref } from '@/lib/seo/cities'
+import { getCities, cityHref } from '@/lib/seo/cities'
 import { WORKSAFEBC_STATEMENT } from '@/lib/seo/site'
 
 const MAIN_CITIES = ['vancouver', 'burnaby', 'surrey', 'coquitlam', 'richmond', 'new-westminster']
 
-const columns: { title: string; links: { label: string; href: string; desktopOnly?: boolean }[] }[] = [
+const footerColumns = (): { title: string; links: { label: string; href: string; desktopOnly?: boolean }[] }[] => [
   {
     title: 'Moving',
     links: [
@@ -26,7 +26,7 @@ const columns: { title: string; links: { label: string; href: string; desktopOnl
     title: 'Service Areas',
     links: [
       // On phones only the main cities show (the rest are hidden there, still linked on larger screens and on /locations)
-      ...CITIES.map(c => ({ label: c.name, href: cityHref(c), desktopOnly: !MAIN_CITIES.includes(c.slug) })),
+      ...getCities().map(c => ({ label: c.name, href: cityHref(c), desktopOnly: !MAIN_CITIES.includes(c.slug) })),
       { label: 'View All Areas', href: '/locations' },
     ],
   },
@@ -58,7 +58,7 @@ export default function Footer() {
               </a>
             </div>
           </div>
-          {columns.map(col => (
+          {footerColumns().map(col => (
             <div key={col.title} className="flex flex-col gap-3">
               <p className="text-sm font-extrabold" style={{ color: '#2A1023' }}>{col.title}</p>
               {col.links.map(link => (
