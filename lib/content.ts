@@ -16,9 +16,18 @@ export function readDoc<T = Record<string, unknown>>(collection: string, name: s
   return JSON.parse(fs.readFileSync(path.join(ROOT, collection, `${name}.json`), 'utf8'), dropNulls)
 }
 
+/**
+ * The files in a collection's folder. A collection with no documents yet has no folder at all once deployed
+ * (git does not keep empty folders), so a missing folder means no documents.
+ */
+function listFiles(collection: string): string[] {
+  const dir = path.join(ROOT, collection)
+  return fs.existsSync(dir) ? fs.readdirSync(dir) : []
+}
+
 /** Every document of a collection, with its file name (no extension) as `slug` */
 export function readCollection<T = Record<string, unknown>>(collection: string): (T & { slug: string })[] {
-  return fs.readdirSync(path.join(ROOT, collection))
+  return listFiles(collection)
     .filter(f => f.endsWith('.json'))
     .sort()
     .map(f => ({ ...readDoc<T>(collection, f.replace(/\.json$/, '')), slug: f.replace(/\.json$/, '') }))
@@ -34,7 +43,7 @@ export function cachedCollection<T>(collection: string, load: () => T): () => T 
   return () => {
     if (process.env.NODE_ENV === 'development') {
       const dir = path.join(ROOT, collection)
-      const next = fs.readdirSync(dir).map(f => `${f}:${fs.statSync(path.join(dir, f)).mtimeMs}`).join('|')
+      const next = listFiles(collection).map(f => `${f}:${fs.statSync(path.join(dir, f)).mtimeMs}`).join('|')
       if (next !== stamp) { stamp = next; value = undefined }
     }
     if (value === undefined) value = load()
