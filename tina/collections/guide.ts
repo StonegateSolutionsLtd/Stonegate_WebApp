@@ -165,7 +165,10 @@ export const guideCollection: Collection = {
       type: 'boolean', name: 'draft', label: 'Draft',
       description: 'Drafts are not listed, not in the sitemap and are noindex until the missing facts are filled in.',
     },
-    { type: 'number', name: 'order', label: 'Order on the guides page', description: 'Lower numbers come first.' },
+    {
+      type: 'number', name: 'order', label: 'Position in the "More guides" list',
+      description: 'Sets the order of the "More guides" links at the bottom of every guide: lower numbers come first. The /guides page itself always shows the most recently updated guide first.',
+    },
     {
       type: 'string', name: 'keywords', label: 'Target search phrases', list: true, required: true,
       description: 'Main target first. Commercial "movers in <city>" phrases belong to the service and city pages, not guides.',
