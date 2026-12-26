@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   images: {
     qualities: [75, 90],
+    // The CMS live preview shows photos uploaded in the editor from TinaCloud until the next build has them
+    remotePatterns: [{ protocol: 'https', hostname: 'assets.tina.io' }],
   },
   // The CMS preview pages read the content files at request time, so they ship with the function
   outputFileTracingIncludes: {
