@@ -1,5 +1,7 @@
 'use server'
 
+import fs from 'node:fs'
+import path from 'node:path'
 import type { ReactNode } from 'react'
 import ServicePage from '@/components/moving/ServicePage'
 import CityPage from '@/components/moving/CityPage'
@@ -35,6 +37,23 @@ const TEMPLATED_LISTS: Partial<Record<CmsCollection, Record<string, string>>> = 
 
 const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1)
 
+/**
+ * Online, TinaCloud hands images to the editor as its own addresses
+ * (https://assets.tina.io/<project>/[__staging/<branch>/__file/]about/photo.png). The content files store site paths
+ * (/about/photo.png), so use the site path when this deployment has the file, and keep TinaCloud's address for an
+ * image uploaded since the last build (next.config.ts allows that host).
+ */
+const TINA_ASSET = /^https:\/\/assets\.tina\.io\/[^/]+(?:\/__staging\/.+?\/__file)?(\/.+)$/
+const PUBLIC_DIR = path.join(process.cwd(), 'public')
+
+function siteImagePath(value: string): string {
+  const m = value.match(TINA_ASSET)
+  if (!m) return value
+  const sitePath = decodeURIComponent(m[1])
+  const file = path.join(PUBLIC_DIR, sitePath)
+  return file.startsWith(PUBLIC_DIR) && fs.existsSync(file) ? sitePath : value
+}
+
 /** Removes GraphQL and editor bookkeeping (__typename, _sys, _content_source, ...) and nulls, keeping the content */
 function clean(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(clean)
@@ -49,6 +68,7 @@ function clean(value: unknown): unknown {
     }
     return out
   }
+  if (typeof value === 'string') return siteImagePath(value)
   return value
 }
 
