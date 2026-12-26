@@ -1,5 +1,5 @@
 import type { Collection } from 'tinacms'
-import { servicePath, slugify, validateTopLevelName } from './paths'
+import { slugify } from './paths'
 import { faqField, inlineText, photoField, refList, starterPhoto, todayIso, todo } from './shared'
 
 /**
@@ -16,7 +16,7 @@ export const serviceCollection: Collection = {
   format: 'json',
   ui: {
     allowedActions: { create: true, delete: false },
-    router: ({ document }) => servicePath(document._sys.filename),
+    router: ({ document }) => `/cms-preview/service/${document._sys.filename}`,
     filename: {
       slugify: (values: { name?: string }) => slugify(values?.name),
       description: 'For a new service the file name is its URL: /<file-name>, e.g. piano-moving. Never rename an existing one.',
@@ -49,7 +49,6 @@ export const serviceCollection: Collection = {
     {
       type: 'string', name: 'name', label: 'Service name (links and service lists)', required: true, isTitle: true,
       description: 'Fill this in first: the other sections (H1, photos...) open only once it is set. For a new service it also makes the URL.',
-      ui: { validate: validateTopLevelName },
     },
     {
       type: 'string', name: 'updated', label: 'Last substantive update (YYYY-MM-DD)',

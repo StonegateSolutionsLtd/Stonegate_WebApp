@@ -1,8 +1,8 @@
 import type { MetadataRoute } from 'next'
 import { SITE_URL } from '@/lib/seo/site'
 
-// Never crawled: the admin panel and the API
-const PRIVATE = ['/api/', '/admin']
+// Never crawled: the admin panel, the API and the CMS editor's preview pages
+const PRIVATE = ['/api/', '/admin', '/cms-preview/']
 
 // Search and AI answer crawlers, allowed by name so the site can be found and cited in ChatGPT Search,
 // Google AI Mode / AI Overviews, Bing / Copilot, Perplexity, Claude and Apple Intelligence

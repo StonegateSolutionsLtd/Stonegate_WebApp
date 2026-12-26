@@ -99,6 +99,10 @@ export function cityFromStored(slug: string, stored: StoredCity): City {
     ...(heading ? { heading: [heading.line1, heading.line2] } : {}),
     services: linkedSlugs(services, 'service'),
     nearby: linkedSlugs(nearby, 'city'),
+    // A city saved part-way through in the CMS may not have every list yet: the page always gets arrays
+    keywords: rest.keywords ?? [],
+    neighbourhoods: rest.neighbourhoods ?? [],
+    faqs: rest.faqs ?? [],
   } as City
 }
 

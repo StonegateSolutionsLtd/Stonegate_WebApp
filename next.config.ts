@@ -4,6 +4,10 @@ const nextConfig: NextConfig = {
   images: {
     qualities: [75, 90],
   },
+  // The CMS preview pages read the content files at request time, so they ship with the function
+  outputFileTracingIncludes: {
+    '/cms-preview/[kind]/[slug]': ['./content/**/*'],
+  },
   // The TinaCMS editor is a static app built into public/cms
   async rewrites() {
     return [{ source: '/cms', destination: '/cms/index.html' }]

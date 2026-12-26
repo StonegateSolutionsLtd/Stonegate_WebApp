@@ -11,7 +11,7 @@ export const cityCollection: Collection = {
   path: 'content/cities',
   format: 'json',
   ui: {
-    router: ({ document }) => `/locations/${document._sys.filename}`,
+    router: ({ document }) => `/cms-preview/city/${document._sys.filename}`,
     filename: {
       slugify: (values: { name?: string }) => (values?.name ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
       description: 'The file name is the URL: /locations/<file-name>. Ask the developer to add a new city to the site menus.',
