@@ -23,5 +23,10 @@
   "published": "2026-12-26",
   "updated": "2026-12-26",
   "reviewed": "2026-12-26",
-  "body": []
+  "body": [
+    {
+      "text": "Test",
+      "_template": "h2"
+    }
+  ]
 }
