@@ -95,9 +95,60 @@ function checkImage(src, where) {
 
 const INLINE_LINK = /\[[^\]]+\]\(([^)\s]+)\)/g
 
+// Optional groups are not marked required in the CMS (a half-filled one would lock the page out of the editor),
+// so they are checked here: when one is filled in at all, it must be complete
+const GROUP_RULES = [
+  { when: k => k === 'credit', needs: ['author', 'license', 'href'], what: 'photo credit' },
+  { when: k => k === 'source', needs: ['label', 'href'], what: 'source' },
+  { when: (k, v) => 'src' in v || 'alt' in v, needs: ['src', 'alt'], what: 'photo' },
+  { when: (k, v) => k === 'heading' && ('line1' in v || 'line2' in v), needs: ['line1', 'line2'], what: 'headline' },
+]
+
+// Items in these lists must have these fields filled in (the CMS cannot require fields inside list items)
+const LIST_ITEM_RULES = {
+  faqs: ['q', 'a'],
+  related: ['href', 'label', 'text'],
+  sources: ['label', 'href'],
+  included: ['title', 'text'],
+  steps: ['verb|title', 'text'],
+  trips: ['area', 'out', 'back', 'km'],
+  access: ['title', 'text'],
+  items: ['title|label', 'text|desc'],
+}
+// Sections (blocks) by type: what each must contain
+const BLOCK_RULES = {
+  h2: ['text'], h3: ['text'], p: ['text'], quote: ['text'], list: ['items'], checklist: ['items'],
+  table: ['head'], callout: ['tone', 'title', 'text'], image: ['src', 'alt'], mascot: ['src', 'alt'],
+  text: ['heading', 'body'], services: ['heading'], faq: ['heading'], cities: ['heading'], close: ['heading', 'text'],
+}
+
+const isEmpty = v => v === undefined || v === null || v === '' || (Array.isArray(v) && v.length === 0)
+
+function checkListItem(listKey, item, where) {
+  const rule = item._template ? BLOCK_RULES[item._template] : LIST_ITEM_RULES[listKey]
+  if (!rule) return
+  // "a|b": either field (the same list name is used with different fields on different pages)
+  const missing = rule.filter(f => f.split('|').every(alt => isEmpty(item[alt]))).map(f => f.replace('|', ' or '))
+  if (missing.length) problems.push(`${where}: missing ${missing.join(', ')}`)
+}
+
+function checkGroup(key, obj, where) {
+  const filled = Object.values(obj).some(v => v !== '' && v !== null && v !== undefined)
+  if (!filled) return
+  for (const rule of GROUP_RULES) {
+    if (!rule.when(key, obj)) continue
+    const missing = rule.needs.filter(f => obj[f] === undefined || obj[f] === null || obj[f] === '')
+    if (missing.length) problems.push(`${where}: incomplete ${rule.what}, missing ${missing.join(', ')}`)
+  }
+}
+
 function visit(value, where, key) {
-  if (Array.isArray(value)) return value.forEach((v, i) => visit(v, `${where}[${i}]`, key))
+  if (Array.isArray(value)) {
+    value.forEach((v, i) => { if (v && typeof v === 'object' && !Array.isArray(v)) checkListItem(key, v, `${where}[${i}]`) })
+    return value.forEach((v, i) => visit(v, `${where}[${i}]`, key))
+  }
   if (value && typeof value === 'object') {
+    checkGroup(key, value, where)
     for (const [k, v] of Object.entries(value)) visit(v, `${where}.${k}`, k)
     return
   }
