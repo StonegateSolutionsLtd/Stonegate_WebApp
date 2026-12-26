@@ -4,6 +4,7 @@ import { guideCollection } from './collections/guide'
 import { landingCollection } from './collections/landing'
 import { pageCollection } from './collections/page'
 import { serviceCollection } from './collections/service'
+import { relaxNestedRequired } from './collections/relax'
 
 // TinaCloud reads these from Vercel / .env.local. Local `npm run dev` works without them (it edits the files on disk).
 //
@@ -28,7 +29,24 @@ export default defineConfig({
   // New uploads go wherever the editor puts them in the media manager; ask the agency to use the uploads/ folder.
   media: { tina: { publicFolder: 'public', mediaRoot: '' } },
 
+  // In a section's form, the page name in the path at the top ("Guides (blog) / my-guide / Heading") goes back to the
+  // page's form and keeps unsaved changes, but Tina draws it as plain grey text. Make those links look like links.
+  cmsCallback: cms => {
+    if (typeof document !== 'undefined' && !document.getElementById('stonegate-cms-style')) {
+      const style = document.createElement('style')
+      style.id = 'stonegate-cms-style'
+      style.textContent = `
+        nav[aria-label="breadcrumb"] li button:not([aria-label^="Back to"]) {
+          color: #2563eb !important; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+        }
+        nav[aria-label="breadcrumb"] li button:not([aria-label^="Back to"]):hover { color: #1d4ed8 !important; }
+      `
+      document.head.appendChild(style)
+    }
+    return cms
+  },
+
   schema: {
-    collections: [pageCollection, serviceCollection, cityCollection, landingCollection, guideCollection],
+    collections: [pageCollection, serviceCollection, cityCollection, landingCollection, guideCollection].map(relaxNestedRequired),
   },
 })

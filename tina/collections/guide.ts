@@ -17,8 +17,8 @@ const blockTemplates: Template[] = [
     fields: [
       { type: 'string', name: 'text', label: 'Heading', required: true },
       {
-        type: 'string', name: 'id', label: 'Anchor id', required: true,
-        description: 'Lowercase words joined by dashes, used for #links to this section (e.g. how-long-it-takes)',
+        type: 'string', name: 'id', label: 'Anchor id (optional)',
+        description: 'For #links to this section, e.g. how-long-it-takes. Left empty, it is made from the heading.',
         ui: { validate: (v?: string) => (v && !/^[a-z0-9-]+$/.test(v) ? 'Lowercase letters, digits and dashes only' : undefined) },
       },
     ],

@@ -1,4 +1,4 @@
-import type { Collection } from 'tinacms'
+import type { Collection, TinaField } from 'tinacms'
 import { altField, creditFields, faqField, inlineText, refList, todo, validateHref } from './shared'
 
 /**
@@ -41,8 +41,8 @@ export const cityCollection: Collection = {
     },
     {
       type: 'object', name: 'heading', label: 'Hero headline (optional)', description: 'Defaults to "<city> / Movers".', fields: [
-        { type: 'string', name: 'line1', label: 'First line', required: true },
-        { type: 'string', name: 'line2', label: 'Second line', required: true },
+        { type: 'string', name: 'line1', label: 'First line', description: 'Fill in both lines, or leave the headline empty.' },
+        { type: 'string', name: 'line2', label: 'Second line' },
       ],
     },
     inlineText('lead', 'Lead paragraph', { description: 'Needed unless the city has its own page (Own page above). Links: [link text](/path).' }),
@@ -60,11 +60,11 @@ export const cityCollection: Collection = {
     refList('nearby', 'Nearby cities', 'city'),
     {
       type: 'object', name: 'photo', label: 'Local photo of the city (not our crew)', fields: [
-        { type: 'image', name: 'src', label: 'Image', required: true },
-        altField,
+        { type: 'image', name: 'src', label: 'Image' },
+        { ...altField, required: false } as TinaField,
         { type: 'string', name: 'pos', label: 'Focus point (CSS object-position)' },
         { type: 'number', name: 'brightness', label: 'Brightness boost' },
-        { type: 'object', name: 'credit', label: 'Photo credit', required: true, fields: creditFields },
+        { type: 'object', name: 'credit', label: 'Photo credit', fields: creditFields },
       ],
     },
     {
@@ -86,8 +86,8 @@ export const cityCollection: Collection = {
         inlineText('text', 'Text', { required: true }),
         {
           type: 'object', name: 'source', label: 'Official source', fields: [
-            { type: 'string', name: 'label', label: 'Label', required: true },
-            { type: 'string', name: 'href', label: 'Link', required: true, ui: { validate: validateHref } },
+            { type: 'string', name: 'label', label: 'Label' },
+            { type: 'string', name: 'href', label: 'Link', ui: { validate: validateHref } },
           ],
         },
       ],

@@ -25,10 +25,15 @@ export function inlineText(name: string, label: string, opts: { required?: boole
   }
 }
 
+/**
+ * Fields inside an OPTIONAL group (a photo credit, an optional photo, a source) are never marked required:
+ * TinaCloud refuses to return a whole document when a required field is missing anywhere in it, so a
+ * half-filled credit would lock the page out of the editor. scripts/check-content.mjs requires them instead.
+ */
 export const creditFields: TinaField[] = [
-  { type: 'string', name: 'author', label: 'Author', required: true, description: "e.g. 'Robert Ashworth / Wikimedia Commons'" },
-  { type: 'string', name: 'license', label: 'Licence', required: true },
-  { type: 'string', name: 'href', label: 'Source link', required: true, ui: { validate: validateHref } },
+  { type: 'string', name: 'author', label: 'Author', description: "e.g. 'Robert Ashworth / Wikimedia Commons'. Fill in all three, or leave the credit empty." },
+  { type: 'string', name: 'license', label: 'Licence' },
+  { type: 'string', name: 'href', label: 'Source link', ui: { validate: validateHref } },
 ]
 
 export const faqField: TinaField = {
@@ -62,8 +67,9 @@ export function photoField(name: string, label: string, opts: { required?: boole
     required: opts.required,
     description: opts.description,
     fields: [
-      { type: 'image', name: 'src', label: 'Image', required: true },
-      altField,
+      // Required only when the photo itself is (see creditFields for why)
+      { type: 'image', name: 'src', label: 'Image', required: opts.required },
+      { ...altField, required: opts.required } as TinaField,
       { type: 'string', name: 'pos', label: 'Focus point', description: 'CSS object-position, e.g. "center 40%". Leave empty for centred.' },
       { type: 'number', name: 'brightness', label: 'Brightness boost', description: 'Only for photos taken in low light, e.g. 1.4' },
       { type: 'boolean', name: 'bright', label: 'Bright, sunny photo', description: 'Darkens the hero more behind the headline so it stays readable' },

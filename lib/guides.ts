@@ -130,6 +130,10 @@ function toBlock(b: StoredBlock): GuideBlock {
   if (b._template === 'moveLog') return moveLogTable()
   if (b._template === 'table') return { type: 'table', head: b.head, rows: b.rows.map(r => r.cells ?? []), caption: b.caption || undefined }
   const { _template, ...rest } = b
+  // An H2 saved without an anchor id gets one from its text, so #links and the page still work
+  if (_template === 'h2' && !rest.id) {
+    rest.id = String(rest.text ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section'
+  }
   return { type: _template, ...rest } as GuideBlock
 }
 
