@@ -123,7 +123,7 @@ export const guideCollection: Collection = {
   path: 'content/guides',
   format: 'json',
   ui: {
-    router: ({ document }) => `/guides/${document._sys.filename}`,
+    router: ({ document }) => `/cms-preview/guide/${document._sys.filename}`,
     filename: {
       slugify: (values: { title?: string }) =>
         (values?.title ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),

@@ -1,5 +1,5 @@
 import type { Collection, Template } from 'tinacms'
-import { slugify, validateTopLevelName } from './paths'
+import { slugify } from './paths'
 import { faqField, inlineText, photoField, refList, starterPhoto, todayIso, todo } from './shared'
 
 /**
@@ -67,7 +67,7 @@ export const landingCollection: Collection = {
   path: 'content/landing',
   format: 'json',
   ui: {
-    router: ({ document }) => `/${document._sys.filename}`,
+    router: ({ document }) => `/cms-preview/landing/${document._sys.filename}`,
     filename: {
       slugify: (values: { title?: string }) => slugify(values?.title),
       description: 'The file name is the URL: /<file-name>, e.g. piano-movers-vancouver. Do not rename a published page.',
@@ -85,7 +85,6 @@ export const landingCollection: Collection = {
     {
       type: 'string', name: 'title', label: 'Page name (e.g. Piano movers in Vancouver)', required: true, isTitle: true,
       description: 'Fill this in first: the other sections open only once it is set. It also makes the URL.',
-      ui: { validate: validateTopLevelName },
     },
     { type: 'string', name: 'metaTitle', label: 'SEO title', required: true },
     { type: 'string', name: 'metaDescription', label: 'Meta description', required: true, ui: { component: 'textarea' } },

@@ -140,7 +140,17 @@ export type StoredGuide = Omit<Guide, 'slug' | 'body'> & { order?: number; body?
 export function guideFromStored(slug: string, stored: StoredGuide): Guide {
   const { body, ...rest } = stored
   delete rest.order
-  return { ...rest, slug, body: (body ?? []).map(toBlock) }
+  // A guide saved part-way through in the CMS may not have every list yet: the page always gets arrays
+  return {
+    ...rest,
+    slug,
+    keywords: rest.keywords ?? [],
+    takeaways: rest.takeaways ?? [],
+    faqs: rest.faqs ?? [],
+    sources: rest.sources ?? [],
+    related: rest.related ?? [],
+    body: (body ?? []).map(toBlock),
+  }
 }
 
 /** All guides (drafts included), in their display order */

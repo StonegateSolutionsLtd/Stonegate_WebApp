@@ -99,6 +99,10 @@ export function serviceFromStored(slug: string, stored: StoredService): MovingSe
     path: servicePath(slug),
     ...rest,
     heading: [heading?.line1 ?? '', heading?.line2 ?? ''],
+    // A service saved part-way through in the CMS may not have every list yet: the page always gets arrays
+    included: rest.included ?? [],
+    steps: rest.steps ?? [],
+    faqs: rest.faqs ?? [],
     relatedServices: linkedSlugs(relatedServices, 'service'),
     cities: linkedSlugs(cities, 'city'),
   } as MovingService
