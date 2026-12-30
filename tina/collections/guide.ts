@@ -1,5 +1,6 @@
-import type { Collection, Template } from 'tinacms'
+import type { Collection, Template, TinaField } from 'tinacms'
 import { altField, creditFields, faqField, inlineText, starterPhoto, todo, validateHref } from './shared'
+import { PasteTextField } from '../fields/PasteTextField'
 
 /**
  * Moving guides (/guides). One template for every article: a customer question as the H1, a direct answer,
@@ -10,6 +11,25 @@ import { altField, creditFields, faqField, inlineText, starterPhoto, todo, valid
 const isoDate = (value?: string) => (value && !/^\d{4}-\d{2}-\d{2}$/.test(value) ? 'Use YYYY-MM-DD' : undefined)
 
 const blockTemplates: Template[] = [
+  {
+    name: 'text',
+    label: 'Text (paste a whole article, or part of it)',
+    ui: {
+      itemProps: (item: { body?: string }) => ({
+        label: `Text: ${(item?.body ?? '').split('\n').find(l => l.trim())?.replace(/^#+\s*/, '').slice(0, 50) ?? ''}`,
+      }),
+    },
+    fields: [
+      {
+        type: 'string',
+        name: 'body',
+        label: 'Text',
+        description: 'Paste from Word, Google Docs or a web page: headings, lists, links and bold are kept. Or type: "## " starts a section heading, "### " a subheading, "- " a bullet, "1. " a numbered item; [link text](/path) makes a link, **text** bold. Leave a blank line between paragraphs. Add photos and callout boxes as their own sections around this one.',
+        ui: { component: PasteTextField },
+        // Tina's types expect its own field components; a custom React component is supported at runtime
+      } as unknown as TinaField,
+    ],
+  },
   {
     name: 'h2',
     label: 'Heading (H2)',

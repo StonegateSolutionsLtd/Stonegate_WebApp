@@ -1,4 +1,5 @@
 import { cachedCollection, readCollection } from './content'
+import { textToBlocks } from './guide-markdown'
 import type { Faq } from './seo/site'
 
 /**
@@ -123,10 +124,19 @@ function moveLogTable(): GuideBlock {
 /** Guide content lives in content/guides/<slug>.json, edited by hand or in TinaCMS (/cms). The file name is the slug. */
 type StoredBlock =
   | { _template: 'moveLog' }
+  | { _template: 'text'; body?: string }
   | { _template: 'table'; head: string[]; rows: { cells?: string[] }[]; caption?: string }
   | ({ _template: Exclude<GuideBlock['type'], 'table'> } & Record<string, unknown>)
 
-function toBlock(b: StoredBlock): GuideBlock {
+/** One stored section as page blocks: a pasted "Text" section becomes its headings, paragraphs and lists */
+function toBlocks(b: StoredBlock, usedIds: Set<string>): GuideBlock[] {
+  if (b._template === 'text') return textToBlocks(b.body, usedIds)
+  const block = toBlock(b)
+  if (block.type === 'h2') usedIds.add(block.id)
+  return [block]
+}
+
+function toBlock(b: Exclude<StoredBlock, { _template: 'text' }>): GuideBlock {
   if (b._template === 'moveLog') return moveLogTable()
   if (b._template === 'table') return { type: 'table', head: b.head, rows: b.rows.map(r => r.cells ?? []), caption: b.caption || undefined }
   const { _template, ...rest } = b
@@ -153,7 +163,7 @@ export function guideFromStored(slug: string, stored: StoredGuide): Guide {
     faqs: rest.faqs ?? [],
     sources: rest.sources ?? [],
     related: rest.related ?? [],
-    body: (body ?? []).map(toBlock),
+    body: (() => { const usedIds = new Set<string>(); return (body ?? []).flatMap(b => toBlocks(b, usedIds)) })(),
   }
 }
 
