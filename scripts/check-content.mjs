@@ -100,7 +100,7 @@ const INLINE_LINK = /\[[^\]]+\]\(([^)\s]+)\)/g
 const GROUP_RULES = [
   { when: k => k === 'credit', needs: ['author', 'license', 'href'], what: 'photo credit' },
   { when: k => k === 'source', needs: ['label', 'href'], what: 'source' },
-  { when: (k, v) => 'src' in v || 'alt' in v, needs: ['src', 'alt'], what: 'photo' },
+  { when: (k, v) => !('type' in v) && ('src' in v || 'alt' in v), needs: ['src', 'alt'], what: 'photo' },
   { when: (k, v) => k === 'heading' && ('line1' in v || 'line2' in v), needs: ['line1', 'line2'], what: 'headline' },
 ]
 
@@ -118,7 +118,7 @@ const LIST_ITEM_RULES = {
 // Sections (blocks) by type: what each must contain
 const BLOCK_RULES = {
   h2: ['text'], h3: ['text'], p: ['text'], quote: ['text'], list: ['items'], checklist: ['items'],
-  table: ['head'], callout: ['tone', 'title', 'text'], image: ['src', 'alt'], mascot: ['src', 'alt'],
+  text: ['body'], table: ['head'], callout: ['tone', 'title', 'text'], image: ['src', 'alt'], mascot: ['src', 'alt'],
   text: ['heading', 'body'], services: ['heading'], faq: ['heading'], cities: ['heading'], close: ['heading', 'text'],
 }
 
@@ -149,6 +149,9 @@ function visit(value, where, key) {
   }
   if (value && typeof value === 'object') {
     checkGroup(key, value, where)
+    // Pasted text ("Text" sections) stores links and images as { type: 'a' | 'img', url }
+    if (value.type === 'a' && typeof value.url === 'string') checkLink(value.url, where)
+    if (value.type === 'img' && typeof value.url === 'string') checkImage(value.url, where)
     for (const [k, v] of Object.entries(value)) visit(v, `${where}.${k}`, k)
     return
   }
