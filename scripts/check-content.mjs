@@ -119,13 +119,17 @@ const LIST_ITEM_RULES = {
 const BLOCK_RULES = {
   h2: ['text'], h3: ['text'], p: ['text'], quote: ['text'], list: ['items'], checklist: ['items'],
   text: ['body'], table: ['head'], callout: ['tone', 'title', 'text'], image: ['src', 'alt'], mascot: ['src', 'alt'],
-  text: ['heading', 'body'], services: ['heading'], faq: ['heading'], cities: ['heading'], close: ['heading', 'text'],
+  services: ['heading'], faq: ['heading'], cities: ['heading'], close: ['heading', 'text'],
 }
+// Same section name, different fields: a landing page's "text" section also needs its heading
+const LANDING_BLOCK_RULES = { text: ['heading', 'body'] }
 
 const isEmpty = v => v === undefined || v === null || v === '' || (Array.isArray(v) && v.length === 0)
 
 function checkListItem(listKey, item, where) {
-  const rule = item._template ? BLOCK_RULES[item._template] : LIST_ITEM_RULES[listKey]
+  const rule = item._template
+    ? (where.startsWith('content/landing/') && LANDING_BLOCK_RULES[item._template]) || BLOCK_RULES[item._template]
+    : LIST_ITEM_RULES[listKey]
   if (!rule) return
   // "a|b": either field (the same list name is used with different fields on different pages)
   const missing = rule.filter(f => f.split('|').every(alt => isEmpty(item[alt]))).map(f => f.replace('|', ' or '))
