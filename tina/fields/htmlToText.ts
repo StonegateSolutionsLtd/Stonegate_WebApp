@@ -52,6 +52,43 @@ function inline(node: Node): string {
 
 const squash = (s: string) => s.replace(/\s+/g, ' ').replace(/\*\*\s*\*\*/g, '').trim()
 
+/** Largest font size used in an element, in points (Word writes pt; browsers px) */
+function maxFontPt(el: HTMLElement): number {
+  let max = 0
+  for (const node of [el, ...Array.from(el.querySelectorAll<HTMLElement>('[style]'))]) {
+    const m = (node.getAttribute('style') ?? '').match(/font-size:\s*([\d.]+)\s*(pt|px)/i)
+    if (m) max = Math.max(max, m[2].toLowerCase() === 'px' ? Number(m[1]) * 0.75 : Number(m[1]))
+  }
+  return max
+}
+
+/**
+ * Word does not always copy headings as <h2>/<h3>: often they arrive as paragraphs with a heading style name,
+ * an outline level, or just bold / larger text. Returns 2 (section), 3 (subheading) or 0 (not a heading).
+ */
+function headingLevel(el: HTMLElement, text: string): number {
+  const style = el.getAttribute('style') ?? ''
+  const cls = el.className ?? ''
+  // Word in the browser: role="heading" aria-level="2", style name in data-ccp-parastyle="heading 2"
+  const aria = el.getAttribute('role') === 'heading' ? Number(el.getAttribute('aria-level')) : 0
+  if (aria) return aria <= 2 ? 2 : 3
+  const para = el.querySelector('[data-ccp-parastyle]')?.getAttribute('data-ccp-parastyle')?.match(/heading\s*(\d)/i)
+  if (para) return Number(para[1]) <= 2 ? 2 : 3
+  const outline = style.match(/mso-outline-level:\s*(\d)/i)
+  if (outline) return Number(outline[1]) <= 2 ? 2 : 3
+  const named = cls.match(/Heading\s*(\d)/i)
+  if (named) return Number(named[1]) <= 2 ? 2 : 3
+  if (/MsoTitle/i.test(cls)) return 2
+  // No marker: a short line, not a sentence, that is entirely bold or set in larger type
+  const plainText = text.replace(/\*\*/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').trim()
+  if (!plainText || plainText.length > 120 || /[.!,;]$/.test(plainText)) return 0
+  const allBold = /^\*\*[^*]+\*\*$/.test(text.trim())
+  const size = maxFontPt(el)
+  if (size >= 14) return 2
+  if (allBold) return size >= 12.5 ? 2 : 3
+  return 0
+}
+
 const BLOCK = new Set(['P', 'DIV', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'UL', 'OL', 'LI', 'BLOCKQUOTE', 'TABLE', 'SECTION', 'ARTICLE', 'BODY', 'MAIN', 'HEADER', 'FOOTER'])
 
 function blocks(el: Element, out: string[]): void {
@@ -88,6 +125,11 @@ function blocks(el: Element, out: string[]): void {
     } else if (tag === 'P' || tag === 'LI') {
       const t = squash(inline(c))
       if (!t) continue
+      const level = tag === 'P' ? headingLevel(c, t) : 0
+      if (level) {
+        out.push(`${level === 2 ? '##' : '###'} ${t.replace(/\*\*/g, '')}`)
+        continue
+      }
       // Word lists arrive as paragraphs (class MsoListParagraph) with the bullet or number as text
       const isWordList = /MsoList/i.test(c.className) || BULLET_START.test(t)
       const num = t.match(/^(\d+)[.)]\s+/)
