@@ -38,11 +38,14 @@ export interface Guide {
   title: string
   /** <title>, used as is (no brand suffix) so the search phrase fits in about 60 characters */
   metaTitle: string
+  /** Meta description: search results, link previews and the /guides cards; under the H1 only when there is no subtitle */
   description: string
-  /** Short label for cards and breadcrumbs */
+  /** Line under the H1, written for readers; falls back to the description */
+  subtitle?: string
+  /** Short label for the breadcrumb trail */
   short: string
-  /** The direct answer, shown right under the H1 */
-  answer: string
+  /** Optional direct answer, set large under the hero photo before the article */
+  answer?: string
   hero: { src: string; alt: string; pos?: string; credit?: GuideCredit }
   /** ISO dates. `updated` changes only with a substantive edit; `reviewed` when the facts were last checked */
   published: string
@@ -189,7 +192,7 @@ export function guidePath(g: Guide) {
 
 /** Rough reading time from all the text in the guide */
 export function readingMinutes(g: Guide) {
-  const text = [g.answer, ...g.body.flatMap(b => {
+  const text = [g.answer ?? '', ...g.body.flatMap(b => {
     switch (b.type) {
       case 'list': case 'checklist': return b.items
       case 'table': return b.rows.flat()

@@ -158,7 +158,6 @@ export const guideCollection: Collection = {
       description: todo('meta description, about 150 characters'),
       short: todo('short label for cards'),
       keywords: [todo('main search phrase')],
-      answer: todo('the direct answer, two or three sentences'),
       takeaways: [todo('one-line fact')],
       hero: starterPhoto(),
       body: [],
@@ -175,12 +174,19 @@ export const guideCollection: Collection = {
       ui: { validate: (v?: string) => (v && v.length > 70 ? `${v.length} characters: keep it under about 60` : undefined) },
     },
     {
-      type: 'string', name: 'description', label: 'Meta description', required: true, ui: {
+      type: 'string', name: 'description', label: 'Meta description', required: true,
+      description: 'Shown in Google results, link previews and on the /guides cards. Also under the article title when the subtitle is empty.',
+      ui: {
         component: 'textarea',
         validate: (v?: string) => (v && v.length > 170 ? `${v.length} characters: keep it under about 160` : undefined),
       },
     },
-    { type: 'string', name: 'short', label: 'Short label (cards and breadcrumbs)', required: true },
+    {
+      type: 'string', name: 'subtitle', label: 'Subtitle under the H1',
+      description: 'The line readers see under the article title. Leave empty to show the meta description there instead.',
+      ui: { component: 'textarea' },
+    },
+    { type: 'string', name: 'short', label: 'Short label (breadcrumbs)', required: true, description: 'A 2-5 word name for the page, used in the Home › Guides › … trail Google can show in results. Not shown on the page.' },
     {
       type: 'boolean', name: 'draft', label: 'Draft',
       description: 'Drafts are not listed, not in the sitemap and are noindex until the missing facts are filled in.',
@@ -193,8 +199,10 @@ export const guideCollection: Collection = {
       type: 'string', name: 'keywords', label: 'Target search phrases', list: true, required: true,
       description: 'Main target first. Commercial "movers in <city>" phrases belong to the service and city pages, not guides.',
     },
-    inlineText('answer', 'Direct answer (under the H1)', { required: true }),
-    { type: 'string', name: 'takeaways', label: 'Key takeaways (3-5 one-line facts)', list: true, description: 'Shown under the answer when there are any.' },
+    inlineText('answer', 'Direct answer (under the photo, optional)', {
+      description: 'Shown in larger text under the hero photo, before the article. A short answer to the title\'s question; don\'t repeat the meta description. Links: [text](/page).',
+    }),
+    { type: 'string', name: 'takeaways', label: 'Key takeaways (3-5 one-line facts)', list: true, description: 'Shown under the direct answer, before the article.' },
     {
       type: 'object', name: 'hero', label: 'Hero photo', required: true, fields: [
         { type: 'image', name: 'src', label: 'Image', required: true },

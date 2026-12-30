@@ -42,7 +42,7 @@ export default function GuidePage({ guide }: { guide: Guide }) {
           inLanguage: 'en-CA',
           keywords: guide.keywords.join(', '),
           about: guide.keywords[0],
-          abstract: plainText(guide.answer),
+          abstract: plainText(guide.answer || guide.subtitle || guide.description),
           mainEntityOfPage: url,
           author: { '@id': `${SITE_URL}/#business` },
           publisher: { '@id': `${SITE_URL}/#business` },
@@ -69,7 +69,7 @@ export default function GuidePage({ guide }: { guide: Guide }) {
               <span style={{ color: FAINT }}>Metro Vancouver</span>
             </nav>
             <h1 className={`font-display text-[2.4rem] sm:text-[3.5rem] leading-[1.04] mb-5`}>{guide.title}</h1>
-            <p className="text-[1.1rem] sm:text-[1.25rem] leading-relaxed mb-8" style={{ color: SOFT }}>{guide.description}</p>
+            <p className="text-[1.1rem] sm:text-[1.25rem] leading-relaxed mb-8" style={{ color: SOFT }}>{guide.subtitle || guide.description}</p>
             <div className="flex flex-wrap items-center justify-between gap-4 pb-8 border-b" style={{ borderColor: RULE }}>
               <div className="flex items-center gap-3">
                 <span className="relative w-11 h-11 rounded-full overflow-hidden shrink-0" style={{ backgroundColor: '#F7EFDD' }}>
@@ -97,9 +97,11 @@ export default function GuidePage({ guide }: { guide: Guide }) {
 
           {/* The direct answer opens the story, set a size up, then the body */}
           <div className="max-w-[720px] mx-auto px-5 pt-10 sm:pt-14">
+            {guide.answer && (
             <p className={`${serif} text-[21px] sm:text-[23px] leading-[1.6] mb-8`}>
               <LinkedText text={guide.answer} variant="article" />
             </p>
+            )}
             {/* Key takeaways: the short summary skimmers and answer engines lift */}
             {guide.takeaways.length > 0 && (
             <section aria-label="Key takeaways" className="mb-4 rounded-[22px] px-6 sm:px-7 py-5 sm:py-6" style={{ backgroundColor: '#F7EFDD' }}>
