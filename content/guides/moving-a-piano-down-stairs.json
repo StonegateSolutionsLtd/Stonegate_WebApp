@@ -1,14 +1,15 @@
 {
-  "title": "Moving a Piano Down the Stairs? How Our 4 Movers Did It ",
+  "title": "Moving a Piano Down the Stairs? How Our 4 Movers Did It",
   "metaTitle": "Moving a Piano Down the Stairs? How Our 4 Movers Did It",
-  "description": "Moving a piano down stairs? See how our 4 movers did it on a 4-bedroom house move, and what to send us so we can plan your move. ",
+  "description": "Moving a piano down stairs? See how our 4 movers did it on a 4-bedroom house move, and what to send us so we can plan your move.",
+  "subtitle": "How our 4 movers brought a piano down the stairs on a 4-bedroom house move in December 2026, and what we need to know from you before moving day.",
   "short": "Moving a piano down stairs?",
   "draft": false,
   "order": 90,
   "keywords": [
-    ""
+    "moving a piano down stairs"
   ],
-  "answer": "How our 4 movers brought a piano down the stairs on a 4-bedroom house move in December 2026, and what we need to know from you before moving day.",
+  "answer": "",
   "takeaways": [
     "An upright piano can weigh over 500 lb, more than double what movers treat as a heavy item.",
     "On stairs, the movers hold the full weight on every step, often in a tight space.",
@@ -18,7 +19,12 @@
   ],
   "hero": {
     "src": "/stonegate-upright-piano-living-room.jpg",
-    "alt": "Black upright piano in a living room, next to a leather chair "
+    "alt": "Black upright piano in a living room, next to a leather chair",
+    "credit": {
+      "author": " Lauren Mancke / Unsplash",
+      "license": "Unsplash License",
+      "href": "https://unsplash.com/photos/black-upright-piano-near-brown-leather-padded-chair-rm5DbquteoY"
+    }
   },
   "published": "2026-12-30",
   "updated": "2026-12-30",
